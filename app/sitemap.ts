@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteConfig.baseUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${siteConfig.baseUrl}/work`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
     { url: `${siteConfig.baseUrl}/writing`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    // High priority: this is the page commercial-intent search should land on.
+    { url: `${siteConfig.baseUrl}/hire`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteConfig.baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteConfig.baseUrl}/uses`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.baseUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

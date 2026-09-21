@@ -5,7 +5,7 @@ import { Redis } from "@upstash/redis";
 // not shared across serverless instances, so the in-memory fallback below is
 // best-effort only (used in dev when env vars are not set).
 const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 20;
+const RATE_LIMIT_MAX = 5;
 
 const url = process.env.UPSTASH_REDIS_REST_URL;
 const token = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -62,6 +62,15 @@ function memoryLimited(ip: string): boolean {
 
 export async function isRateLimited(ip: string): Promise<boolean> {
   if (!ratelimit) return memoryLimited(ip);
-  const { success } = await ratelimit.limit(ip);
-  return !success;
+  try {
+    const { success } = await ratelimit.limit(ip);
+    return !success;
+  } catch (err) {
+    // An Upstash outage must degrade, not throw out of the server action and
+    // surface as a generic failure to the user. The in-memory limiter is
+    // per-instance and therefore weaker, but it still caps a single attacker
+    // hitting one warm lambda.
+    console.error("Upstash rate limit unavailable, falling back to memory:", err);
+    return memoryLimited(ip);
+  }
 }

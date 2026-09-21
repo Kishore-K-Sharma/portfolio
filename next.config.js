@@ -50,6 +50,12 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  // Pin the workspace root. A stray lockfile in the parent directory made
+  // Turbopack infer the root one level up, which throws off file tracing and
+  // what gets bundled on deploy.
+  turbopack: {
+    root: __dirname,
+  },
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],

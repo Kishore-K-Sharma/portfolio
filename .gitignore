@@ -13,6 +13,7 @@
 
 # testing
 /coverage
+/.vitest
 
 # next.js
 /.next/
@@ -62,7 +63,11 @@ firebase-debug.log
 .docs/
 .agents/
 skills-lock.json
+# data/portfolio.json is committed content the build imports — only scratch
+# files under data/ are ignored. A blanket `data/*` silently dropped new
+# content files from commits and broke the build on a clean clone.
 data/*
+!data/portfolio.json
 
 # MemPalace per-project files (issue #185)
 mempalace.yaml

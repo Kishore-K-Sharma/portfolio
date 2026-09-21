@@ -67,10 +67,10 @@ export function CommandPalette() {
     );
   }, [commands, query]);
 
-  // Keep cursor in bounds when filter changes
-  useEffect(() => {
-    if (cursor >= filtered.length) setCursor(0);
-  }, [filtered.length, cursor]);
+  // Keep the cursor in bounds when the filter shrinks the list. Derived during
+  // render rather than corrected in an effect: an effect would paint one frame
+  // with an out-of-range highlight before snapping back.
+  const safeCursor = cursor < filtered.length ? cursor : 0;
 
   // Global hotkeys + custom open event
   useEffect(() => {
@@ -145,7 +145,7 @@ export function CommandPalette() {
                   }
                   if (e.key === "Enter") {
                     e.preventDefault();
-                    filtered[cursor]?.run();
+                    filtered[safeCursor]?.run();
                   }
                 }}
                 placeholder="Type a command — try whoami, theme toggle, trace request"
@@ -173,7 +173,7 @@ export function CommandPalette() {
                     onMouseEnter={() => setCursor(i)}
                     onClick={() => cmd.run()}
                     className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-4 font-mono text-[0.85rem] transition-colors ${
-                      i === cursor ? "bg-accent/10 text-foreground" : "text-muted-foreground"
+                      i === safeCursor ? "bg-accent/10 text-foreground" : "text-muted-foreground"
                     }`}
                   >
                     <span className="flex items-center gap-3">

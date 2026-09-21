@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import portfolioData from "@/data/portfolio.json";
 import { SmoothAnchor } from "@/components/SmoothAnchor";
+import { experienceLabel } from "@/config/career";
 
 const wordVariants = {
   hidden: { y: "110%", opacity: 0 },
@@ -60,7 +61,7 @@ export function Hero() {
           <span className="hidden md:inline text-subtle">·</span>
           <span>{personal.location}</span>
           <span className="hidden md:inline text-subtle">·</span>
-          <span>{personal.experienceYears} yrs</span>
+          <span>{experienceLabel()} yrs</span>
         </motion.div>
 
         <motion.p

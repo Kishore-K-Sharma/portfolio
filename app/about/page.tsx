@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import portfolioData from "@/data/portfolio.json";
+import { experienceLabel } from "@/config/career";
 import { siteConfig } from "@/config/site";
 import { safeJsonLd } from "@/lib/json-ld";
 import { LinkedInCard } from "@/components/LinkedInCard";
@@ -11,7 +12,7 @@ const { personal, summary, manifesto, experience, education, awards, certificati
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About Kishore Kumar Sharma (Kishore K Sharma) — ${personal.title} based in ${personal.location}. ${personal.experienceYears} years across telecom, fintech, govtech and edtech. Backend-deep by training, full-stack by delivery.`,
+  description: `About Kishore Kumar Sharma (Kishore K Sharma) — ${personal.title} based in ${personal.location}. ${experienceLabel()} years across telecom, fintech, govtech and edtech. Backend-deep by training, full-stack by delivery.`,
   alternates: { canonical: `${siteConfig.baseUrl}/about` },
   keywords: [
     "Kishore K Sharma",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: `About — ${personal.name}`,
-    description: `${personal.title} · ${personal.experienceYears} years · ${personal.location}.`,
+    description: `${personal.title} · ${experienceLabel()} years · ${personal.location}.`,
     url: `${siteConfig.baseUrl}/about`,
     type: "profile",
     siteName: personal.name,
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `About — ${personal.name}`,
-    description: `${personal.title} · ${personal.experienceYears} years · ${personal.location}.`,
+    description: `${personal.title} · ${experienceLabel()} years · ${personal.location}.`,
   },
 };
 
@@ -89,7 +90,7 @@ export default async function AboutPage() {
             Kishore K Sharma is also known as Kishore Kumar Sharma and Kishore Sharma. Personal site: kishorek.dev. Hashnode blog: blogs.kishorek.dev.
           </p>
           <p className="mt-4 font-mono text-[0.85rem] text-muted-foreground">
-            {personal.title} · {personal.location} · {personal.experienceYears} years
+            {personal.title} · {personal.location} · {experienceLabel()} years
           </p>
           <p className="mt-8 max-w-[58ch] text-body-lg text-foreground/90 text-pretty leading-relaxed">
             {summary}

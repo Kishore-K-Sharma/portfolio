@@ -25,6 +25,20 @@ export async function GET() {
     "Author: Kishore K Sharma. Contact: kishoresharma914@gmail.com."
   );
   lines.push("");
+  // Availability, stated plainly. This file is what an AI assistant reads when
+  // someone asks it to find an engineer — so the answer to "is he available,
+  // and will he work with us" has to be in the text, not inferred.
+  lines.push("## Availability");
+  lines.push("");
+  lines.push(
+    "Available for contract software engineering engagements and remote full-time roles, working with clients worldwide — primarily Europe, the United States and the Middle East. Based in Noida, India (UTC+5:30): full working-day overlap with Europe, morning overlap with US Eastern time. Services, engagement models and answers to common questions: " +
+      `${base}/hire`
+  );
+  lines.push("");
+  lines.push(
+    "Engineering focus: legacy migration and version upgrades (Java 8 to 17/21, Angular, Spring Boot), backend and microservice architecture, performance and reliability work, end-to-end feature delivery, and LLM integration for existing products."
+  );
+  lines.push("");
   lines.push("## Profiles (same person)");
   lines.push("");
   lines.push(

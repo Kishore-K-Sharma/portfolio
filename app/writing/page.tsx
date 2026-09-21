@@ -7,8 +7,42 @@ import { safeJsonLd } from "@/lib/json-ld";
 import { siteConfig } from "@/config/site";
 import portfolioData from "@/data/portfolio.json";
 import { NotesBrowser, type NoteSummary } from "@/components/notes/NotesBrowser";
+import { PAGE_SIZE } from "@/config/pagination";
 
-export const metadata: Metadata = {
+/** How many recent posts the Blog JSON-LD enumerates. See the note below. */
+const BLOG_POSTS_IN_JSONLD = 12;
+
+type SearchParams = Promise<{ page?: string; q?: string; category?: string }>;
+
+/** Page number from the query string, clamped to a sane positive integer. */
+function pageFrom(raw: string | undefined): number {
+  const n = parseInt(raw ?? "1", 10);
+  return Number.isFinite(n) && n > 1 ? n : 1;
+}
+
+// Per-page metadata rather than a single static object. With one static
+// canonical, every ?page=N pointed back at page 1, which tells Google the
+// paginated pages are duplicates and not worth indexing — so the posts only
+// reachable from page 2 onward lost their listing signal entirely.
+export async function generateMetadata(props: { searchParams: SearchParams }): Promise<Metadata> {
+  const { page: rawPage } = await props.searchParams;
+  // Clamp to the real last page. A ?page=99 renders the last page's posts, so
+  // canonicalising it to itself would point at a URL whose content lives
+  // elsewhere — the page it actually shows is the one to consolidate on.
+  const lastPage = Math.max(1, Math.ceil(listNotes().length / PAGE_SIZE));
+  const page = Math.min(pageFrom(rawPage), lastPage);
+  const canonical = page > 1 ? `${siteConfig.baseUrl}/writing?page=${page}` : `${siteConfig.baseUrl}/writing`;
+  const suffix = page > 1 ? ` — page ${page}` : "";
+
+  return {
+    ...baseMetadata,
+    title: `Writing${suffix}`,
+    alternates: { canonical },
+    openGraph: { ...baseMetadata.openGraph, url: canonical },
+  };
+}
+
+const baseMetadata: Metadata = {
   title: "Writing",
   description:
     "Long-form notes on architecture, distributed systems, microservices, and the engineering discipline behind production software.",
@@ -85,14 +119,21 @@ export default async function NotesIndex() {
     inLanguage: "en",
     author,
     publisher: author,
-    blogPost: notes.map((n) => ({
+    // Capped, not exhaustive. Listing all 62 posts here cost 41KB of JSON-LD
+    // (14% of the page) and told Google nothing it doesn't already get from
+    // the sitemap plus each post's own BlogPosting node on its own page.
+    blogPost: notes.slice(0, BLOG_POSTS_IN_JSONLD).map((n) => ({
       "@type": "BlogPosting",
       headline: n.title,
       description: n.description,
       url: `${siteConfig.baseUrl}/writing/${n.slug}`,
       datePublished: n.date,
       dateModified: n.date,
-      author,
+      // Reference the Person node declared above by @id rather than inlining
+      // it again. Inlining repeated the full object — including the eight
+      // sameAs URLs — once per post, which is identical in meaning to a node
+      // reference but ships the same block dozens of times on every request.
+      author: { "@id": author["@id"] },
       keywords: (n.tags ?? []).join(", "),
     })),
   };

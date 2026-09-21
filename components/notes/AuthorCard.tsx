@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import portfolioData from "@/data/portfolio.json";
 
 const { personal } = portfolioData;
@@ -39,6 +40,18 @@ export function AuthorCard() {
         </p>
         <p className="mt-3 max-w-[60ch] mx-auto text-[0.92rem] md:text-[0.95rem] text-muted-foreground leading-relaxed text-pretty">
           {personal.authorHeadline}
+        </p>
+
+        {/* A reader who just finished an article is the most engaged visitor
+            this site gets — and until now the only thing offered to them was
+            a social follow. Someone who read the Java 17 migration post may
+            well be scoping that exact project. */}
+        <p className="mt-6 text-[0.9rem] text-muted-foreground text-pretty">
+          Available for contract work and remote full-time roles.{" "}
+          <Link href="/hire" className="text-foreground underline underline-offset-4 decoration-subtle hover:decoration-accent hover:text-accent transition-colors">
+            See what I take on
+          </Link>
+          .
         </p>
 
         <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[0.78rem] text-muted-foreground">

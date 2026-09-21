@@ -81,6 +81,11 @@ export function Footer() {
                 </a>
               </li>
               <li className="pt-2">
+                <Link href="/hire" className="hover:text-foreground transition-colors">
+                  Hire me
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-foreground transition-colors">
                   About
                 </Link>

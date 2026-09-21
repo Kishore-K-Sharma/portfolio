@@ -7,7 +7,9 @@
     "build": "next build",
     "postbuild": "[ \"$VERCEL_ENV\" = \"production\" ] && node scripts/indexnow.mjs || echo \"[indexnow] skipped (not production)\"",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
@@ -27,7 +29,7 @@
     "marked": "^18.0.3",
     "next": "^16.2.5",
     "next-themes": "^0.4.6",
-    "nodemailer": "^8.0.1",
+    "nodemailer": "^10.0.10",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-hook-form": "^7.50.1",
@@ -38,7 +40,7 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^22.20.4",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.0.1",
@@ -46,7 +48,8 @@
     "eslint-config-next": "^16.2.5",
     "postcss": "^8",
     "tailwindcss": "^3.3.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.0.1"
   },
   "overrides": {
     "next": {

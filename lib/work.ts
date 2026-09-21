@@ -40,7 +40,16 @@ const WORK_DIR = path.join(process.cwd(), "content", "work");
 // here so a crafted work slug can't traverse out of WORK_DIR.
 const SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
-function readSource(slug: string): { fm: Partial<WorkFrontmatter>; content: string } | null {
+type WorkSource = { fm: Partial<WorkFrontmatter>; content: string };
+
+// Content ships inside the deployment and never changes at runtime — see the
+// same note in lib/notes.ts for why memoising the reads matters here.
+// Disabled in development so editing content shows up without a restart.
+const CACHE_ENABLED = process.env.NODE_ENV !== "development";
+const sourceCache = new Map<string, WorkSource | null>();
+const listCache = new Map<boolean, WorkMeta[]>();
+
+function readSourceUncached(slug: string): WorkSource | null {
   if (!SLUG_PATTERN.test(slug)) return null;
   const mdPath = path.join(WORK_DIR, `${slug}.md`);
   const mdxPath = path.join(WORK_DIR, `${slug}.mdx`);
@@ -50,6 +59,14 @@ function readSource(slug: string): { fm: Partial<WorkFrontmatter>; content: stri
   const raw = fs.readFileSync(file, "utf8");
   const parsed = matter(raw);
   return { fm: parsed.data as Partial<WorkFrontmatter>, content: parsed.content };
+}
+
+function readSource(slug: string): WorkSource | null {
+  if (!CACHE_ENABLED) return readSourceUncached(slug);
+  if (sourceCache.has(slug)) return sourceCache.get(slug) ?? null;
+  const result = readSourceUncached(slug);
+  sourceCache.set(slug, result);
+  return result;
 }
 
 function metaFrom(slug: string, fm: Partial<WorkFrontmatter>): WorkMeta | null {
@@ -89,6 +106,16 @@ export async function loadWork(slug: string): Promise<WorkCase | null> {
 }
 
 export function listWork({ includeDrafts = false } = {}): WorkMeta[] {
+  if (CACHE_ENABLED) {
+    const hit = listCache.get(includeDrafts);
+    if (hit) return hit;
+  }
+  const result = listWorkUncached(includeDrafts);
+  if (CACHE_ENABLED) listCache.set(includeDrafts, result);
+  return result;
+}
+
+function listWorkUncached(includeDrafts: boolean): WorkMeta[] {
   if (!fs.existsSync(WORK_DIR)) return [];
   const files = fs.readdirSync(WORK_DIR).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
   return files

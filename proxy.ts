@@ -45,15 +45,11 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
+// Prefetch requests are deliberately NOT excluded here. Skipping them saved
+// nothing (the nonce is cheap) and shipped the prefetched RSC payloads with no
+// Content-Security-Policy header at all.
 export const config = {
   matcher: [
-    {
-      source:
-        "/((?!api|_next/static|_next/image|opengraph-image|favicon.ico|robots.txt|sitemap.xml|writing/rss.xml|.*\\.(?:svg|jpg|jpeg|png|webp|avif|gif|ico|woff2?|ttf|otf)).*)",
-      missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" },
-      ],
-    },
+    "/((?!api|_next/static|_next/image|opengraph-image|favicon.ico|robots.txt|sitemap.xml|writing/rss.xml|.*\\.(?:svg|jpg|jpeg|png|webp|avif|gif|ico|woff2?|ttf|otf)).*)",
   ],
 };

@@ -118,11 +118,35 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   },
 };
 
+// ── Render cache ────────────────────────────────────────────────────────────
+// Markdown sources are baked into the deployment, so a rendered result is
+// immutable for the lifetime of the process. Shiki highlighting dominates the
+// cost of renderMarkdown (hundreds of ms per post), and the root layout reads
+// headers() for the CSP nonce, which forces every page to render per request —
+// so without this every hit re-highlights the whole article.
+//
+// Disabled in development so editing a .md file shows up without a restart.
+const CACHE_ENABLED = process.env.NODE_ENV !== "development";
+const renderCache = new Map<string, Promise<string>>();
+
 /**
  * Parse markdown to safe HTML. Single entry point used by both /writing and /work.
  * Combines marked (with figure-image + shiki code renderers) and sanitize-html.
  */
 export async function renderMarkdown(source: string): Promise<string> {
+  if (!CACHE_ENABLED) return renderUncached(source);
+  const hit = renderCache.get(source);
+  if (hit) return hit;
+  // Cache the promise, not the resolved value, so concurrent requests for the
+  // same post share one shiki pass instead of racing N of them.
+  const pending = renderUncached(source);
+  renderCache.set(source, pending);
+  // A failed render must not be memoised as a permanent hole.
+  pending.catch(() => renderCache.delete(source));
+  return pending;
+}
+
+async function renderUncached(source: string): Promise<string> {
   configure();
   const rawHtml = (await marked.parse(source)) as string;
   return sanitizeHtml(rawHtml, SANITIZE_OPTIONS);

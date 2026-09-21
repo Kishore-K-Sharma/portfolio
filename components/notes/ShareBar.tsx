@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Share2, Link as LinkIcon, Check } from "lucide-react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 interface ShareBarProps {
   url: string;
@@ -13,11 +14,9 @@ interface ShareBarProps {
 
 export function ShareBar({ url, title, description, compact = false }: ShareBarProps) {
   const [copied, setCopied] = useState(false);
-  const [canNativeShare, setCanNativeShare] = useState(false);
-
-  useEffect(() => {
-    setCanNativeShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
-  }, []);
+  // navigator.share only exists on the client, so the button can only be
+  // decided after hydration — otherwise server and client markup disagree.
+  const canNativeShare = useHydrated() && typeof navigator.share === "function";
 
   const onShare = async () => {
     try {

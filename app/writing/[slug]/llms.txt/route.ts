@@ -1,8 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
 import { siteConfig } from "@/config/site";
-import { listSlugs, loadNoteMeta } from "@/lib/notes";
+import { listSlugs, loadNoteMeta, readNoteBody } from "@/lib/notes";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -22,14 +19,10 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  const notesDir = path.join(process.cwd(), "content", "notes");
-  const mdPath = path.join(notesDir, `${slug}.md`);
-  const mdxPath = path.join(notesDir, `${slug}.mdx`);
-  const file = fs.existsSync(mdPath) ? mdPath : fs.existsSync(mdxPath) ? mdxPath : null;
-  if (!file) return new Response("Not found", { status: 404 });
+  // Same slug validation + parse cache as the page route — no second reader.
+  const content = readNoteBody(slug);
+  if (content === null) return new Response("Not found", { status: 404 });
 
-  const raw = fs.readFileSync(file, "utf8");
-  const { content } = matter(raw);
   const canonical = `${siteConfig.baseUrl}/writing/${slug}`;
 
   const year = meta.date.slice(0, 4);

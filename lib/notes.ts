@@ -57,7 +57,23 @@ function wordsPerMinute(text: string): number {
   return Math.max(1, Math.round(countWords(text) / 220));
 }
 
-function readSource(slug: string): { fm: Partial<NoteFrontmatter>; content: string } | null {
+type NoteSource = { fm: Partial<NoteFrontmatter>; content: string };
+
+// ── Caches ──────────────────────────────────────────────────────────────────
+// Content files ship inside the deployment and never change at runtime, so
+// every read/parse is memoisable for the process lifetime. This matters
+// because the root layout reads headers() for the CSP nonce, which makes every
+// page render per request: without these caches, one article request re-reads
+// and re-parses all 62 markdown files (relatedNotes -> listNotes -> every
+// file), and the sitemap does it several times over.
+//
+// Disabled in development so editing content shows up without a restart.
+const CACHE_ENABLED = process.env.NODE_ENV !== "development";
+const sourceCache = new Map<string, NoteSource | null>();
+const metaCache = new Map<string, NoteMeta | null>();
+const listCache = new Map<boolean, NoteMeta[]>();
+
+function readSourceUncached(slug: string): NoteSource | null {
   if (!SLUG_PATTERN.test(slug)) return null;
   const mdPath = path.join(NOTES_DIR, `${slug}.md`);
   const mdxPath = path.join(NOTES_DIR, `${slug}.mdx`);
@@ -69,8 +85,32 @@ function readSource(slug: string): { fm: Partial<NoteFrontmatter>; content: stri
   return { fm: parsed.data as Partial<NoteFrontmatter>, content: parsed.content };
 }
 
+function readSource(slug: string): NoteSource | null {
+  if (!CACHE_ENABLED) return readSourceUncached(slug);
+  if (sourceCache.has(slug)) return sourceCache.get(slug) ?? null;
+  const result = readSourceUncached(slug);
+  sourceCache.set(slug, result);
+  return result;
+}
+
+/**
+ * Raw markdown body for a note, with frontmatter stripped. Exposed so routes
+ * that serve the source text (llms.txt) reuse the same slug validation and
+ * cache rather than re-reading the file themselves.
+ */
+export function readNoteBody(slug: string): string | null {
+  return readSource(slug)?.content ?? null;
+}
+
 /** Load metadata only — synchronous, used by listings/sitemap/OG. */
 export function loadNoteMeta(slug: string): NoteMeta | null {
+  if (CACHE_ENABLED && metaCache.has(slug)) return metaCache.get(slug) ?? null;
+  const result = loadNoteMetaUncached(slug);
+  if (CACHE_ENABLED) metaCache.set(slug, result);
+  return result;
+}
+
+function loadNoteMetaUncached(slug: string): NoteMeta | null {
   const r = readSource(slug);
   if (!r) return null;
   const { fm, content } = r;
@@ -118,6 +158,16 @@ export async function loadNote(slug: string): Promise<Note | null> {
 }
 
 export function listNotes({ includeDrafts = false } = {}): NoteMeta[] {
+  if (CACHE_ENABLED) {
+    const hit = listCache.get(includeDrafts);
+    if (hit) return hit;
+  }
+  const result = listNotesUncached(includeDrafts);
+  if (CACHE_ENABLED) listCache.set(includeDrafts, result);
+  return result;
+}
+
+function listNotesUncached(includeDrafts: boolean): NoteMeta[] {
   if (!fs.existsSync(NOTES_DIR)) return [];
   const files = fs.readdirSync(NOTES_DIR).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
   return files

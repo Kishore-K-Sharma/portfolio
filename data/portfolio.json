@@ -4,7 +4,6 @@
     "title": "Lead Full Stack Engineer",
     "tagline": "I ship end-to-end. Schema to surface. No handoffs.",
     "authorHeadline": "Lead Full Stack Engineer | Java · Spring Boot · Distributed Systems · AWS | Building Scalable Cloud-Native Platforms",
-    "experienceYears": "6.5+",
     "location": "Noida, UP",
     "email": "kishoresharma914@gmail.com",
     "linkedin": "https://www.linkedin.com/in/kishore-k-sharma",
@@ -21,7 +20,7 @@
       "instagram": "https://www.instagram.com/sharma.kishorek/"
     }
   },
-  "summary": "Six and a half years shipping end-to-end. I take features from data model to deployed UI — designing the schema, writing the services, building the screens, running the deploys. Backend-deep by training, full-stack by delivery. Built across telecom, fintech, govtech and edtech — every system shipped with measurable lift.",
+  "summary": "Seven years shipping end-to-end. I take features from data model to deployed UI — designing the schema, writing the services, building the screens, running the deploys. Backend-deep by training, full-stack by delivery. Built across telecom, fintech, govtech and edtech — every system shipped with measurable lift.",
   "manifesto": [
     "I ship end-to-end. Schema to surface, service to screen — no handoff costs, no blocked tickets, no waiting on the other team.",
     "Backend is my depth — Java/Spring Boot, Node/NestJS, microservices, AWS — but I write the React and Angular too. The same engineer ships the API and the form that calls it.",
@@ -29,16 +28,52 @@
     "Every system I have owned shipped with a number attached. If it does not move a metric, I do not ship it."
   ],
   "domains": [
-    { "id": "telecom", "name": "Telecom", "label": "Carrier-scale microservices · enterprise integrations", "since": "2023" },
-    { "id": "fintech", "name": "FinTech", "label": "Loan processing · CRM modernization", "since": "2021" },
-    { "id": "edtech", "name": "EdTech", "label": "Live-class platform · Socket.io · WebRTC", "since": "2020" },
-    { "id": "govtech", "name": "GovTech", "label": "E-governance portals at department scale", "since": "2020" }
+    {
+      "id": "telecom",
+      "name": "Telecom",
+      "label": "Carrier-scale microservices · enterprise integrations",
+      "since": "2023"
+    },
+    {
+      "id": "fintech",
+      "name": "FinTech",
+      "label": "Loan processing · CRM modernization",
+      "since": "2021"
+    },
+    {
+      "id": "edtech",
+      "name": "EdTech",
+      "label": "Live-class platform · Socket.io · WebRTC",
+      "since": "2020"
+    },
+    {
+      "id": "govtech",
+      "name": "GovTech",
+      "label": "E-governance portals at department scale",
+      "since": "2020"
+    }
   ],
   "stats": [
-    { "value": "6.5", "suffix": "+", "label": "years shipping production systems" },
-    { "value": "4", "suffix": "", "label": "verticals · telecom, fintech, govtech, edtech" },
-    { "value": "End-to-end", "suffix": "", "label": "schema → service → screen" },
-    { "value": "Cross-stack", "suffix": "", "label": "Java/Node backend · React/Angular frontend" }
+    {
+      "value": "7",
+      "suffix": "+",
+      "label": "years shipping production systems"
+    },
+    {
+      "value": "4",
+      "suffix": "",
+      "label": "verticals · telecom, fintech, govtech, edtech"
+    },
+    {
+      "value": "End-to-end",
+      "suffix": "",
+      "label": "schema → service → screen"
+    },
+    {
+      "value": "Cross-stack",
+      "suffix": "",
+      "label": "Java/Node backend · React/Angular frontend"
+    }
   ],
   "skills": {
     "backend": [

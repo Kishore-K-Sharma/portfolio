@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CategorySlug } from "@/config/categories";
+import { PAGE_SIZE } from "@/config/pagination";
 
 export type NoteSummary = {
   slug: string;
@@ -22,7 +23,7 @@ export type CategoryChip = {
   count: number;
 };
 
-const PAGE_SIZE = 6;
+
 
 interface NotesBrowserProps {
   notes: NoteSummary[];
@@ -75,10 +76,15 @@ export function NotesBrowser({
   const safePage = Math.min(page, totalPages);
   const pageNotes = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
-  // Reset to page 1 whenever the query or category changes.
-  useEffect(() => {
+  // Reset to page 1 whenever the query or category changes. Adjusted during
+  // render (React's documented "changing state when props change" pattern)
+  // rather than in an effect, which would render one frame on the stale page.
+  const filterKey = `${query}\u0000${activeCategory ?? ""}`;
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
+  if (prevFilterKey !== filterKey) {
+    setPrevFilterKey(filterKey);
     setPage(1);
-  }, [query, activeCategory]);
+  }
 
   // Keep the URL in sync with state so links are shareable.
   useEffect(() => {
@@ -97,6 +103,33 @@ export function NotesBrowser({
     setPage(next);
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
+
+  // The real URL for a given page. Pagination used to be <button onClick>,
+  // which meant every post past page 1 had no crawlable link pointing at it —
+  // a crawler saw six articles and stopped. These are now anchors carrying a
+  // genuine href, while the click handler keeps the instant client-side feel.
+  const hrefForPage = useCallback(
+    (n: number) => {
+      const params = new URLSearchParams();
+      if (query.trim()) params.set("q", query.trim());
+      if (n > 1) params.set("page", String(n));
+      if (activeCategory) params.set("category", activeCategory);
+      const qs = params.toString();
+      return qs ? `${basePath}?${qs}` : basePath;
+    },
+    [query, activeCategory, basePath],
+  );
+
+  // Let the browser handle modified clicks (new tab, new window, download) so
+  // the anchors behave like anchors; intercept only the plain left click.
+  const handlePageClick = useCallback(
+    (e: React.MouseEvent, n: number) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      goToPage(n);
+    },
+    [goToPage],
+  );
 
   const totalForLabel = activeCategory ? filtered.length : notes.length;
   const matchLabel = (() => {
@@ -225,42 +258,60 @@ export function NotesBrowser({
           aria-label="Pagination"
           className="mt-10 pt-6 border-t border-subtle/40 flex items-center justify-between gap-3"
         >
-          <button
-            type="button"
-            onClick={() => goToPage(Math.max(1, safePage - 1))}
-            disabled={safePage === 1}
-            className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            ← prev
-          </button>
+          {safePage === 1 ? (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground opacity-40 cursor-not-allowed"
+            >
+              ← prev
+            </span>
+          ) : (
+            <Link
+              href={hrefForPage(safePage - 1)}
+              rel="prev"
+              onClick={(e) => handlePageClick(e, safePage - 1)}
+              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+            >
+              ← prev
+            </Link>
+          )}
 
           <ol className="flex items-center gap-1">
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
               <li key={n}>
-                <button
-                  type="button"
-                  onClick={() => goToPage(n)}
+                <Link
+                  href={hrefForPage(n)}
+                  onClick={(e) => handlePageClick(e, n)}
                   aria-current={n === safePage ? "page" : undefined}
-                  className={`min-w-[2.5rem] h-10 px-2 rounded font-mono text-[0.78rem] transition-colors ${
+                  className={`inline-flex items-center justify-center min-w-[2.5rem] h-10 px-2 rounded font-mono text-[0.78rem] transition-colors ${
                     n === safePage
                       ? "bg-foreground text-background"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {n}
-                </button>
+                </Link>
               </li>
             ))}
           </ol>
 
-          <button
-            type="button"
-            onClick={() => goToPage(Math.min(totalPages, safePage + 1))}
-            disabled={safePage === totalPages}
-            className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            next →
-          </button>
+          {safePage === totalPages ? (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground opacity-40 cursor-not-allowed"
+            >
+              next →
+            </span>
+          ) : (
+            <Link
+              href={hrefForPage(safePage + 1)}
+              rel="next"
+              onClick={(e) => handlePageClick(e, safePage + 1)}
+              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+            >
+              next →
+            </Link>
+          )}
         </nav>
       )}
     </div>

@@ -56,32 +56,11 @@ export const metadata: Metadata = {
   },
   description:
     "Kishore Kumar Sharma (Kishore K Sharma) — Lead Full Stack Engineer. I ship end-to-end across telecom, fintech, govtech and edtech: schemas, services, and the UIs that consume them. Backend-deep by training, full-stack by delivery.",
-  keywords: [
-    "Kishore K Sharma",
-    "Kishore Kumar Sharma",
-    "Kishore Sharma",
-    "Kishore K Sharma blog",
-    "Kishore K Sharma portfolio",
-    "kishorek.dev",
-    "blogs.kishorek.dev",
-    "Lead Full Stack Engineer",
-    "Full Stack Engineer for hire",
-    "End-to-end full stack developer",
-    "MERN Stack engineer",
-    "MEAN Stack engineer",
-    "React Node.js engineer",
-    "Angular Spring Boot developer",
-    "Java Spring Boot engineer",
-    "NodeJS NestJS engineer",
-    "Microservices engineer",
-    "Distributed systems engineer",
-    "AWS Cloud engineer",
-    "Scalable backend developer India",
-    "Software Engineer Noida",
-    "Tech Lead India",
-    "AI-augmented developer",
-    "Full stack architect",
-  ],
+  // No `keywords` meta: Google has ignored it since 2009 and Bing treats it as
+  // a spam signal rather than a ranking input. The previous list was also
+  // mostly name variants, which only serve searches by people who already know
+  // the name. Discovery intent is carried by page titles, descriptions,
+  // headings and the Service node on /hire instead.
   authors: [{ name: "Kishore K Sharma", url: baseUrl }],
   creator: "Kishore K Sharma",
   publisher: "Kishore K Sharma",
@@ -131,12 +110,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    // en_IN is accurate, but on its own it reads as an India-only audience.
+    // The alternates say the same content is meant for US/UK/EU readers too.
     locale: "en_IN",
+    alternateLocale: ["en_US", "en_GB"],
     url: baseUrl,
     siteName: "Kishore K Sharma",
     title: "Kishore K Sharma — Lead Full Stack Engineer",
     description:
-      "End to end. No handoffs. Six and a half years shipping across telecom, fintech, govtech and edtech — schema to surface, with measurable lift.",
+      "End to end. No handoffs. Seven years shipping across telecom, fintech, govtech and edtech — schema to surface, with measurable lift.",
     // No static `images` here on purpose — Next.js auto-detects
     // app/opengraph-image.tsx and emits a correct 1200×630 og:image. The
     // static profile-picture.jpg is portrait (576×1024) and was breaking
@@ -169,6 +151,7 @@ export default async function RootLayout({
   const navItems = [
     { name: "Work", path: "/work" },
     { name: "Writing", path: "/writing" },
+    { name: "Hire", path: "/hire" },
     { name: "About", path: "/about" },
     { name: "Uses", path: "/uses" },
     { name: "Contact", path: "/#contact" },
@@ -198,6 +181,20 @@ export default async function RootLayout({
         image: `${baseUrl}/profile-picture.jpg`,
         email: "mailto:kishoresharma914@gmail.com",
         nationality: { "@type": "Country", name: "India" },
+        // Availability signals. Without these the graph says only where he is,
+        // which reads as an India-local practice; these say who the work is
+        // actually for and that it is delivered remotely.
+        makesOffer: { "@id": `${baseUrl}/hire/#service` },
+        workLocation: {
+          "@type": "Place",
+          name: "Remote — working with clients in Europe, the US and the Middle East",
+        },
+        seeks: {
+          "@type": "Demand",
+          name: "Contract software engineering engagements and remote full-time roles",
+          availableDeliveryMethod: "http://purl.org/goodrelations/v1#DeliveryModeDirectDownload",
+          eligibleRegion: { "@type": "GeoShape", name: "Worldwide — delivered remotely" },
+        },
         knowsLanguage: ["English", "Hindi"],
         description:
           "Kishore Kumar Sharma (known professionally as Kishore K Sharma) — senior full-stack engineer who ships end-to-end across telecom, fintech, govtech and edtech. Backend-deep by training; full-stack by delivery.",

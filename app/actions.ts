@@ -6,6 +6,8 @@ import { encode as escapeHtml } from 'html-entities'
 import { headers } from 'next/headers';
 import { isRateLimited } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
+import { stripHeaderNewlines } from '@/lib/mail-headers';
+import { failure, settleAfter, type ContactFormState } from '@/lib/contact-response';
 import { siteConfig } from '@/config/site';
 
 const contactFormSchema = z.object({
@@ -14,11 +16,7 @@ const contactFormSchema = z.object({
   message: z.string().min(10, 'Message must be at least 10 characters').max(5000),
 });
 
-export type ContactFormState = {
-  message?: string;
-  errors?: Partial<Record<'name' | 'email' | 'message', string[]>>;
-  success: boolean;
-};
+export type { ContactFormState };
 
 async function getClientIp(): Promise<string> {
   const h = await headers();
@@ -27,38 +25,28 @@ async function getClientIp(): Promise<string> {
   return h.get('x-real-ip') ?? 'unknown';
 }
 
-// CR/LF in user input can inject extra SMTP headers when interpolated into
-// Subject / From / etc. (header fields are line-delimited). Body is safe via
-// escapeHtml, but these need stripping before reaching Nodemailer headers.
-function stripHeaderNewlines(input: string): string {
-  return input.replace(/[\r\n]+/g, ' ').trim();
-}
-
 export async function submitContactForm(
   _prevState: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
+  // Every exit path below is padded to the same floor before returning — see
+  // settleAfter() for why identical text alone is not enough.
+  const startedAt = Date.now();
   const ip = await getClientIp();
 
   if (await isRateLimited(ip)) {
-    return {
-      message: 'Too many submissions. Please wait a minute and try again.',
-      success: false,
-      errors: undefined,
-    };
+    await settleAfter(startedAt);
+    return failure('rate_limited');
   }
 
   const turnstileToken = formData.get('cf-turnstile-response');
-  const turnstileOk = await verifyTurnstile(
+  const turnstile = await verifyTurnstile(
     typeof turnstileToken === 'string' ? turnstileToken : null,
     ip,
   );
-  if (!turnstileOk) {
-    return {
-      message: 'Could not verify you are human. Please refresh and try again.',
-      success: false,
-      errors: undefined,
-    };
+  if (!turnstile.ok) {
+    await settleAfter(startedAt);
+    return failure(turnstile.reason);
   }
 
   const validatedFields = contactFormSchema.safeParse({
@@ -68,6 +56,10 @@ export async function submitContactForm(
   });
 
   if (!validatedFields.success) {
+    // Field-level errors stay specific: they describe the caller's own input
+    // and reveal nothing about the backend. Still padded so the shape of a
+    // rejection never reads differently on the clock.
+    await settleAfter(startedAt);
     return {
       errors: validatedFields.error.flatten().fieldErrors,
       message: 'Please correct the errors and try again.',
@@ -82,8 +74,22 @@ export async function submitContactForm(
   const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
 
   if (!gmailUser || !gmailAppPassword) {
-    // Graceful dev fallback — no credentials configured yet
-    console.log('📬 [DEV] Contact form (Gmail not configured):', { name, email, message });
+    if (process.env.NODE_ENV === 'production') {
+      // Never report success we cannot deliver on: a misconfigured deployment
+      // would silently drop every inquiry while the sender believes it sent.
+      // The caller gets the same generic failure as every other branch — a
+      // distinct "temporarily unavailable" would advertise, to anyone probing,
+      // exactly when mail delivery is broken. The submission body is PII and
+      // never reaches the log.
+      await settleAfter(startedAt);
+      return failure('mail_not_configured');
+    }
+    // Dev fallback — no credentials configured locally. Log metadata only.
+    console.log('📬 [DEV] Contact form submission (Gmail not configured):', {
+      name,
+      email,
+      messageLength: message.length,
+    });
     return {
       message: "Thank you for reaching out! I'll get back to you soon.",
       success: true,
@@ -103,6 +109,17 @@ export async function submitContactForm(
         user: gmailUser,
         pass: gmailAppPassword,
       },
+      // Bound every stage of the SMTP conversation. An unbounded attempt lets
+      // a stalled upstream turn a delivery failure into a visibly slow
+      // response, which re-opens by the clock the branch distinction that the
+      // shared failure message closes.
+      connectionTimeout: 5_000,
+      greetingTimeout: 5_000,
+      socketTimeout: 10_000,
+      // The message is built entirely from validated fields; no file or URL
+      // references are ever resolved on our behalf.
+      disableFileAccess: true,
+      disableUrlAccess: true,
     });
 
     const siteUrl = siteConfig.baseUrl;
@@ -162,14 +179,11 @@ export async function submitContactForm(
       `,
     });
   } catch (err) {
-    console.error('Nodemailer error:', err);
-    return {
-      message: 'Failed to send message. Please try contacting me directly via email.',
-      success: false,
-      errors: undefined,
-    };
+    await settleAfter(startedAt);
+    return failure('mail_send_failed', err);
   }
 
+  await settleAfter(startedAt);
   return {
     message: "Message sent! I'll get back to you soon.",
     success: true,

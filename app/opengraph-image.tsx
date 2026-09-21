@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { experienceLabel } from "@/config/career";
 
 export const runtime = "nodejs";
 export const alt = "Kishore K Sharma — Lead Full Stack Engineer";
@@ -53,8 +54,11 @@ export default function HomeOG() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 28, color: "#F5F2ED", marginBottom: 6 }}>Kishore K Sharma</div>
+            {/* One interpolated string, not an expression beside text: Satori
+                requires an explicit display on any div with more than one
+                child, and splitting this line silently broke the OG build. */}
             <div style={{ fontSize: 18, color: "#9B9CA3" }}>
-              6.5+ yrs · Java · Spring Boot · Node · React · AWS
+              {`${experienceLabel()} yrs · Java · Spring Boot · Node · React · AWS`}
             </div>
           </div>
           <div style={{ display: "flex", gap: 8 }}>

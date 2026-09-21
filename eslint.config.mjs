@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored agent/skill tooling — not project source. `next lint` scoped
+    // itself to the app directories; plain eslint walks everything, so these
+    // have to be excluded explicitly.
+    ".claude/**",
+    ".agents/**",
+    ".docs/**",
+    ".serena/**",
   ]),
 ]);
 
