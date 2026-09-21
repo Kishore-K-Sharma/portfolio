@@ -1,0 +1,48 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-jep500">
+  <title id="t-jep500">You do not mutate final fields by reflection, but four categories of library do</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">WHO ACTUALLY CHANGES A FINAL FIELD BY REFLECTION</text>
+
+  <rect x="40" y="56" width="200" height="72" rx="6" class="a"/>
+  <text x="140" y="88" text-anchor="middle" class="mono">your code</text>
+  <text x="140" y="112" text-anchor="middle" class="acc">almost never</text>
+
+  <line x1="290" y1="92" x2="290" y2="252" class="sm"/>
+
+  <rect x="330" y="56" width="200" height="50" rx="4" class="dg"/>
+  <text x="430" y="86" text-anchor="middle" class="mono">JSON / serialization</text>
+
+  <rect x="560" y="56" width="200" height="50" rx="4" class="dg"/>
+  <text x="660" y="86" text-anchor="middle" class="mono">dependency injection</text>
+
+  <rect x="330" y="118" width="200" height="50" rx="4" class="dg"/>
+  <text x="430" y="148" text-anchor="middle" class="mono">database mapping</text>
+
+  <rect x="560" y="118" width="200" height="50" rx="4" class="dg"/>
+  <text x="660" y="148" text-anchor="middle" class="mono">mocking in tests</text>
+
+  <text x="545" y="196" text-anchor="middle" class="danger">YOUR DEPENDENCIES · CONSTANTLY</text>
+
+  <rect x="330" y="212" width="430" height="46" rx="4" class="s"/>
+  <text x="545" y="240" text-anchor="middle" class="text">you cannot fix these yourself — you wait for the maintainer</text>
+
+  <text x="400" y="290" text-anchor="middle" class="text">JEP 500 warns in Java 26 and blocks in a later release.</text>
+  <text x="400" y="312" text-anchor="middle" class="label">RUN YOUR TESTS ON A CURRENT JDK NOW · THE WARNINGS ARE THE LIST</text>
+</svg>

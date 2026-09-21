@@ -1,0 +1,44 @@
+<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-persist">
+  <title id="t-persist">Rotation removes stolen access but not the access the attacker created</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="acc">ROTATION REMOVES THIS</text>
+  <text x="440" y="32" class="danger">ROTATION DOES NOT TOUCH THIS</text>
+
+  <rect x="40" y="52" width="320" height="200" rx="6" class="a"/>
+  <text x="200" y="88" text-anchor="middle" class="mono">stolen CI token</text>
+  <text x="200" y="120" text-anchor="middle" class="mono">stolen cloud key</text>
+  <text x="200" y="152" text-anchor="middle" class="mono">stolen npm token</text>
+  <text x="200" y="184" text-anchor="middle" class="mono">stolen SSH key</text>
+  <line x1="90" y1="82" x2="310" y2="82" class="a"/>
+  <line x1="90" y1="114" x2="310" y2="114" class="a"/>
+  <line x1="90" y1="146" x2="310" y2="146" class="a"/>
+  <line x1="90" y1="178" x2="310" y2="178" class="a"/>
+  <text x="200" y="224" text-anchor="middle" class="acc">REVOKED · GONE</text>
+
+  <rect x="440" y="52" width="320" height="200" rx="6" class="dg"/>
+  <text x="600" y="88" text-anchor="middle" class="mono">editor task file</text>
+  <text x="600" y="120" text-anchor="middle" class="mono">agent settings file</text>
+  <text x="600" y="152" text-anchor="middle" class="mono">added CI workflow</text>
+  <text x="600" y="184" text-anchor="middle" class="mono">deploy key they created</text>
+  <text x="600" y="224" text-anchor="middle" class="danger">STILL WORKING</text>
+
+  <line x1="40" y1="272" x2="760" y2="272" class="sm"/>
+
+  <text x="400" y="302" text-anchor="middle" class="text">You rotated what they stole. You did not rotate what they made.</text>
+  <text x="400" y="324" text-anchor="middle" class="label">A CREDENTIAL THE ATTACKER CREATED IS NOT ON YOUR LIST</text>
+</svg>

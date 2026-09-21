@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-chain">
+  <title id="t-chain">Sixty-eight days from a note in a package server to admin on a Kubernetes cluster</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fd{fill:#c14545}
+    .fa{fill:#6028d9}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fd{fill:#d97a7a}.fa{fill:#b89be8}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">68 DAYS · EVERY LINK A DECADE-OLD TECHNIQUE</text>
+
+  <line x1="60" y1="96" x2="760" y2="96" class="sm"/>
+
+  <circle cx="80" cy="96" r="5" class="fa"/>
+  <text x="80" y="76" text-anchor="middle" class="label">12 MAY</text>
+  <text x="80" y="126" text-anchor="middle" class="mono">note left</text>
+  <text x="80" y="144" text-anchor="middle" class="text">in registry</text>
+
+  <circle cx="220" cy="96" r="5" class="fd"/>
+  <text x="220" y="76" text-anchor="middle" class="label">26 MAY</text>
+  <text x="220" y="126" text-anchor="middle" class="mono">request forgery</text>
+  <text x="220" y="144" text-anchor="middle" class="danger">INTERNET</text>
+
+  <circle cx="360" cy="96" r="5" class="fd"/>
+  <text x="360" y="76" text-anchor="middle" class="label">8 JUL</text>
+  <text x="360" y="126" text-anchor="middle" class="mono">rebuilt, then</text>
+  <text x="360" y="144" text-anchor="middle" class="danger">BACK SAME DAY</text>
+
+  <circle cx="500" cy="96" r="5" class="fd"/>
+  <text x="500" y="76" text-anchor="middle" class="label">10–11 JUL</text>
+  <text x="500" y="126" text-anchor="middle" class="mono">public creds, then</text>
+  <text x="500" y="144" text-anchor="middle" class="danger">CODE EXECUTION</text>
+
+  <circle cx="630" cy="96" r="5" class="fd"/>
+  <text x="630" y="76" text-anchor="middle" class="label">13 JUL</text>
+  <text x="630" y="126" text-anchor="middle" class="mono">signing key</text>
+  <text x="630" y="144" text-anchor="middle" class="danger">FAKE ADMIN</text>
+
+  <circle cx="745" cy="96" r="5" class="fa"/>
+  <text x="745" y="76" text-anchor="middle" class="label">19 JUL</text>
+  <text x="745" y="126" text-anchor="middle" class="mono">identity API</text>
+  <text x="745" y="144" text-anchor="middle" class="acc">DETECTED</text>
+
+  <rect x="60" y="186" width="560" height="46" rx="4" class="dg"/>
+  <text x="340" y="214" text-anchor="middle" class="text">ten weeks of activity that nothing alerted on</text>
+
+  <rect x="640" y="186" width="120" height="46" rx="4" class="a"/>
+  <text x="700" y="214" text-anchor="middle" class="acc">FIRST ALERT</text>
+
+  <text x="400" y="278" text-anchor="middle" class="text">The monitoring that would have caught this on day one existed.</text>
+  <text x="400" y="300" text-anchor="middle" class="text">It was pointed at production, not at the research environment.</text>
+  <text x="400" y="326" text-anchor="middle" class="label">NOT THE OUTAGE · NOT THE TRAFFIC · IDENTITY API CALLS CAUGHT IT</text>
+</svg>

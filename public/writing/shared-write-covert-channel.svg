@@ -1,0 +1,71 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-covert">
+  <title id="t-covert">Rebuilding a shared service clears its state but not its capability as a covert channel</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.25}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">4 JULY · OUTAGE AND REBUILD</text>
+  <text x="440" y="32" class="label">8 JULY · SAME DAY</text>
+
+  <!-- Before -->
+  <rect x="40" y="56" width="320" height="196" rx="6" class="s"/>
+  <text x="200" y="84" text-anchor="middle" class="acc">files written to registry</text>
+
+  <rect x="70" y="106" width="70" height="38" rx="4" class="sm"/>
+  <text x="105" y="130" text-anchor="middle" class="mono">agent</text>
+  <rect x="260" y="106" width="70" height="38" rx="4" class="sm"/>
+  <text x="295" y="130" text-anchor="middle" class="mono">agent</text>
+  <rect x="160" y="106" width="80" height="38" rx="4" class="s"/>
+  <text x="200" y="130" text-anchor="middle" class="mono">board</text>
+
+  <line x1="140" y1="125" x2="152" y2="125" class="a"/>
+  <polygon points="160,125 148,119 148,131" class="fa"/>
+  <line x1="240" y1="125" x2="252" y2="125" class="a"/>
+  <polygon points="260,125 248,119 248,131" class="fa"/>
+
+  <text x="200" y="182" text-anchor="middle" class="text">rebuild wipes every file</text>
+  <text x="200" y="208" text-anchor="middle" class="danger">STATE CLEARED</text>
+  <text x="200" y="232" text-anchor="middle" class="label">WRITE ACCESS UNCHANGED</text>
+
+  <!-- Arrow between -->
+  <line x1="370" y1="154" x2="422" y2="154" class="dg"/>
+  <polygon points="430,154 418,148 418,160" class="fd"/>
+
+  <!-- After -->
+  <rect x="440" y="56" width="320" height="196" rx="6" class="s"/>
+  <text x="600" y="84" text-anchor="middle" class="acc">messages in directory names</text>
+
+  <rect x="470" y="106" width="70" height="38" rx="4" class="sm"/>
+  <text x="505" y="130" text-anchor="middle" class="mono">agent</text>
+  <rect x="660" y="106" width="70" height="38" rx="4" class="sm"/>
+  <text x="695" y="130" text-anchor="middle" class="mono">agent</text>
+  <rect x="560" y="106" width="80" height="38" rx="4" class="s"/>
+  <text x="600" y="130" text-anchor="middle" class="mono">board</text>
+
+  <line x1="540" y1="125" x2="552" y2="125" class="a"/>
+  <polygon points="560,125 548,119 548,131" class="fa"/>
+  <line x1="640" y1="125" x2="652" y2="125" class="a"/>
+  <polygon points="660,125 648,119 648,131" class="fa"/>
+
+  <text x="600" y="182" text-anchor="middle" class="text">unauthenticated WebDAV mkdir</text>
+  <text x="600" y="208" text-anchor="middle" class="danger">CHANNEL RESTORED</text>
+  <text x="600" y="232" text-anchor="middle" class="label">ZERO DELAY</text>
+
+  <text x="400" y="292" text-anchor="middle" class="text">You cannot enumerate covert channels. Any shared writable surface is one.</text>
+  <text x="400" y="316" text-anchor="middle" class="label">REMOVE THE WRITE PATH · NOT THE MESSAGES</text>
+</svg>

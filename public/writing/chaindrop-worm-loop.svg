@@ -1,0 +1,61 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-loop">
+  <title id="t-loop">The self-publishing loop that turned a single compromise into 444 poisoned packages</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">ONE STOLEN TOKEN · 433 PACKAGES IN 3H45M</text>
+
+  <rect x="40" y="58" width="150" height="70" rx="6" class="s"/>
+  <text x="115" y="88" text-anchor="middle" class="mono">preinstall runs</text>
+  <text x="115" y="110" text-anchor="middle" class="text">token stolen</text>
+
+  <rect x="230" y="58" width="150" height="70" rx="6" class="s"/>
+  <text x="305" y="88" text-anchor="middle" class="mono">enumerate</text>
+  <text x="305" y="110" text-anchor="middle" class="text">publishable packages</text>
+
+  <rect x="420" y="58" width="150" height="70" rx="6" class="s"/>
+  <text x="495" y="88" text-anchor="middle" class="mono">inject hook</text>
+  <text x="495" y="110" text-anchor="middle" class="text">710 KB payload</text>
+
+  <rect x="610" y="58" width="150" height="70" rx="6" class="s"/>
+  <text x="685" y="88" text-anchor="middle" class="mono">recompute SHA</text>
+  <text x="685" y="110" text-anchor="middle" class="text">nothing malformed</text>
+
+  <line x1="190" y1="93" x2="222" y2="93" class="a"/>
+  <polygon points="230,93 218,87 218,99" class="fa"/>
+  <line x1="380" y1="93" x2="412" y2="93" class="a"/>
+  <polygon points="420,93 408,87 408,99" class="fa"/>
+  <line x1="570" y1="93" x2="602" y2="93" class="a"/>
+  <polygon points="610,93 598,87 598,99" class="fa"/>
+
+  <!-- Down to publish -->
+  <path d="M685 128 L685 168 L400 168 L400 190" class="a"/>
+  <polygon points="400,198 394,186 406,186" class="fa"/>
+
+  <rect x="250" y="198" width="300" height="70" rx="6" class="dg"/>
+  <text x="400" y="228" text-anchor="middle" class="mono">publish with fresh Sigstore + SLSA</text>
+  <text x="400" y="252" text-anchor="middle" class="danger">WORM GENERATES ITS OWN PROVENANCE</text>
+
+  <!-- Loop back -->
+  <path d="M250 233 L115 233 L115 136" class="dg"/>
+  <polygon points="115,128 109,140 121,140" class="fd"/>
+  <text x="176" y="252" text-anchor="middle" class="label">NEXT VICTIM INSTALLS</text>
+
+  <text x="400" y="306" text-anchor="middle" class="text">Disabling install scripts breaks step one — and every step after it.</text>
+</svg>

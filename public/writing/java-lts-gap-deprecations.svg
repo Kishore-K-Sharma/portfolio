@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-ltsgap">
+  <title id="t-ltsgap">Skipping releases means you never see the warnings that precede a removal</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">WHAT YOU RUN</text>
+
+  <rect x="40" y="52" width="110" height="58" rx="6" class="s"/>
+  <text x="95" y="78" text-anchor="middle" class="mono">Java 21</text>
+  <text x="95" y="98" text-anchor="middle" class="acc">LTS · today</text>
+
+  <rect x="650" y="52" width="110" height="58" rx="6" class="s"/>
+  <text x="705" y="78" text-anchor="middle" class="mono">Java 29</text>
+  <text x="705" y="98" text-anchor="middle" class="acc">LTS · next</text>
+
+  <path d="M150 81 L640 81" class="a"/>
+  <polygon points="650,81 638,75 638,87" class="fa"/>
+  <text x="400" y="70" text-anchor="middle" class="label">ONE MIGRATION</text>
+
+  <text x="40" y="150" class="label">WHAT YOU SKIP</text>
+
+  <line x1="40" y1="230" x2="760" y2="230" class="sm"/>
+
+  <g>
+    <rect x="180" y="170" width="76" height="46" rx="4" class="sm"/>
+    <text x="218" y="190" text-anchor="middle" class="mono">22–25</text>
+    <text x="218" y="208" text-anchor="middle" class="label">UNSEEN</text>
+
+    <rect x="286" y="170" width="76" height="46" rx="4" class="dg"/>
+    <text x="324" y="190" text-anchor="middle" class="mono">26</text>
+    <text x="324" y="208" text-anchor="middle" class="danger">WARNS</text>
+
+    <rect x="392" y="170" width="76" height="46" rx="4" class="sm"/>
+    <text x="430" y="190" text-anchor="middle" class="mono">27</text>
+    <text x="430" y="208" text-anchor="middle" class="label">UNSEEN</text>
+
+    <rect x="498" y="170" width="76" height="46" rx="4" class="sm"/>
+    <text x="536" y="190" text-anchor="middle" class="mono">28</text>
+    <text x="536" y="208" text-anchor="middle" class="label">UNSEEN</text>
+  </g>
+
+  <text x="324" y="256" text-anchor="middle" class="text">JEP 500 warns here</text>
+  <text x="324" y="276" text-anchor="middle" class="label">FINAL FIELD MUTATION</text>
+
+  <text x="705" y="256" text-anchor="middle" class="danger">YOU SEE ONLY</text>
+  <text x="705" y="276" text-anchor="middle" class="danger">THE REMOVAL</text>
+
+  <text x="400" y="310" text-anchor="middle" class="text">A non-blocking CI job on a current JDK turns invisible debt into a list.</text>
+</svg>
