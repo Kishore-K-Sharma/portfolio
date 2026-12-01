@@ -18,6 +18,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Only slugs from generateStaticParams exist; anything else 404s up front.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return listSlugs().map((slug) => ({ slug }));
 }
@@ -101,7 +104,7 @@ export default async function NotePage(props: Props) {
     name: "Kishore K Sharma",
     url: siteConfig.baseUrl,
     sameAs: Object.values(portfolioData.personal.social),
-    jobTitle: "Lead Full Stack Engineer",
+    jobTitle: "Module Lead",
   };
 
   const jsonLd = {

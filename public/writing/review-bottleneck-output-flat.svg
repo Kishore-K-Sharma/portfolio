@@ -1,0 +1,50 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rbflat">
+  <title id="t-rbflat">Activity per engineer rose after AI agent adoption while shipped work stayed flat</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">INPUTS PER ENGINEER</text>
+  <text x="500" y="44" text-anchor="middle" class="label">BEFORE ADOPTION</text>
+  <line x1="500" y1="52" x2="500" y2="240" class="sm"/>
+
+  <text x="40" y="75" class="mono">lines of code</text>
+  <rect x="200" y="60" width="300" height="22" rx="4" class="s"/>
+  <rect x="500" y="60" width="90" height="22" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="500" y="60" width="90" height="22" rx="4" class="a"/>
+  <text x="610" y="75" class="acc">+30%</text>
+
+  <text x="40" y="111" class="mono">commits</text>
+  <rect x="200" y="96" width="300" height="22" rx="4" class="s"/>
+  <rect x="500" y="96" width="60" height="22" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="500" y="96" width="60" height="22" rx="4" class="a"/>
+  <text x="610" y="111" class="acc">+20%</text>
+
+  <text x="40" y="147" class="mono">pull requests</text>
+  <rect x="200" y="132" width="300" height="22" rx="4" class="s"/>
+  <rect x="500" y="132" width="69" height="22" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="500" y="132" width="69" height="22" rx="4" class="a"/>
+  <text x="610" y="147" class="acc">+23%</text>
+
+  <text x="40" y="192" class="label">OUTPUT</text>
+  <text x="40" y="221" class="mono">shipped work</text>
+  <rect x="200" y="206" width="300" height="22" rx="4" class="s"/>
+  <text x="610" y="221" class="danger">FLAT</text>
+
+  <text x="400" y="280" text-anchor="middle" class="text">Every activity metric went up. The thing the activity was for did not.</text>
+</svg>

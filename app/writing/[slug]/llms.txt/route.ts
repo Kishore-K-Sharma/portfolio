@@ -4,6 +4,9 @@ import { listSlugs, loadNoteMeta, readNoteBody } from "@/lib/notes";
 export const dynamic = "force-static";
 export const revalidate = 3600;
 
+// Only slugs from generateStaticParams exist; anything else 404s up front.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return listSlugs().map((slug) => ({ slug }));
 }

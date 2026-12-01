@@ -66,7 +66,7 @@ export default function WritingIndexOG() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 22, color: "#F5F2ED" }}>Kishore K Sharma</div>
             <div style={{ fontSize: 16, color: "#9B9CA3", marginTop: 4 }}>
-              Lead Full Stack Engineer
+              Module Lead · Senior Full Stack Engineer
             </div>
           </div>
           {tags.length > 0 && (

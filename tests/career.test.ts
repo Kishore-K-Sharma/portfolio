@@ -49,6 +49,10 @@ describe("written copy agrees with the computed figure", () => {
     expect(portfolioData.summary.startsWith(`${word} years`)).toBe(true);
   });
 
+  it("keeps the resume summary in step", () => {
+    expect(portfolioData.personal.professionalSummary).toContain(`${label} years`);
+  });
+
   it("keeps the /hire FAQ in step", () => {
     const stack = FAQS.find((f) => f.q.includes("stack"))!;
     expect(stack.a).toContain(`${word} years across telecom`);

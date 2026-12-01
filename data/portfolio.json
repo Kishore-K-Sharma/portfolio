@@ -1,9 +1,11 @@
 {
   "personal": {
     "name": "Kishore K Sharma",
-    "title": "Lead Full Stack Engineer",
+    "title": "Module Lead · Senior Full Stack Engineer",
     "tagline": "I ship end-to-end. Schema to surface. No handoffs.",
-    "authorHeadline": "Lead Full Stack Engineer | Java · Spring Boot · Distributed Systems · AWS | Building Scalable Cloud-Native Platforms",
+    "authorHeadline": "Module Lead | Senior Full Stack Engineer | Java · Spring Boot · Distributed Systems · AWS | Building Scalable Cloud-Native Platforms",
+    "professionalSummary": "Full stack engineer with 7+ years of experience building Java and Spring Boot microservices with Angular frontends. Currently a Module Lead at Telus Digital on a sales lead and order platform for a US broadband provider. Previously at TCS, led a team of up to 10 developers building services for a Pan-India 4G rollout that connected 35+ enterprise systems. Have also built products in fintech, e-governance and edtech, and work hands-on with AWS, Docker, CI/CD and monitoring. Use Claude Code, Kiro and Gemini CLI daily for spec-driven development, testing and debugging, and review AI-generated code with the same rigor as a teammate's.",
+    "openTo": "Senior / lead full stack and backend roles (Java, Spring Boot, Angular), remote full-time or contract",
     "location": "Noida, UP",
     "email": "kishoresharma914@gmail.com",
     "linkedin": "https://www.linkedin.com/in/kishore-k-sharma",
@@ -77,18 +79,24 @@
   ],
   "skills": {
     "backend": [
-      "Java",
+      "Java (17, 21)",
       "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA/Hibernate",
+      "Spring WebFlux",
       "Spring Cloud",
       "Spring AOP",
+      "Apache Kafka",
       "Microservices",
-      "Node.js",
-      "Nest JS",
-      "Express.js",
       "REST APIs",
-      "JWT",
-      "OAuth2.0",
+      "SOAP",
+      "GraphQL",
+      "Node.js",
+      "NestJS",
+      "Express.js",
       "Socket.io",
+      "JWT",
+      "OAuth 2.0",
       "Maven",
       "NPM",
       "Performance Optimization",
@@ -97,6 +105,7 @@
       "Rate Limiting"
     ],
     "databases": [
+      "Oracle",
       "PostgreSQL",
       "MySQL",
       "MongoDB",
@@ -112,7 +121,11 @@
       "Git/GitHub/GitLab",
       "Grafana",
       "Shell Scripting",
-      "CI/CD"
+      "CI/CD",
+      "Kubernetes",
+      "GitLab CI/CD",
+      "Splunk",
+      "ELK"
     ],
     "architecturePractices": [
       "Microservices Architecture",
@@ -121,24 +134,42 @@
       "DSA Fundamentals",
       "ETL & Data Migration",
       "Distributed Systems",
-      "Caching Strategies"
+      "Caching Strategies",
+      "Event-Driven Architecture",
+      "API Design",
+      "LLD/HLD"
     ],
     "frontend": [
       "JavaScript (ES6)",
       "TypeScript",
+      "Angular (10 to 20)",
       "React.js",
-      "Angular (10+)",
-      "React Native"
+      "React Native",
+      "HTML",
+      "CSS"
+    ],
+    "testingQuality": [
+      "JUnit 5",
+      "Mockito",
+      "MockMvc",
+      "Unit and Integration Testing",
+      "JaCoCo",
+      "SonarQube",
+      "OWASP ZAP"
     ],
     "aiDeveloperProductivity": [
+      "Claude Code",
+      "Kiro",
+      "Gemini CLI",
+      "Amazon Q Developer",
       "GitHub Copilot",
-      "Gemini",
-      "Claude",
       "Cursor",
-      "AI assisted development",
-      "Prompt Engineering",
-      "Agentic Development workflows",
-      "Antigravity"
+      "Antigravity",
+      "Agentic workflows",
+      "Spec-driven development",
+      "Prompt and context engineering",
+      "MCP",
+      "AI-assisted code review"
     ],
     "softwareEngineering": [
       "Clean Architecture",
@@ -158,159 +189,191 @@
   "experience": [
     {
       "company": "Telus Digital",
-      "role": "Lead Full Stack Engineer",
+      "role": "Module Lead",
       "startDate": "April 2026",
       "endDate": "Present",
       "description": [
-        "Recently joined as Lead Full Stack Engineer — engagement details to follow as work goes live."
+        "Build Java 21 and Spring Boot services for the B2B Submit Lead Request API, which turns partner and retail leads into orders and routes them to one of three order-automation systems.",
+        "Work across the lead-to-installation journey: CV3 customer and credit verification, product eligibility, installation types and install scheduling, plus the Angular 20 screens agents use.",
+        "Owned the Pre-Install order feature end to end: API fields, Oracle table, Angular screens and fallout rules.",
+        "Stopped partner fallout leads from being wrongly auto-cancelled after 7 days, which had skewed lead-status reporting even when orders reached billing.",
+        "Made downstream calls safe to retry with idempotency headers on 6 endpoints, and fixed intermittent connection failures with WebClient tuning and up to 3 retries.",
+        "Masked internal database details in API error responses across 8 services, closed a PCI audit finding with server-side checks, and patched critical Log4j and Tomcat CVEs in all 17 services.",
+        "Wrote 654 tests for AffiliateService from scratch (97% coverage), grew task-service tests from 12 to 309, and added a 90% JaCoCo build gate.",
+        "Plan stories with Kiro specs and use Claude Code and Gemini CLI for multi-file changes, tests and root-cause analysis, with all output reviewed before merge.",
+        "Coordinate API contracts and releases with automation, QA and DevOps teams, review merge requests, resolve production issues with Splunk, and mentor teammates on the lead domain and AI tools."
       ],
       "technologies": [
-        "Java 17",
-        "Spring Boot 3",
-        "Node JS",
-        "Angular",
-        "React JS",
-        "Microservices",
-        "PostgreSQL",
-        "AWS",
-        "Docker",
-        "CI/CD"
-      ],
-      "projects": []
-    },
-    {
-      "company": "Tata Consultancy Services Pvt Ltd",
-      "role": "Systems Engineer",
-      "startDate": "May 2023",
-      "endDate": "April 2026",
-      "description": [
-        "Designed and delivered scalable microservices using Java 17 and Spring Boot 3 on telecom enterprise platforms.",
-        "Built workflow automation solutions improving operational efficiency and system performance.",
-        "Optimized backend APIs and databases, delivering measurable gains in response time and throughput on critical paths.",
-        "Led code quality, CI/CD governance, and secure API practices while mentoring junior engineers.",
-        "Developed shared core libraries and reusable modules to standardize services and improve maintainability.",
-        "Implemented observability with logging, monitoring, and performance metrics (Grafana, ELK).",
-        "Integrated and supported a wide range of enterprise systems with reliable and secure data exchange."
-      ],
-      "technologies": [
-        "Java 17",
-        "Spring Boot 3",
-        "Node JS",
-        "Angular",
-        "React JS",
-        "Microservices",
-        "PostgreSQL",
-        "AWS",
-        "Docker",
-        "CI/CD"
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Oracle",
+        "Angular 20",
+        "TypeScript",
+        "REST APIs",
+        "JUnit 5",
+        "Mockito",
+        "GitLab CI/CD",
+        "Splunk",
+        "Claude Code",
+        "Kiro",
+        "Gemini CLI"
       ],
       "projects": [
         {
-          "title": "Enterprise Microservices Platform",
-          "duration": "Jan 2024 - April 2026",
-          "description": "Led architectural design and development of a large-scale microservices platform for a telecom enterprise engagement. Drove integrations across multiple enterprise systems and lifted API throughput on critical paths through targeted backend optimization."
-        },
-        {
-          "title": "Telecom Planning & Operations Tooling",
-          "duration": "Jun 2023 - Dec 2023",
-          "description": "Owned and maintained a microservices-based architecture for internal telecom planning portals. Distributed-systems work focused on code optimization, performance tuning, and operational reliability across full-stack modules."
+          "title": "Sales Lead & Order Platform",
+          "duration": "Apr 2026 - Present",
+          "description": "Sales lead and order platform for a US broadband provider: 17 microservices, an Angular app and Oracle. Partner and retail leads come in through the B2B Submit Lead Request API, pass customer and credit verification and product eligibility, and are routed as orders to one of three order-automation systems through to installation scheduling."
         }
       ]
     },
     {
-      "company": "Credenc Web Technologies Pvt Ltd",
+      "company": "Tata Consultancy Services",
+      "role": "Systems Engineer",
+      "startDate": "May 2023",
+      "endDate": "April 2026",
+      "description": [
+        "Built Java 17 and Spring Boot 3 microservices supporting a Pan-India 4G rollout across 35+ enterprise systems, with Apache Kafka for asynchronous messaging between services.",
+        "Owned services for logistics, vendor workflows, site validation, purchase orders and inventory tracking.",
+        "Improved API response time and throughput by up to 30% through query and API tuning.",
+        "Built shared core libraries and central dependency management used across all services, and automated internal workflows to cut manual effort.",
+        "Developed Angular and TypeScript single-page apps with reusable components, and improved load times with change detection tuning, code splitting and smaller bundles.",
+        "Added logging and Grafana/ELK dashboards, and set up JUnit 5 and Mockito suites behind SonarQube quality gates and OWASP ZAP scans in CI/CD, using GitHub Copilot and Cursor for test scaffolding.",
+        "Led a cross-functional team of up to 10 developers through sprint planning, task allocation, code reviews and mentoring."
+      ],
+      "technologies": [
+        "Java 17",
+        "Spring Boot 3",
+        "Spring Cloud",
+        "Spring Security",
+        "Apache Kafka",
+        "Hibernate/JPA",
+        "Angular 14+",
+        "TypeScript",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Grafana",
+        "ELK",
+        "SonarQube"
+      ],
+      "projects": [
+        {
+          "title": "Pan-India 4G Rollout Platform",
+          "duration": "Jan 2024 - April 2026",
+          "description": "Java 17 and Spring Boot 3 microservices connecting 35+ enterprise systems for a Pan-India 4G rollout, with Kafka for asynchronous messaging. Owned logistics, vendor workflow, site validation, purchase order and inventory services, lifted API response time and throughput by up to 30%, and led a team of up to 10 developers."
+        },
+        {
+          "title": "Network Planning Spectrum Lease",
+          "duration": "Jun 2023 - Dec 2023",
+          "description": "Maintained the microservices behind internal network planning portals, working across both frontend and backend."
+        }
+      ]
+    },
+    {
+      "company": "Credenc Web Technologies (A Capital India Group)",
       "role": "Software Engineer",
       "startDate": "October 2021",
       "endDate": "May 2023",
       "description": [
-        "Modernized CRM and loan-processing platforms, achieving a substantial reduction in manual effort.",
-        "Integrated third-party financial APIs and automated workflows, materially shortening loan approval cycle time.",
-        "Developed scalable backend APIs using Node.js, NestJS, PostgreSQL, and MongoDB.",
-        "Built mobile and B2B/B2C applications using React Native and Angular.",
-        "Implemented AWS-based CI/CD pipelines, significantly improving deployment efficiency."
+        "Modernized legacy CRM and loan processing systems (web, CRM, credit portal, LdMS, mobile and B2B/B2C apps), making customer onboarding smoother.",
+        "Reduced manual processing effort by over 70% with external API integrations, including automated bank statement analysis.",
+        "Cut loan approval time by 50% by connecting payment gateways and lender APIs.",
+        "Built Node.js and NestJS APIs on PostgreSQL and MongoDB, plus React Native and Angular apps.",
+        "Set up AWS CI/CD pipelines for about 60% faster releases, and added Redis caching, logging and distributed tracing.",
+        "Migrated legacy systems to the new architecture with no business downtime, keeping financial data secure and compliant."
       ],
       "technologies": [
         "Node.js",
         "NestJS",
-        "React JS",
+        "Express.js",
+        "Angular 13+",
         "React Native",
-        "Angular",
+        "TypeScript",
         "PostgreSQL",
         "MongoDB",
+        "Redis",
         "AWS",
-        "Docker"
+        "Docker",
+        "JWT",
+        "OAuth 2.0",
+        "Payment Gateways"
       ],
       "projects": [
         {
           "title": "FinTech CRM & Loan Processing",
           "duration": "Oct 2021 - May 2023",
-          "description": "Spearheaded the modernization of legacy CRM and loan-processing platforms. Drove a major reduction in manual processing effort through robust API integrations, including automated bank-statement analysis. Implemented AWS CI/CD pipelines and strengthened observability."
+          "description": "Modernized legacy CRM and loan-processing platforms across web, CRM, credit portal, LdMS, mobile and B2B/B2C apps. Cut manual processing effort by over 70% with API integrations including automated bank statement analysis, cut loan approval time by 50%, and shipped about 60% faster releases with AWS CI/CD, with no business downtime during migration."
         }
       ]
     },
     {
-      "company": "Skaplink Technologies Pvt Ltd",
+      "company": "Skaplink Technologies",
       "role": "Full Stack Software Developer",
       "startDate": "March 2020",
       "endDate": "September 2021",
       "description": [
-        "Built a real-time online tutoring platform with live classrooms using Socket.io.",
-        "Developed responsive web and mobile applications using React, Angular, and React Native.",
-        "Integrated subscription-based payment systems with secure transaction handling.",
-        "Delivered government e-governance portals used at scale across multiple departments."
+        "Led development of an online tutoring platform with live classrooms using Socket.io and WebRTC.",
+        "Built web and mobile apps in React, Angular and React Native, including subscription payments.",
+        "Worked on e-governance portals (PMS, GeoTagging, Biodiversity, Asset and Attendance Management) used by several government departments.",
+        "Created dashboards and REST APIs for data exchange between these portals."
       ],
       "technologies": [
+        "JavaScript (ES6)",
         "React.js",
         "Angular",
         "React Native",
         "Node.js",
         "Socket.io",
-        "MySQL",
         "WebRTC",
-        "PHP"
+        "MySQL",
+        "REST APIs"
       ],
       "projects": [
         {
           "title": "Online Tutoring Platform",
           "duration": "Mar 2020 - Sep 2021",
-          "description": "Led the development of a real-time online tutoring platform connecting students and educators with live classroom collaboration features using Socket.io and secure payment gateways."
+          "description": "Led development of an online tutoring platform with live classrooms built on Socket.io and WebRTC, with web and mobile apps in React, Angular and React Native and subscription payments."
         },
         {
           "title": "E-Governance Portals",
           "duration": "Mar 2020 - Sep 2021",
-          "description": "Delivered end-to-end full-stack modules for e-governance systems used across multiple government departments. Built responsive dashboards and robust REST APIs."
+          "description": "Worked on e-governance portals (PMS, GeoTagging, Biodiversity, Asset and Attendance Management) used by several government departments, with dashboards and REST APIs for data exchange between them."
         }
       ]
     },
     {
-      "company": "S.S. Technologies Pvt Ltd",
+      "company": "S.S. Technologies",
       "role": "Software Developer",
       "startDate": "August 2019",
       "endDate": "March 2020",
       "description": [
-        "Developed a college automation platform improving operational efficiency by 80 percent.",
-        "Built backend APIs and dashboards using PHP, Angular, and MySQL.",
-        "Developed Android applications for parental monitoring and tracking features.",
-        "Supported end-to-end delivery including development, testing, and production rollout."
+        "Built a college automation system for admissions and fee management in PHP (Symfony), Angular and MySQL.",
+        "Developed an Android app for parents with location tracking and activity monitoring.",
+        "Gathered requirements with stakeholders and supported testing and production rollout."
       ],
       "technologies": [
         "PHP",
+        "Symfony",
         "Angular",
-        "React.js",
-        "Node.js",
+        "JavaScript (ES6)",
         "MySQL",
-        "HTML/CSS"
+        "REST APIs"
       ],
       "projects": [
         {
           "title": "College Automation Tool",
           "duration": "Aug 2019 - Mar 2020",
-          "description": "Designed and implemented a comprehensive system to improve the efficiency of college admissions and fee management processes using PHP and Angular."
+          "description": "College automation system for admissions and fee management, built in PHP (Symfony), Angular and MySQL."
         },
         {
           "title": "App Monitoring Tool for Parents",
           "duration": "Aug 2019 - Mar 2020",
-          "description": "Developed a parental control application featuring geo-tracking and activity monitoring capabilities with scalable backend APIs."
+          "description": "Android app for parents with location tracking and activity monitoring."
         }
       ]
     }
@@ -324,12 +387,12 @@
         "React",
         "Tailwind CSS"
       ],
-      "liveUrl": "https://kishore.dev"
+      "liveUrl": "https://kishorek.dev"
     }
   ],
   "education": [
     {
-      "degree": "Master of Computer Applications - MCA, Computer Science",
+      "degree": "Master of Computer Applications (MCA), Online",
       "institution": "Manipal University Jaipur",
       "startDate": "Aug 2021",
       "endDate": "Jul 2023",
@@ -343,8 +406,8 @@
       ]
     },
     {
-      "degree": "Bachelor of Science - BS, Computer Science",
-      "institution": "Gauhati University, Guwahati",
+      "degree": "B.Sc. Computer Science",
+      "institution": "Lalit Chandra Bharali College (Gauhati University)",
       "startDate": "Aug 2016",
       "endDate": "Jul 2019",
       "description": "Built a strong foundation in programming, data structures, algorithms, database systems, and web application development. Worked on practical projects involving backend APIs, frontend frameworks, and system design concepts that supported early full-stack engineering experience.",

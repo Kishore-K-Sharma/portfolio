@@ -11,11 +11,12 @@ import { DOMAIN_META, type DomainId } from "@/lib/domains";
 
 // Explicit mapping: experience index → /work slug + domain.
 // Source of truth, matches the frontmatter in content/work/*.md.
+// Order MUST match data/portfolio.json `experience` (one row per entry).
 // `slug: null` means the entry shows in the homepage timeline but has no
-// deep case-study page (e.g. current TCS engagement — kept off the public
-// /work routes for confidentiality, surfaced here only as a timeline row).
+// deep case-study page.
 const WORK_META: { slug: string | null; domain: DomainId }[] = [
-  { slug: null, domain: "telecom" },
+  { slug: "sales-lead-order-platform", domain: "telecom" }, // Telus Digital
+  { slug: "enterprise-microservices-platform", domain: "telecom" }, // Tata Consultancy Services
   { slug: "fintech-crm-loan-modernization", domain: "fintech" },
   { slug: "realtime-tutoring-platform", domain: "edtech" },
   { slug: "college-automation-platform", domain: "govtech" },

@@ -85,3 +85,29 @@ describe("tagSlug", () => {
     expect(tagSlug("Node.js")).toBe("nodejs");
   });
 });
+
+describe("resolveTagParam (tag URLs are attacker-controlled)", () => {
+  it("resolves a real tag", async () => {
+    const { listTags, tagSlug, resolveTagParam } = await import("@/lib/notes");
+    const first = listTags()[0];
+    expect(resolveTagParam(tagSlug(first.tag))?.tag).toBe(first.tag);
+  });
+
+  it("returns null for unknown text instead of echoing it", async () => {
+    const { resolveTagParam } = await import("@/lib/notes");
+    expect(resolveTagParam("Click here to claim your prize")).toBeNull();
+  });
+
+  it("does not throw on a malformed percent escape", async () => {
+    const { resolveTagParam } = await import("@/lib/notes");
+    expect(() => resolveTagParam("%zz")).not.toThrow();
+    expect(resolveTagParam("%zz")).toBeNull();
+  });
+});
+
+describe("slug lookups", () => {
+  it("rejects over-long slugs", async () => {
+    const { loadNoteMeta } = await import("@/lib/notes");
+    expect(loadNoteMeta("a".repeat(500))).toBeNull();
+  });
+});

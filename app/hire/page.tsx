@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Available for contract and remote full-time work. Java, Spring Boot, Node.js, React and AWS — legacy migrations, backend architecture, performance work and end-to-end delivery for teams in Europe, the US and the Middle East.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Hire Kishore K Sharma — Lead Full Stack Engineer",
+    title: "Hire Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
     description:
       "Contract and remote full-time engineering: legacy migration, microservice architecture, performance work and end-to-end delivery. Remote, UTC+5:30, working with clients worldwide.",
     url: PAGE_URL,

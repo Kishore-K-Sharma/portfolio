@@ -1,0 +1,59 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rcepm">
+  <title id="t-rcepm">Exploited vulnerabilities, zero-days and high-risk vulnerabilities all rose from full-year 2025 to January to August 2026</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">PER MONTH · FULL 2025 VS JAN TO AUG 2026</text>
+  <rect x="620" y="23" width="14" height="10" rx="2" class="s"/>
+  <text x="640" y="32" class="label">2025</text>
+  <rect x="690" y="23" width="14" height="10" rx="2" class="fa" fill-opacity=".2"/>
+  <rect x="690" y="23" width="14" height="10" rx="2" class="a"/>
+  <text x="710" y="32" class="label">2026</text>
+
+  <text x="40" y="84" class="mono">exploited</text>
+  <text x="230" y="67" text-anchor="end" class="label">2025</text>
+  <rect x="240" y="54" width="220" height="18" rx="4" class="s"/>
+  <text x="472" y="67" class="mono">~11 / month</text>
+  <text x="230" y="91" text-anchor="end" class="label">2026</text>
+  <rect x="240" y="78" width="360" height="18" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="240" y="78" width="360" height="18" rx="4" class="a"/>
+  <text x="612" y="91" class="acc">~18 / month</text>
+
+  <text x="40" y="152" class="mono">zero-days</text>
+  <text x="230" y="135" text-anchor="end" class="label">2025</text>
+  <rect x="240" y="122" width="160" height="18" rx="4" class="s"/>
+  <text x="412" y="135" class="mono">8 / month</text>
+  <text x="230" y="159" text-anchor="end" class="label">2026</text>
+  <rect x="240" y="146" width="220" height="18" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="240" y="146" width="220" height="18" rx="4" class="a"/>
+  <text x="472" y="159" class="acc">11 / month</text>
+
+  <line x1="40" y1="190" x2="760" y2="190" class="sm"/>
+  <text x="40" y="214" class="label">HIGH RISK · PERIOD TOTALS · OWN SCALE</text>
+  <text x="40" y="256" class="mono">high risk</text>
+  <text x="230" y="243" text-anchor="end" class="label">2025</text>
+  <rect x="240" y="230" width="134" height="18" rx="4" class="s"/>
+  <text x="386" y="243" class="mono">28 in 12 months</text>
+  <text x="230" y="267" text-anchor="end" class="label">2026</text>
+  <rect x="240" y="254" width="360" height="18" rx="4" class="fd" fill-opacity=".15"/>
+  <rect x="240" y="254" width="360" height="18" rx="4" class="dg"/>
+  <text x="612" y="267" class="danger">75 IN 8 MONTHS</text>
+
+  <text x="400" y="306" text-anchor="middle" class="text">Exploited bugs went from about 11 to 18 a month, and high-risk ones more than doubled.</text>
+</svg>

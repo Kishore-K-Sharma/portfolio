@@ -1,0 +1,68 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rbqueue">
+  <title id="t-rbqueue">A faster writing step builds a queue in front of review and stretches the time from opening a pull request to merge</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">THE DELIVERY PIPELINE</text>
+
+  <rect x="40" y="52" width="104" height="60" rx="6" class="a"/>
+  <text x="92" y="78" text-anchor="middle" class="mono">write</text>
+  <text x="92" y="98" text-anchor="middle" class="acc">MUCH FASTER</text>
+
+  <rect x="194" y="52" width="104" height="60" rx="6" class="dg"/>
+  <text x="246" y="78" text-anchor="middle" class="mono">review</text>
+  <text x="246" y="98" text-anchor="middle" class="danger">SAME SPEED</text>
+
+  <rect x="348" y="52" width="104" height="60" rx="6" class="s"/>
+  <text x="400" y="86" text-anchor="middle" class="mono">test</text>
+
+  <rect x="502" y="52" width="104" height="60" rx="6" class="s"/>
+  <text x="554" y="86" text-anchor="middle" class="mono">merge</text>
+
+  <rect x="656" y="52" width="104" height="60" rx="6" class="s"/>
+  <text x="708" y="86" text-anchor="middle" class="mono">deploy</text>
+
+  <path d="M144 82 L184 82" class="a"/>
+  <polygon points="194,82 182,76 182,88" class="fa"/>
+  <path d="M298 82 L346 82" class="s"/>
+  <path d="M336 76 L347 82 L336 88" class="s"/>
+  <path d="M452 82 L500 82" class="s"/>
+  <path d="M490 76 L501 82 L490 88" class="s"/>
+  <path d="M606 82 L654 82" class="s"/>
+  <path d="M644 76 L655 82 L644 88" class="s"/>
+
+  <rect x="148" y="134" width="80" height="14" rx="4" class="dg"/>
+  <rect x="148" y="152" width="80" height="14" rx="4" class="dg"/>
+  <rect x="148" y="170" width="80" height="14" rx="4" class="dg"/>
+  <rect x="148" y="188" width="80" height="14" rx="4" class="dg"/>
+  <text x="188" y="222" text-anchor="middle" class="danger">WAITING ON REVIEW</text>
+
+  <text x="360" y="146" class="label">TIME FROM OPENING A PR TO MERGE</text>
+  <text x="360" y="171" class="mono">before</text>
+  <rect x="440" y="158" width="200" height="18" rx="4" class="s"/>
+  <text x="650" y="171" class="label">~7 DAYS</text>
+  <text x="360" y="201" class="mono">after</text>
+  <rect x="440" y="188" width="200" height="18" rx="4" class="s"/>
+  <rect x="640" y="188" width="100" height="18" rx="4" class="fd" fill-opacity=".2"/>
+  <rect x="640" y="188" width="100" height="18" rx="4" class="dg"/>
+  <text x="740" y="226" text-anchor="end" class="danger">+~3.5 DAYS · ~49% LONGER</text>
+  <text x="360" y="250" class="label">ELAPSED TIME, NOT REVIEWER HOURS</text>
+
+  <text x="400" y="296" text-anchor="middle" class="text">Speed up one station and the work piles up in front of the next one.</text>
+</svg>

@@ -84,6 +84,9 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    /* framer-motion's useScroll measures targets against <html> as the scroll
+       container and needs it non-static to compute offsets correctly. */
+    position: relative;
   }
   body {
     @apply bg-background text-foreground font-sans;

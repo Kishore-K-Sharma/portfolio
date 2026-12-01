@@ -18,6 +18,9 @@ const DOMAIN_LABEL: Record<string, string> = {
   govtech: "GovTech",
 };
 
+// Only slugs from generateStaticParams exist; anything else 404s up front.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return listWorkSlugs().map((slug) => ({ slug }));
 }
@@ -65,7 +68,14 @@ export default async function WorkPage(props: Props) {
         "@type": "Article",
         headline: work.title,
         description: work.summary,
-        author: { "@type": "Person", name: "Kishore K Sharma", url: siteConfig.baseUrl },
+        // @id joins this to the site-wide Person entity (credentials, employers,
+        // skills) instead of declaring an anonymous second person.
+        author: {
+          "@type": "Person",
+          "@id": `${siteConfig.baseUrl}/#person`,
+          name: "Kishore K Sharma",
+          url: siteConfig.baseUrl,
+        },
         datePublished,
         dateModified: work.updated ? `${work.updated}` : datePublished,
         url,
@@ -74,6 +84,13 @@ export default async function WorkPage(props: Props) {
         // Quantified outcomes surfaced as structured facts, not just visual chips.
         about: work.outcomes.map((o) => ({ "@type": "Thing", name: `${o.label}: ${o.value}` })),
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        isPartOf: { "@id": `${siteConfig.baseUrl}/#website` },
+        // Markdown twin for AI crawlers (see ./llms.txt/route.ts).
+        encoding: {
+          "@type": "MediaObject",
+          contentUrl: `${url}/llms.txt`,
+          encodingFormat: "text/markdown",
+        },
       },
       {
         "@type": "BreadcrumbList",

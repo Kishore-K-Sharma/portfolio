@@ -1,0 +1,67 @@
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rcmap">
+  <title id="t-rcmap">What Spring Boot 4.2 deprecates and what replaces each piece</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="28" class="label">WHY NOW</text>
+
+  <rect x="40" y="40" width="300" height="56" rx="6" class="dg"/>
+  <text x="190" y="63" text-anchor="middle" class="mono">Spring Framework 7.1</text>
+  <text x="190" y="84" text-anchor="middle" class="danger">RESTTEMPLATE: FOR REMOVAL</text>
+
+  <path d="M340 68 L408 68" class="dg"/>
+  <polygon points="420,68 408,62 408,74" class="fd"/>
+
+  <rect x="420" y="40" width="340" height="56" rx="6" class="s"/>
+  <text x="590" y="63" text-anchor="middle" class="mono">Spring Boot 4.2 · 19 Nov 2026</text>
+  <text x="590" y="84" text-anchor="middle" class="label">BOOT SUPPORT DEPRECATED</text>
+
+  <text x="40" y="132" class="danger">DEPRECATED</text>
+  <text x="360" y="132" class="acc">REPLACE WITH</text>
+
+  <rect x="40" y="144" width="270" height="34" rx="4" class="sm"/>
+  <text x="56" y="165" class="mono">RestTemplate</text>
+  <path d="M310 161 L348 161" class="a"/>
+  <polygon points="360,161 348,155 348,167" class="fa"/>
+  <rect x="360" y="144" width="400" height="34" rx="4" class="a"/>
+  <text x="376" y="165" class="mono">RestClient</text>
+
+  <rect x="40" y="188" width="270" height="34" rx="4" class="sm"/>
+  <text x="56" y="209" class="mono">RestTemplateBuilder</text>
+  <path d="M310 205 L348 205" class="a"/>
+  <polygon points="360,205 348,199 348,211" class="fa"/>
+  <rect x="360" y="188" width="400" height="34" rx="4" class="a"/>
+  <text x="376" y="209" class="mono">injected RestClient.Builder</text>
+
+  <rect x="40" y="232" width="270" height="34" rx="4" class="sm"/>
+  <text x="56" y="253" class="mono">RestTemplateCustomizer</text>
+  <path d="M310 249 L348 249" class="a"/>
+  <polygon points="360,249 348,243 348,255" class="fa"/>
+  <rect x="360" y="232" width="400" height="34" rx="4" class="a"/>
+  <text x="376" y="253" class="mono">RestClientCustomizer</text>
+
+  <rect x="40" y="276" width="270" height="34" rx="4" class="sm"/>
+  <text x="56" y="297" class="mono">TestRestTemplate</text>
+  <path d="M310 293 L348 293" class="a"/>
+  <polygon points="360,293 348,287 348,299" class="fa"/>
+  <rect x="360" y="276" width="400" height="34" rx="4" class="a"/>
+  <text x="376" y="297" class="mono">RestTestClient · @AutoConfigureRestTestClient</text>
+
+  <text x="400" y="342" text-anchor="middle" class="text">Everything still compiles today. Each row is a swap you can make one file at a time.</text>
+</svg>

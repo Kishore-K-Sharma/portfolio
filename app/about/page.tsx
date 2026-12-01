@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     "About Kishore K Sharma",
     "Kishore K Sharma blog",
     "kishorek.dev",
-    "Lead Full Stack Engineer",
+    "Module Lead",
+    "Senior Full Stack Engineer",
     "Engineer profile",
     "Java Spring Boot Node.js engineer",
     "Software engineer Noida",
@@ -251,6 +252,19 @@ export default async function AboutPage() {
             >
               see work →
             </Link>
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-subtle text-foreground text-[0.85rem] hover:border-foreground/40 transition-colors"
+            >
+              full resume →
+            </Link>
+            <a
+              href="/Kishore_K_Sharma_Resume.pdf"
+              download
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-subtle text-foreground text-[0.85rem] hover:border-foreground/40 transition-colors"
+            >
+              download PDF ↓
+            </a>
             <Link
               href="/writing"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-subtle text-foreground text-[0.85rem] hover:border-foreground/40 transition-colors"

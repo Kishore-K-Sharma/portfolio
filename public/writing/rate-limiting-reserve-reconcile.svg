@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rlreserve">
+  <title id="t-rlreserve">Reserve the worst-case cost before calling the model, then refund the difference once real usage is known</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">RESERVE, THEN RECONCILE · ONE LLM CALL</text>
+
+  <rect x="40" y="56" width="150" height="86" rx="6" class="s"/>
+  <text x="115" y="82" text-anchor="middle" class="mono">1 · estimate</text>
+  <text x="115" y="104" text-anchor="middle" class="text">input 3,000</text>
+  <text x="115" y="124" text-anchor="middle" class="text">+ max_tokens 4,000</text>
+
+  <rect x="230" y="56" width="150" height="86" rx="6" class="s"/>
+  <text x="305" y="82" text-anchor="middle" class="mono">2 · reserve</text>
+  <text x="305" y="104" text-anchor="middle" class="text">cost 7,000</text>
+  <text x="305" y="124" text-anchor="middle" class="label">ATOMIC LUA</text>
+
+  <rect x="420" y="56" width="150" height="86" rx="6" class="s"/>
+  <text x="495" y="82" text-anchor="middle" class="mono">3 · call model</text>
+  <text x="495" y="104" text-anchor="middle" class="text">used 3,000 + 1,200</text>
+  <text x="495" y="124" text-anchor="middle" class="text">= 4,200 actual</text>
+
+  <rect x="610" y="56" width="150" height="86" rx="6" class="s"/>
+  <text x="685" y="82" text-anchor="middle" class="mono">4 · reconcile</text>
+  <text x="685" y="104" text-anchor="middle" class="text">refund 2,800</text>
+  <text x="685" y="124" text-anchor="middle" class="label">NEGATIVE COST</text>
+
+  <line x1="190" y1="99" x2="222" y2="99" class="a"/>
+  <polygon points="230,99 218,93 218,105" class="fa"/>
+  <line x1="380" y1="99" x2="412" y2="99" class="a"/>
+  <polygon points="420,99 408,93 408,105" class="fa"/>
+  <line x1="570" y1="99" x2="602" y2="99" class="a"/>
+  <polygon points="610,99 598,93 598,105" class="fa"/>
+
+  <path d="M305 142 L305 202" class="dg"/>
+  <polygon points="305,210 299,198 311,198" class="fd"/>
+  <text x="315" y="180" class="danger">NOT ENOUGH</text>
+  <rect x="200" y="210" width="210" height="62" rx="6" class="dg"/>
+  <text x="305" y="236" text-anchor="middle" class="danger">REJECT BEFORE THE CALL</text>
+  <text x="305" y="258" text-anchor="middle" class="mono">429 + Retry-After</text>
+
+  <path d="M685 142 L685 202" class="a"/>
+  <polygon points="685,210 679,198 691,198" class="fa"/>
+  <rect x="580" y="210" width="180" height="62" rx="6" class="a"/>
+  <text x="670" y="236" text-anchor="middle" class="acc">NET CHARGE 4,200</text>
+  <text x="670" y="258" text-anchor="middle" class="label">= ACTUAL USAGE</text>
+
+  <text x="400" y="312" text-anchor="middle" class="text">Reserving the worst case stops a burst of big requests sneaking in on hopeful estimates.</text>
+</svg>

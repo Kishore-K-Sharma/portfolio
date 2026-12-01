@@ -1,0 +1,58 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-mut-boundary">
+  <title id="t-mut-boundary">Tests at ages 12 and 25 cannot tell age &gt;= 18 apart from age &gt; 18</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="36" class="label">WHERE THE ORIGINAL AND THE MUTANT DISAGREE</text>
+
+  <text x="40" y="84" class="label">ORIGINAL · ELIGIBLE AT 18+</text>
+  <line x1="438" y1="80" x2="740" y2="80" class="a"/>
+  <circle cx="438" cy="80" r="4.5" class="fa"/>
+
+  <text x="40" y="114" class="label">MUTANT · ELIGIBLE AT 19+</text>
+  <line x1="438" y1="110" x2="740" y2="110" class="dg"/>
+  <circle cx="438" cy="110" r="4.5" class="dg"/>
+
+  <line x1="60" y1="150" x2="740" y2="150" class="s"/>
+  <text x="750" y="154" class="label">AGE</text>
+  <line x1="312" y1="144" x2="312" y2="156" class="s"/>
+  <line x1="438" y1="144" x2="438" y2="156" class="s"/>
+  <line x1="585" y1="144" x2="585" y2="156" class="s"/>
+  <text x="312" y="174" text-anchor="middle" class="mono">12</text>
+  <text x="438" y="174" text-anchor="middle" class="mono">18</text>
+  <text x="585" y="174" text-anchor="middle" class="mono">25</text>
+
+  <line x1="312" y1="180" x2="312" y2="198" class="sm"/>
+  <line x1="438" y1="180" x2="438" y2="198" class="dg"/>
+  <line x1="585" y1="180" x2="585" y2="198" class="sm"/>
+
+  <rect x="257" y="198" width="110" height="46" rx="4" class="s"/>
+  <text x="312" y="218" text-anchor="middle" class="mono">test: 12</text>
+  <text x="312" y="236" text-anchor="middle" class="label">BOTH SAY NO</text>
+
+  <rect x="383" y="198" width="110" height="46" rx="4" class="dg"/>
+  <text x="438" y="218" text-anchor="middle" class="mono">no test</text>
+  <text x="438" y="236" text-anchor="middle" class="danger">SURVIVES</text>
+
+  <rect x="530" y="198" width="110" height="46" rx="4" class="s"/>
+  <text x="585" y="218" text-anchor="middle" class="mono">test: 25</text>
+  <text x="585" y="236" text-anchor="middle" class="label">BOTH SAY YES</text>
+
+  <text x="400" y="280" text-anchor="middle" class="text">Every line ran. The one input that tells them apart was never tested.</text>
+</svg>

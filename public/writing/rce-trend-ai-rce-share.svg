@@ -1,0 +1,65 @@
+<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rceai">
+  <title id="t-rceai">Half of likely AI-found vulnerabilities lead to remote code execution, against 26 percent of the rest</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">SHARE OF BUGS THAT LEAD TO REMOTE CODE EXECUTION</text>
+
+  <line x1="470" y1="50" x2="470" y2="130" class="sm"/>
+
+  <text x="40" y="73" class="mono">likely AI-found</text>
+  <rect x="220" y="58" width="500" height="22" rx="4" class="sm"/>
+  <rect x="220" y="58" width="250" height="22" rx="4" class="fd" fill-opacity=".2"/>
+  <rect x="220" y="58" width="250" height="22" rx="4" class="dg"/>
+  <text x="482" y="73" class="danger">50%</text>
+
+  <text x="40" y="113" class="mono">found other ways</text>
+  <rect x="220" y="98" width="500" height="22" rx="4" class="sm"/>
+  <rect x="220" y="98" width="130" height="22" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="220" y="98" width="130" height="22" rx="4" class="a"/>
+  <text x="362" y="113" class="acc">26%</text>
+
+  <text x="220" y="146" text-anchor="middle" class="label">0%</text>
+  <text x="470" y="146" text-anchor="middle" class="label">50%</text>
+  <text x="720" y="146" text-anchor="middle" class="label">100%</text>
+  <text x="40" y="170" class="label">"LIKELY" IS AN ESTIMATE · CVE RECORDS HAVE NO FIELD FOR HOW A BUG WAS FOUND</text>
+
+  <line x1="40" y1="186" x2="760" y2="186" class="sm"/>
+  <text x="40" y="210" class="label">WHY THE SKEW</text>
+
+  <rect x="40" y="222" width="200" height="58" rx="6" class="s"/>
+  <text x="140" y="246" text-anchor="middle" class="mono">weeks per crash</text>
+  <text x="140" y="266" text-anchor="middle" class="label">SLOW EXPERT WORK</text>
+
+  <path d="M240 251 L290 251" class="a"/>
+  <polygon points="300,251 288,245 288,257" class="fa"/>
+
+  <rect x="300" y="222" width="200" height="58" rx="6" class="a"/>
+  <text x="400" y="246" text-anchor="middle" class="mono">AI compresses both</text>
+  <text x="400" y="266" text-anchor="middle" class="acc">DISCOVERY + EXPLOIT</text>
+
+  <path d="M500 251 L550 251" class="a"/>
+  <polygon points="560,251 548,245 548,257" class="fa"/>
+
+  <rect x="560" y="222" width="200" height="58" rx="6" class="dg"/>
+  <text x="660" y="246" text-anchor="middle" class="mono">old deep bugs surface</text>
+  <text x="660" y="266" text-anchor="middle" class="danger">NGINX 2015 · PHP 5.4</text>
+
+  <text x="400" y="314" text-anchor="middle" class="text">The bugs that took the most effort to find are the ones AI made cheapest.</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-php2shell-disk">
+  <title id="t-php2shell-disk">An updated PHP package on disk does not patch workers already running the old version in memory</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="36" class="label">WHAT THE PACKAGE MANAGER SAYS</text>
+  <text x="460" y="36" class="label">WHAT ANSWERS REQUESTS</text>
+
+  <rect x="40" y="52" width="300" height="70" rx="6" class="a"/>
+  <text x="190" y="80" text-anchor="middle" class="mono">8.4.27 installed</text>
+  <text x="190" y="104" text-anchor="middle" class="acc">PATCHED ON DISK</text>
+
+  <text x="400" y="84" text-anchor="middle" class="danger">NOT THE</text>
+  <text x="400" y="100" text-anchor="middle" class="danger">SAME</text>
+
+  <rect x="460" y="52" width="300" height="70" rx="6" class="dg"/>
+  <text x="610" y="80" text-anchor="middle" class="mono">PHP-FPM · mod_php · workers</text>
+  <text x="610" y="104" text-anchor="middle" class="danger">STILL 8.4.26 IN MEMORY</text>
+
+  <text x="40" y="164" class="label">AFTER UPDATING</text>
+
+  <rect x="40" y="180" width="165" height="64" rx="4" class="s"/>
+  <text x="122" y="204" text-anchor="middle" class="acc">1 · RESTART</text>
+  <text x="122" y="226" text-anchor="middle" class="mono">every PHP worker</text>
+
+  <path d="M205 212 L213 212" class="s"/>
+  <polygon points="223,212 213,207 213,217" class="fa"/>
+
+  <rect x="225" y="180" width="165" height="64" rx="4" class="s"/>
+  <text x="307" y="204" text-anchor="middle" class="acc">2 · REBUILD</text>
+  <text x="307" y="226" text-anchor="middle" class="mono">container images</text>
+
+  <path d="M390 212 L398 212" class="s"/>
+  <polygon points="408,212 398,207 398,217" class="fa"/>
+
+  <rect x="410" y="180" width="165" height="64" rx="4" class="s"/>
+  <text x="492" y="204" text-anchor="middle" class="acc">3 · CHECK LIVE</text>
+  <text x="492" y="226" text-anchor="middle" class="mono">phpversion()</text>
+
+  <path d="M575 212 L583 212" class="s"/>
+  <polygon points="593,212 583,207 583,217" class="fa"/>
+
+  <rect x="595" y="180" width="165" height="64" rx="4" class="s"/>
+  <text x="677" y="204" text-anchor="middle" class="acc">4 · FIND</text>
+  <text x="677" y="226" text-anchor="middle" class="mono">forgotten PHP</text>
+
+  <line x1="40" y1="270" x2="760" y2="270" class="sm"/>
+
+  <text x="400" y="300" text-anchor="middle" class="text">The package on disk protects nobody while the old process is still running.</text>
+  <text x="400" y="324" text-anchor="middle" class="label">SUSPECT PROBING? CAPTURE WORKER MEMORY BEFORE THE RESTART</text>
+</svg>

@@ -4,7 +4,7 @@ import { SERVICES } from "@/config/services";
 // nodejs, not edge: the edge runtime + next/og combination fails with WASM
 // ENOENT errors in dev in this project.
 export const runtime = "nodejs";
-export const alt = "Hire Kishore K Sharma — Lead Full Stack Engineer";
+export const alt = "Hire Kishore K Sharma — Module Lead · Senior Full Stack Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

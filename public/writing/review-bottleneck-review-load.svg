@@ -1,0 +1,64 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rbload">
+  <title id="t-rbload">Review work grew while AI review, though widely adopted, wrote a minority of review comments</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="danger">REVIEW GOT HEAVIER</text>
+
+  <rect x="40" y="48" width="340" height="36" rx="4" class="s"/>
+  <text x="56" y="71" class="mono">revision requests</text>
+  <text x="364" y="71" text-anchor="end" class="danger">~2×</text>
+
+  <rect x="40" y="92" width="340" height="36" rx="4" class="s"/>
+  <text x="56" y="115" class="mono">comments per PR</text>
+  <text x="364" y="115" text-anchor="end" class="danger">+35%</text>
+
+  <rect x="40" y="136" width="340" height="36" rx="4" class="s"/>
+  <text x="56" y="159" class="mono">share of engineers reviewing</text>
+  <text x="364" y="159" text-anchor="end" class="danger">+14%</text>
+
+  <text x="420" y="32" class="acc">AI REVIEW BY MARCH 2026</text>
+
+  <rect x="420" y="48" width="340" height="36" rx="4" class="s"/>
+  <text x="436" y="71" class="mono">firms using AI review</text>
+  <text x="744" y="71" text-anchor="end" class="acc">~80%</text>
+
+  <text x="420" y="114" class="label">WHO WROTE THE REVIEW COMMENTS</text>
+  <rect x="420" y="126" width="78" height="46" rx="4" class="fa" fill-opacity=".2"/>
+  <rect x="420" y="126" width="78" height="46" rx="4" class="a"/>
+  <text x="459" y="153" text-anchor="middle" class="acc">AI ~23%</text>
+  <rect x="498" y="126" width="262" height="46" rx="4" class="s"/>
+  <text x="629" y="153" text-anchor="middle" class="label">PEOPLE WROTE THE REST</text>
+
+  <text x="40" y="212" class="label">BEST USE: CLEAR THE CHEAP ISSUES BEFORE A PERSON LOOKS</text>
+
+  <rect x="40" y="226" width="300" height="60" rx="6" class="a"/>
+  <text x="190" y="250" text-anchor="middle" class="acc">AI FIRST PASS</text>
+  <text x="190" y="272" text-anchor="middle" class="text">style, null checks, test gaps</text>
+
+  <path d="M340 256 L450 256" class="a"/>
+  <polygon points="460,256 448,250 448,262" class="fa"/>
+  <text x="400" y="246" text-anchor="middle" class="label">THEN</text>
+
+  <rect x="460" y="226" width="300" height="60" rx="6" class="s"/>
+  <text x="610" y="250" text-anchor="middle" class="mono">human review</text>
+  <text x="610" y="272" text-anchor="middle" class="text">design, correctness, risk</text>
+
+  <text x="400" y="320" text-anchor="middle" class="text">The tool is widely installed. The human queue is still where the days go.</text>
+</svg>

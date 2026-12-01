@@ -3,7 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { listTags, notesByTag, tagSlug } from "@/lib/notes";
+import { listTags, notesByTag, resolveTagParam, tagSlug } from "@/lib/notes";
 import { safeJsonLd } from "@/lib/json-ld";
 import { siteConfig } from "@/config/site";
 import { NotesBrowser, type NoteSummary } from "@/components/notes/NotesBrowser";
@@ -12,13 +12,19 @@ interface Props {
   params: Promise<{ tag: string }>;
 }
 
+// Only real tags exist. Unknown segments 404 before any code runs.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return listTags().map(({ tag }) => ({ tag: tagSlug(tag) }));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
-  const tag = decodeURIComponent(params.tag);
+  const match = resolveTagParam(params.tag);
+  // No metadata for unknown tags: never echo URL text into <title> / OG tags.
+  if (!match) return {};
+  const tag = match.tag;
   const url = `${siteConfig.baseUrl}/writing/tag/${tagSlug(tag)}`;
   const description = `Notes on ${tag} — long-form writing on architecture, distributed systems, and shipping discipline by Kishore K Sharma.`;
   return {
@@ -55,10 +61,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function TagPage(props: Props) {
   const params = await props.params;
-  // Resolve slug back to original tag (case-insensitive match against listTags)
-  const slug = decodeURIComponent(params.tag);
-  const all = listTags();
-  const match = all.find((t) => tagSlug(t.tag) === slug);
+  const match = resolveTagParam(params.tag);
   if (!match) notFound();
 
   const notes = notesByTag(match.tag);

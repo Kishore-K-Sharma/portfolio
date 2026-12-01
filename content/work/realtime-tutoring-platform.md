@@ -1,15 +1,16 @@
 ---
-title: "Real-time Tutoring Platform · Live classrooms at scale"
+title: "Real-time Tutoring Platform · Live classrooms"
 company: "Skaplink Technologies"
 role: "Full Stack Software Developer"
 startDate: "2020-03"
 endDate: "2021-09"
 domain: "edtech"
-summary: "Led development of a real-time online tutoring platform with live virtual classrooms, used by students and educators across multiple regions. Built on WebRTC + Socket.io with secure subscription billing."
+summary: "Led development of an online tutoring platform with live classrooms on Socket.io and WebRTC, with web and mobile apps in React, Angular and React Native and subscription payments. Also worked on e-governance portals used by several government departments."
+updated: "2026-12-01"
 outcomes:
-  - { label: "Live concurrent classrooms", value: "Hundreds" }
-  - { label: "Mobile + web parity", value: "End-to-end" }
-  - { label: "Session start time", value: "Sub-second p50" }
+  - { label: "Live classrooms", value: "Socket.io + WebRTC" }
+  - { label: "Apps shipped", value: "Web + mobile" }
+  - { label: "Payments", value: "Subscriptions" }
 stack:
   - "React.js"
   - "Angular"
@@ -18,7 +19,7 @@ stack:
   - "Socket.io"
   - "WebRTC"
   - "MySQL"
-  - "PHP"
+  - "REST APIs"
 ---
 
 ## The mandate
@@ -39,8 +40,8 @@ Billing went through a payment gateway with explicit idempotency. Every charge c
 
 - **Live virtual classrooms** with voice/video/whiteboard sync (Socket.io + WebRTC SFU)
 - **Subscription billing** with idempotent payment webhook handling
-- **Cross-platform mobile** — React Native app sharing ~70% of code with the web client
-- **Government e-governance modules** — separate from the tutoring product, delivered for multiple state departments using the same shared backend pattern
+- **Cross-platform mobile** — React Native app alongside the web client
+- **E-governance portals** — separate from the tutoring product: PMS, GeoTagging, Biodiversity, Asset and Attendance Management, used by several government departments, with dashboards and REST APIs for data exchange between them
 - **Responsive web app** — built initially in React, with an Angular admin dashboard for the ops team
 
 ## What I learned

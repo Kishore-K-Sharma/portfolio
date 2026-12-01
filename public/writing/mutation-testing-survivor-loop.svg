@@ -1,0 +1,74 @@
+<svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-mut-loop">
+  <title id="t-mut-loop">Surviving mutants become precise prompts for the AI tool that wrote the tests</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="36" class="label">COVERAGE CATCHES UNTESTED CODE · PIT CATCHES TESTS THAT CHECK NOTHING</text>
+
+  <rect x="40" y="70" width="128" height="84" rx="6" class="s"/>
+  <text x="104" y="94" text-anchor="middle" class="label">STEP 01</text>
+  <text x="104" y="116" text-anchor="middle" class="mono">generate tests</text>
+  <text x="104" y="140" text-anchor="middle" class="label">AI, AS USUAL</text>
+
+  <path d="M168 112 L178 112" class="s"/>
+  <polygon points="188,112 178,107 178,117" class="fa"/>
+
+  <rect x="188" y="70" width="128" height="84" rx="6" class="s"/>
+  <text x="252" y="94" text-anchor="middle" class="label">STEP 02</text>
+  <text x="252" y="116" text-anchor="middle" class="mono">coverage gate</text>
+  <text x="252" y="140" text-anchor="middle" class="label">UNTESTED CODE</text>
+
+  <path d="M316 112 L326 112" class="s"/>
+  <polygon points="336,112 326,107 326,117" class="fa"/>
+
+  <rect x="336" y="70" width="128" height="84" rx="6" class="dg"/>
+  <text x="400" y="94" text-anchor="middle" class="label">STEP 03</text>
+  <text x="400" y="116" text-anchor="middle" class="mono">run PIT</text>
+  <text x="400" y="140" text-anchor="middle" class="danger">SURVIVORS</text>
+
+  <path d="M464 112 L474 112" class="s"/>
+  <polygon points="484,112 474,107 474,117" class="fa"/>
+
+  <rect x="484" y="70" width="128" height="84" rx="6" class="a"/>
+  <text x="548" y="94" text-anchor="middle" class="label">STEP 04</text>
+  <text x="548" y="116" text-anchor="middle" class="mono">prompt with them</text>
+  <text x="548" y="140" text-anchor="middle" class="acc">ONE MUTANT EACH</text>
+
+  <path d="M612 112 L622 112" class="s"/>
+  <polygon points="632,112 622,107 622,117" class="fa"/>
+
+  <rect x="632" y="70" width="128" height="84" rx="6" class="s"/>
+  <text x="696" y="94" text-anchor="middle" class="label">STEP 05</text>
+  <text x="696" y="116" text-anchor="middle" class="mono">review</text>
+  <text x="696" y="140" text-anchor="middle" class="label">LIKE ANY CODE</text>
+
+  <path d="M548 154 L548 190 L400 190 L400 166" class="a"/>
+  <polygon points="400,156 394,168 406,168" class="fa"/>
+  <text x="474" y="210" text-anchor="middle" class="acc">RE-RUN UNTIL THE SURVIVORS THAT MATTER ARE GONE</text>
+
+  <line x1="40" y1="232" x2="760" y2="232" class="sm"/>
+
+  <text x="40" y="260" class="label">VAGUE</text>
+  <text x="110" y="260" class="mono">"write tests for this class"</text>
+  <text x="760" y="260" text-anchor="end" class="danger">VAGUE TESTS</text>
+
+  <text x="40" y="288" class="label">SHARP</text>
+  <text x="110" y="288" class="mono">"fail when &gt;= on line 42 becomes &gt;"</text>
+  <text x="760" y="288" text-anchor="end" class="acc">A SHARP TEST</text>
+</svg>

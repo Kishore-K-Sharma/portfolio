@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 import portfolioData from "@/data/portfolio.json";
 
 type Cmd = {
@@ -20,6 +21,7 @@ export function CommandPalette() {
   const [output, setOutput] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
+  const router = useRouter();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -37,12 +39,23 @@ export function CommandPalette() {
     [close]
   );
 
+  // Client-side navigation: keeps the app shell, theme and scroll handling
+  // intact instead of a full page reload via window.location.
+  const nav = useCallback(
+    (path: string) => {
+      router.push(path);
+      close();
+    },
+    [router, close]
+  );
+
   const commands: Cmd[] = useMemo(
     () => [
-      { id: "nav-work", label: "open work", hint: "/work · all case studies", group: "navigate", run: () => { window.location.href = "/work"; close(); } },
-      { id: "nav-writing", label: "open writing", hint: "/writing · long-form", group: "navigate", run: () => { window.location.href = "/writing"; close(); } },
-      { id: "nav-about", label: "open about", hint: "/about · profile + experience", group: "navigate", run: () => { window.location.href = "/about"; close(); } },
-      { id: "nav-uses", label: "open uses", hint: "/uses · the toolkit", group: "navigate", run: () => { window.location.href = "/uses"; close(); } },
+      { id: "nav-work", label: "open work", hint: "/work · all case studies", group: "navigate", run: () => nav("/work") },
+      { id: "nav-writing", label: "open writing", hint: "/writing · long-form", group: "navigate", run: () => nav("/writing") },
+      { id: "nav-about", label: "open about", hint: "/about · profile + experience", group: "navigate", run: () => nav("/about") },
+      { id: "nav-resume", label: "open resume", hint: "/resume · experience + PDF", group: "navigate", run: () => nav("/resume") },
+      { id: "nav-uses", label: "open uses", hint: "/uses · the toolkit", group: "navigate", run: () => nav("/uses") },
       { id: "nav-cap", label: "open capability", hint: "scroll · skills", group: "navigate", run: () => go("capability") },
       { id: "nav-proof", label: "open proof", hint: "scroll · testimonials + awards", group: "navigate", run: () => go("proof") },
       { id: "nav-contact", label: "open contact", hint: "scroll · get in touch", group: "navigate", run: () => go("contact") },
@@ -56,7 +69,7 @@ export function CommandPalette() {
       { id: "ext-rss", label: "subscribe rss", hint: "↗ /writing/rss.xml", group: "external", run: () => { window.open("/writing/rss.xml", "_blank", "noopener,noreferrer"); close(); } },
       { id: "open-contact", label: "open contact form", hint: "say hi via the form", group: "external", run: () => go("contact") },
     ],
-    [go, close, resolvedTheme, setTheme]
+    [go, nav, close, resolvedTheme, setTheme]
   );
 
   const filtered = useMemo(() => {

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-apiver-pipeline">
+  <title id="t-apiver-pipeline">How Spring resolves, parses, validates and routes an API version</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="32" class="label">ONE PIPELINE, EVERY REQUEST</text>
+
+  <rect x="40" y="56" width="120" height="56" rx="6" class="s"/>
+  <text x="100" y="80" text-anchor="middle" class="mono">request</text>
+  <text x="100" y="99" text-anchor="middle" class="acc">API-Version</text>
+
+  <rect x="190" y="56" width="120" height="56" rx="6" class="s"/>
+  <text x="250" y="80" text-anchor="middle" class="mono">resolve</text>
+  <text x="250" y="99" text-anchor="middle" class="acc">read header</text>
+
+  <rect x="340" y="56" width="120" height="56" rx="6" class="s"/>
+  <text x="400" y="80" text-anchor="middle" class="mono">parse</text>
+  <text x="400" y="99" text-anchor="middle" class="acc">2.0 → number</text>
+
+  <rect x="490" y="56" width="120" height="56" rx="6" class="s"/>
+  <text x="550" y="80" text-anchor="middle" class="mono">validate</text>
+  <text x="550" y="99" text-anchor="middle" class="acc">supported?</text>
+
+  <rect x="640" y="56" width="120" height="56" rx="6" class="a"/>
+  <text x="700" y="80" text-anchor="middle" class="mono">route</text>
+  <text x="700" y="99" text-anchor="middle" class="acc">version="2.0"</text>
+
+  <path d="M160 84 L180 84" class="a"/>
+  <polygon points="190,84 180,79 180,89" class="fa"/>
+  <path d="M310 84 L330 84" class="a"/>
+  <polygon points="340,84 330,79 330,89" class="fa"/>
+  <path d="M460 84 L480 84" class="a"/>
+  <polygon points="490,84 480,79 480,89" class="fa"/>
+  <path d="M610 84 L630 84" class="a"/>
+  <polygon points="640,84 630,79 630,89" class="fa"/>
+
+  <path d="M250 112 L250 158" class="a"/>
+  <polygon points="250,168 245,158 255,158" class="fa"/>
+  <rect x="150" y="168" width="200" height="76" rx="6" class="s"/>
+  <text x="250" y="192" text-anchor="middle" class="text">no version sent</text>
+  <text x="250" y="212" text-anchor="middle" class="acc">default → 1.0</text>
+  <text x="250" y="232" text-anchor="middle" class="danger">OR REQUIRED → REJECTED</text>
+
+  <path d="M550 112 L550 158" class="dg"/>
+  <polygon points="550,168 545,158 555,158" class="fd"/>
+  <rect x="450" y="168" width="200" height="76" rx="6" class="dg"/>
+  <text x="550" y="192" text-anchor="middle" class="text">unknown, e.g. 7.3</text>
+  <text x="550" y="216" text-anchor="middle" class="danger">400 BAD REQUEST</text>
+
+  <text x="400" y="280" text-anchor="middle" class="text">Versions are compared as numbers, so 1.10 is newer than 1.9.</text>
+  <text x="400" y="312" text-anchor="middle" class="label">HOMEMADE VERSIONING USUALLY SKIPPED BOTH DOWNWARD BRANCHES</text>
+</svg>

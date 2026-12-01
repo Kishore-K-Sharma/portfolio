@@ -38,7 +38,9 @@ const WORK_DIR = path.join(process.cwd(), "content", "work");
 
 // Slug comes from URL params — see lib/notes.ts for rationale. Same constraint
 // here so a crafted work slug can't traverse out of WORK_DIR.
-const SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
+// Length-capped: slugs come from the URL, and an unbounded pattern lets
+// arbitrarily long keys reach the filesystem lookup.
+const SLUG_PATTERN = /^[a-zA-Z0-9_-]{1,120}$/;
 
 type WorkSource = { fm: Partial<WorkFrontmatter>; content: string };
 
@@ -65,7 +67,9 @@ function readSource(slug: string): WorkSource | null {
   if (!CACHE_ENABLED) return readSourceUncached(slug);
   if (sourceCache.has(slug)) return sourceCache.get(slug) ?? null;
   const result = readSourceUncached(slug);
-  sourceCache.set(slug, result);
+  // Only cache hits. Misses are keyed by whatever slug the request carried,
+  // so caching them lets anyone grow this Map without bound.
+  if (result) sourceCache.set(slug, result);
   return result;
 }
 
@@ -94,6 +98,11 @@ export function loadWorkMeta(slug: string): WorkMeta | null {
   const r = readSource(slug);
   if (!r) return null;
   return metaFrom(slug, r.fm);
+}
+
+/** Raw markdown body (no frontmatter), for the plain-text /llms.txt routes. */
+export function readWorkBody(slug: string): string | null {
+  return readSource(slug)?.content ?? null;
 }
 
 export async function loadWork(slug: string): Promise<WorkCase | null> {

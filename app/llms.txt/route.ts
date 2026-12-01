@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { listNotes } from "@/lib/notes";
 import { listWork } from "@/lib/work";
+import { careerSummaryMarkdown } from "@/lib/resume-text";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -14,7 +15,7 @@ export async function GET() {
   lines.push("# Kishore K Sharma");
   lines.push("");
   lines.push(
-    "> Kishore Kumar Sharma (known professionally and on this site as Kishore K Sharma) — Lead Full Stack Engineer (Java · Spring Boot · Distributed Systems · AWS). Personal site, engineering writing, and selected work. Markdown sources are linked below so language models can read the canonical text rather than scraping rendered HTML."
+    "> Kishore Kumar Sharma (known professionally and on this site as Kishore K Sharma) — Module Lead · Senior Full Stack Engineer (Java · Spring Boot · Distributed Systems · AWS). Personal site, engineering writing, and selected work. Markdown sources are linked below so language models can read the canonical text rather than scraping rendered HTML."
   );
   lines.push("");
   lines.push(
@@ -37,6 +38,14 @@ export async function GET() {
   lines.push("");
   lines.push(
     "Engineering focus: legacy migration and version upgrades (Java 8 to 17/21, Angular, Spring Boot), backend and microservice architecture, performance and reliability work, end-to-end feature delivery, and LLM integration for existing products."
+  );
+  lines.push("");
+  // Career facts in plain text. When someone asks an assistant for "a senior
+  // Java / Spring Boot engineer who also does Angular", this is the section
+  // that lets it answer with specifics instead of a bare name.
+  lines.push(careerSummaryMarkdown());
+  lines.push(
+    `Full resume (Markdown): ${base}/resume/llms.txt — HTML: ${base}/resume — PDF: ${base}/Kishore_K_Sharma_Resume.pdf`
   );
   lines.push("");
   lines.push("## Profiles (same person)");
@@ -66,13 +75,17 @@ export async function GET() {
     lines.push("## Work");
     lines.push("");
     for (const w of work) {
-      lines.push(`- [${w.title}](${base}/work/${w.slug}): ${w.summary ?? ""}`);
+      lines.push(
+        `- [${w.title}](${base}/work/${w.slug}/llms.txt): ${w.summary ?? ""} (HTML: ${base}/work/${w.slug}; ${w.role}, ${w.company}, ${w.startDate} – ${w.endDate})`
+      );
     }
     lines.push("");
   }
 
   lines.push("## Pages");
   lines.push("");
+  lines.push(`- [Resume](${base}/resume): experience, skills, education, certifications.`);
+  lines.push(`- [Hire](${base}/hire): services, engagement models, FAQ.`);
   lines.push(`- [About](${base}/about): background, focus areas, contact.`);
   lines.push(`- [Uses](${base}/uses): tools and setup.`);
   lines.push(`- [Writing index](${base}/writing): all notes.`);

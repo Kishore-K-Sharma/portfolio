@@ -20,6 +20,12 @@ export type { ContactFormState };
 
 async function getClientIp(): Promise<string> {
   const h = await headers();
+  // Vercel sets this from the real connection and clients cannot override it.
+  // Prefer it over x-forwarded-for, whose first entry a client can spoof on
+  // hosts that append rather than overwrite, getting a fresh rate-limit
+  // bucket per request.
+  const vercel = h.get('x-vercel-forwarded-for');
+  if (vercel) return vercel.split(',')[0].trim();
   const forwarded = h.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0].trim();
   return h.get('x-real-ip') ?? 'unknown';

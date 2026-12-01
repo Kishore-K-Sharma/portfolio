@@ -194,6 +194,7 @@ export function Contact() {
               <div
                 className="cf-turnstile"
                 data-sitekey={TURNSTILE_SITE_KEY}
+                data-action="contact"
                 data-theme="auto"
                 data-size="flexible"
               />

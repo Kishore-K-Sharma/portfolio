@@ -1,0 +1,69 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rcerrors">
+  <title id="t-rcerrors">RestTemplate applies one error handler to every call; RestClient sets a default and lets each call override it</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    .ft{fill:#1a1a24}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}.ft{fill:#e8e4d8}
+    }
+  </style>
+
+  <text x="40" y="40" class="danger">RESTTEMPLATE</text>
+  <text x="420" y="40" class="acc">RESTCLIENT</text>
+  <line x1="400" y1="28" x2="400" y2="252" class="sm"/>
+
+  <rect x="40" y="70" width="130" height="34" rx="4" class="s"/>
+  <text x="105" y="91" text-anchor="middle" class="mono">get order</text>
+  <rect x="40" y="116" width="130" height="34" rx="4" class="s"/>
+  <text x="105" y="137" text-anchor="middle" class="mono">get invoice</text>
+  <rect x="40" y="162" width="130" height="34" rx="4" class="s"/>
+  <text x="105" y="183" text-anchor="middle" class="mono">create shipment</text>
+
+  <path d="M170 87 C195 87 195 120 208 120" class="dg"/>
+  <polygon points="220,120 208,114 208,126" class="fd"/>
+  <path d="M170 133 L208 133" class="dg"/>
+  <polygon points="220,133 208,127 208,139" class="fd"/>
+  <path d="M170 179 C195 179 195 146 208 146" class="dg"/>
+  <polygon points="220,146 208,140 208,152" class="fd"/>
+
+  <rect x="220" y="100" width="160" height="66" rx="6" class="dg"/>
+  <text x="300" y="129" text-anchor="middle" class="mono">ResponseErrorHandler</text>
+  <text x="300" y="150" text-anchor="middle" class="label">WHOLE TEMPLATE</text>
+
+  <text x="210" y="228" text-anchor="middle" class="danger">ONE RULE FOR EVERY ENDPOINT</text>
+  <text x="210" y="250" text-anchor="middle" class="text">a 404 means the same thing everywhere</text>
+
+  <rect x="420" y="70" width="340" height="46" rx="6" class="a"/>
+  <text x="590" y="90" text-anchor="middle" class="mono">defaultStatusHandler(...)</text>
+  <text x="590" y="107" text-anchor="middle" class="label">CLIENT-WIDE ERROR MAPPING</text>
+
+  <path d="M500 116 L500 132" class="a"/>
+  <polygon points="500,144 494,132 506,132" class="fa"/>
+  <path d="M680 116 L680 132" class="a"/>
+  <polygon points="680,144 674,132 686,132" class="fa"/>
+
+  <rect x="420" y="144" width="160" height="52" rx="4" class="a"/>
+  <text x="500" y="165" text-anchor="middle" class="mono">get order</text>
+  <text x="500" y="184" text-anchor="middle" class="acc">.onStatus(404, ...)</text>
+
+  <rect x="600" y="144" width="160" height="52" rx="4" class="s"/>
+  <text x="680" y="165" text-anchor="middle" class="mono">get invoice</text>
+  <text x="680" y="184" text-anchor="middle" class="label">DEFAULT APPLIES</text>
+
+  <text x="590" y="228" text-anchor="middle" class="acc">OVERRIDE PER CALL</text>
+  <text x="590" y="250" text-anchor="middle" class="text">404 on orders throws OrderNotFoundException</text>
+
+  <text x="400" y="286" text-anchor="middle" class="text">Error rules move next to the request they describe.</text>
+</svg>

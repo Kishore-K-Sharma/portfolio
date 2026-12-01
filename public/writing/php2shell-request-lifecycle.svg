@@ -1,0 +1,66 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-php2shell-lifecycle">
+  <title id="t-php2shell-lifecycle">php2shell fires during PHP request setup, before the framework and your code ever run</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="36" class="label">ONE REQUEST · LEFT TO RIGHT</text>
+
+  <rect x="40" y="60" width="130" height="110" rx="6" class="s"/>
+  <text x="105" y="92" text-anchor="middle" class="label">REQUEST</text>
+  <text x="105" y="116" text-anchor="middle" class="mono">crafted by</text>
+  <text x="105" y="134" text-anchor="middle" class="mono">an attacker</text>
+  <text x="105" y="152" text-anchor="middle" class="mono">no login</text>
+
+  <path d="M170 115 L190 115" class="dg"/>
+  <polygon points="200,115 188,109 188,121" class="fd"/>
+
+  <rect x="200" y="60" width="190" height="110" rx="6" class="dg"/>
+  <text x="295" y="92" text-anchor="middle" class="danger">PHP REQUEST SETUP</text>
+  <text x="295" y="116" text-anchor="middle" class="mono">multipart parsing</text>
+  <text x="295" y="134" text-anchor="middle" class="mono">cookies</text>
+  <text x="295" y="152" text-anchor="middle" class="mono">session upload progress</text>
+
+  <path d="M390 115 L420 115" class="s"/>
+  <polygon points="430,115 418,109 418,121" class="fa"/>
+
+  <rect x="430" y="60" width="150" height="110" rx="6" class="s"/>
+  <text x="505" y="92" text-anchor="middle" class="label">FRAMEWORK BOOTS</text>
+  <text x="505" y="116" text-anchor="middle" class="mono">WordPress</text>
+  <text x="505" y="134" text-anchor="middle" class="mono">Laravel</text>
+  <text x="505" y="152" text-anchor="middle" class="mono">Drupal</text>
+
+  <path d="M580 115 L610 115" class="s"/>
+  <polygon points="620,115 608,109 608,121" class="fa"/>
+
+  <rect x="620" y="60" width="140" height="110" rx="6" class="s"/>
+  <text x="690" y="92" text-anchor="middle" class="label">YOUR CODE</text>
+  <text x="690" y="116" text-anchor="middle" class="mono">escaping</text>
+  <text x="690" y="134" text-anchor="middle" class="mono">prepared stmts</text>
+  <text x="690" y="152" text-anchor="middle" class="mono">plugin updates</text>
+
+  <path d="M200 186 V196 H390 V186" class="dg"/>
+  <text x="295" y="218" text-anchor="middle" class="danger">PHP2SHELL FIRES HERE</text>
+
+  <path d="M430 186 V196 H760 V186" class="a"/>
+  <text x="595" y="218" text-anchor="middle" class="acc">APP-LEVEL DEFENCES START HERE</text>
+
+  <line x1="40" y1="242" x2="760" y2="242" class="sm"/>
+
+  <text x="400" y="274" text-anchor="middle" class="text">Your code can be perfect and the server still belongs to someone else.</text>
+</svg>

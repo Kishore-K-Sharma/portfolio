@@ -7,6 +7,9 @@ import type { FailureReason } from "@/lib/contact-response";
 
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
+/** Must match `data-action` on the widget in components/sections/Contact.tsx. */
+export const TURNSTILE_ACTION = "contact";
+
 function expectedHostname(): string | null {
   try {
     return new URL(siteConfig.baseUrl).hostname;
@@ -18,6 +21,7 @@ function expectedHostname(): string | null {
 type TurnstileResponse = {
   success?: boolean;
   hostname?: string;
+  action?: string;
   "error-codes"?: string[];
 };
 
@@ -64,8 +68,18 @@ export async function verifyTurnstile(
 
     // Defense-in-depth: ensure the token was issued for this site, not replayed
     // from another property using the same secret.
+    // In production the hostname must be present AND match, and the token must
+    // come from the contact widget (action), so a token solved on another page
+    // or property can't be replayed here. Dev stays lenient: Cloudflare's test
+    // keys return a placeholder hostname and no action.
+    const strict = process.env.NODE_ENV === "production";
     const expected = expectedHostname();
-    if (expected && data.hostname && data.hostname !== expected) {
+    // A missing or malformed BASE_URL must not silently switch the check off.
+    if (strict && !expected) return { ok: false, reason: "captcha_misconfigured" };
+    if (expected && (strict || data.hostname) && data.hostname !== expected) {
+      return { ok: false, reason: "captcha_rejected" };
+    }
+    if (strict && data.action !== TURNSTILE_ACTION) {
       return { ok: false, reason: "captcha_rejected" };
     }
     return { ok: true };

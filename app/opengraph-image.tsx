@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { experienceLabel } from "@/config/career";
 
 export const runtime = "nodejs";
-export const alt = "Kishore K Sharma — Lead Full Stack Engineer";
+export const alt = "Kishore K Sharma — Module Lead · Senior Full Stack Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default function HomeOG() {
             <span style={{ width: 8, height: 8, borderRadius: 4, background: "#A8C8A1" }} />
             kishorek.dev
           </span>
-          <span>Lead Full Stack Engineer · Noida</span>
+          <span>Module Lead · Senior Full Stack Engineer · Noida</span>
         </div>
 
         {/* Headline */}

@@ -9,7 +9,7 @@ const PAGE_URL = `${siteConfig.baseUrl}/uses`;
 export const metadata: Metadata = {
   title: "Uses",
   description:
-    "The editor, hardware, fonts, terminal setup, and tools I reach for as a lead full stack engineer. Updated as the workflow evolves.",
+    "The editor, hardware, fonts, terminal setup, and tools I reach for as a Module Lead and senior full stack engineer. Updated as the workflow evolves.",
   alternates: { canonical: `${siteConfig.baseUrl}/uses` },
   openGraph: {
     title: "Uses — Kishore K Sharma",
@@ -159,7 +159,7 @@ export default async function UsesPage() {
           </h1>
           <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground text-pretty">
             Editor, languages, stack, cloud, AI workflow, hardware, fonts. The toolkit of a
-            lead full stack engineer in 2026 — what I actually use, with the trade-offs in plain language.
+            Module Lead and senior full stack engineer in 2026 — what I actually use, with the trade-offs in plain language.
             Updated as the workflow evolves.
           </p>
         </header>

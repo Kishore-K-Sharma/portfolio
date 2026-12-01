@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { siteConfig } from "@/config/site";
 import { safeJsonLd } from "@/lib/json-ld";
 import portfolioData from "@/data/portfolio.json";
+import { experienceLabel } from "@/config/career";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/Navigation";
@@ -51,11 +52,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Kishore K Sharma — Lead Full Stack Engineer",
+    default: "Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
     template: "%s · Kishore K Sharma",
   },
-  description:
-    "Kishore Kumar Sharma (Kishore K Sharma) — Lead Full Stack Engineer. I ship end-to-end across telecom, fintech, govtech and edtech: schemas, services, and the UIs that consume them. Backend-deep by training, full-stack by delivery.",
+  // Leads with role, years and stack — the terms a recruiter or an AI
+  // assistant matches on — then availability. ~155 chars so it isn't cut.
+  description: `Kishore K Sharma — Module Lead · Senior Full Stack Engineer, ${experienceLabel()} years in Java, Spring Boot microservices & Angular. Open to senior and lead roles, remote or contract.`,
   // No `keywords` meta: Google has ignored it since 2009 and Bing treats it as
   // a spam signal rather than a ranking input. The previous list was also
   // mostly name variants, which only serve searches by people who already know
@@ -116,7 +118,7 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US", "en_GB"],
     url: baseUrl,
     siteName: "Kishore K Sharma",
-    title: "Kishore K Sharma — Lead Full Stack Engineer",
+    title: "Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
     description:
       "End to end. No handoffs. Seven years shipping across telecom, fintech, govtech and edtech — schema to surface, with measurable lift.",
     // No static `images` here on purpose — Next.js auto-detects
@@ -126,7 +128,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kishore K Sharma — Lead Full Stack Engineer",
+    title: "Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
     description:
       "End to end. No handoffs. Enterprise integrations across four verticals — every system shipped with measurable lift.",
     // Twitter card image inherits from openGraph.images / opengraph-image.tsx.
@@ -152,6 +154,7 @@ export default async function RootLayout({
     { name: "Work", path: "/work" },
     { name: "Writing", path: "/writing" },
     { name: "Hire", path: "/hire" },
+    { name: "Resume", path: "/resume" },
     { name: "About", path: "/about" },
     { name: "Uses", path: "/uses" },
     { name: "Contact", path: "/#contact" },
@@ -176,7 +179,7 @@ export default async function RootLayout({
         givenName: "Kishore",
         additionalName: "Kumar",
         familyName: "Sharma",
-        jobTitle: "Lead Full Stack Engineer",
+        jobTitle: "Module Lead",
         url: baseUrl,
         image: `${baseUrl}/profile-picture.jpg`,
         email: "mailto:kishoresharma914@gmail.com",
@@ -195,9 +198,9 @@ export default async function RootLayout({
           availableDeliveryMethod: "http://purl.org/goodrelations/v1#DeliveryModeDirectDownload",
           eligibleRegion: { "@type": "GeoShape", name: "Worldwide — delivered remotely" },
         },
-        knowsLanguage: ["English", "Hindi"],
+        knowsLanguage: portfolioData.languages.map((l) => l.language),
         description:
-          "Kishore Kumar Sharma (known professionally as Kishore K Sharma) — senior full-stack engineer who ships end-to-end across telecom, fintech, govtech and edtech. Backend-deep by training; full-stack by delivery.",
+          portfolioData.personal.professionalSummary,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Noida",
@@ -210,6 +213,10 @@ export default async function RootLayout({
           url: "https://www.telusdigital.com",
         },
         alumniOf: [
+          ...portfolioData.experience.slice(1).map((e) => ({
+            "@type": "Organization",
+            name: e.company,
+          })),
           {
             "@type": "CollegeOrUniversity",
             name: "Manipal University Jaipur",
@@ -227,6 +234,16 @@ export default async function RootLayout({
         // the same person." Sourced from portfolio.json so every surface stays
         // in sync.
         sameAs: Object.values(portfolioData.personal.social),
+        // Verifiable credentials — each links to the issuer's certificate page,
+        // which is what lets a search engine or assistant treat it as a fact.
+        hasCredential: portfolioData.certifications.map((c) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: c.title,
+          credentialCategory: "certificate",
+          url: c.link,
+          recognizedBy: { "@type": "Organization", name: c.issuer },
+        })),
+        award: portfolioData.awards.map((a) => a.title),
         knowsAbout: [
           "Full Stack Development",
           "End-to-end Feature Delivery",
@@ -242,6 +259,25 @@ export default async function RootLayout({
           "AWS",
           "System Design",
           "API Architecture",
+          "Java 21",
+          "Spring Security",
+          "Spring WebFlux",
+          "Apache Kafka",
+          "Event-Driven Architecture",
+          "Oracle",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "Kubernetes",
+          "CI/CD",
+          "JUnit 5",
+          "Test Automation",
+          "API Security",
+          "Idempotency and Retry Patterns",
+          "AI-Assisted Development",
+          "Claude Code",
+          "Spec-Driven Development",
+          "Technical Leadership",
         ],
         // Structured Occupation — the signal Google uses to place a person in a
         // professional/job entity panel. `skills` is a comma-delimited string
@@ -250,18 +286,24 @@ export default async function RootLayout({
         // — no defensible figure, and a fabricated one would be a quality risk.
         hasOccupation: {
           "@type": "Occupation",
-          name: "Lead Full Stack Engineer",
+          name: "Senior Full Stack Engineer",
           occupationLocation: {
             "@type": "City",
             name: "Noida, Uttar Pradesh, India",
           },
-          skills:
-            "Java, Spring Boot, Node.js, NestJS, React, Angular, React Native, Microservices, Distributed Systems, AWS, System Design, API Architecture",
+          skills: [
+            ...portfolioData.skills.backend,
+            ...portfolioData.skills.frontend,
+            ...portfolioData.skills.databases,
+            ...portfolioData.skills.testingQuality,
+          ].join(", "),
+          experienceRequirements: `${experienceLabel()} years of professional experience`,
           responsibilities: [
-            "Own features end-to-end: schema design, service implementation, and the UI that consumes them",
-            "Architect scalable, resilient backend systems and clean API boundaries",
-            "Lead delivery across telecom, fintech, govtech and edtech engagements",
-            "Provide technical guidance and mentorship to engineering teams",
+            "Build Java and Spring Boot microservices and the Angular screens that use them, end to end",
+            "Make service-to-service calls reliable: idempotency, safe retries, observability",
+            "Fix security and compliance findings across services (OWASP, PCI, CVEs)",
+            "Enforce quality with automated tests and coverage gates in CI/CD",
+            "Lead and mentor developers, review code, and coordinate releases across teams",
           ],
         },
       },
@@ -272,7 +314,7 @@ export default async function RootLayout({
         "@type": "ProfilePage",
         "@id": `${baseUrl}/#profilepage`,
         url: baseUrl,
-        name: "Kishore K Sharma — Lead Full Stack Engineer",
+        name: "Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
         mainEntity: { "@id": `${baseUrl}/#person` },
         isPartOf: { "@id": `${baseUrl}/#website` },
       },
@@ -283,7 +325,7 @@ export default async function RootLayout({
         name: "Kishore K Sharma",
         alternateName: "kishorek.dev",
         description:
-          "Personal site of Kishore K Sharma — Lead Full Stack Engineer. Case studies, long-form writing, and the toolkit behind the work.",
+          "Personal site of Kishore K Sharma — Module Lead · Senior Full Stack Engineer. Case studies, long-form writing, and the toolkit behind the work.",
         inLanguage: "en",
         publisher: { "@id": `${baseUrl}/#person` },
         // Tells Google the site has a search-shaped surface (Writing search).
@@ -314,7 +356,9 @@ export default async function RootLayout({
   const relMeLinks = Object.values(portfolioData.personal.social);
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+    // data-scroll-behavior: lets Next.js turn smooth scrolling off during
+    // route transitions so navigation jumps to the top instead of animating.
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -1,0 +1,83 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-php2shell-bugs">
+  <title id="t-php2shell-bugs">The two php2shell bugs: cleanup after an out-of-memory failure, and state that outlives its request</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .sm{stroke:#b3b3bd;fill:none;stroke-width:1;stroke-dasharray:4 4}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fa{fill:#6028d9}
+    .fd{fill:#c14545}
+    @media (prefers-color-scheme: dark){
+      .text{fill:#e8e4d8}.label{fill:#9c9ca6}.mono{fill:#e8e4d8}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.sm{stroke:#4a4a55}.a{stroke:#b89be8}.dg{stroke:#d97a7a}
+      .fa{fill:#b89be8}.fd{fill:#d97a7a}
+    }
+  </style>
+
+  <text x="40" y="36" class="label">CVE-2026-109618 · OUT OF MEMORY MID-SETUP</text>
+
+  <rect x="40" y="52" width="150" height="56" rx="6" class="s"/>
+  <text x="115" y="74" text-anchor="middle" class="label">SETUP STARTS</text>
+  <text x="115" y="96" text-anchor="middle" class="mono">form, uploads</text>
+
+  <path d="M190 80 L206 80" class="s"/>
+  <polygon points="216,80 204,74 204,86" class="fd"/>
+
+  <rect x="216" y="52" width="150" height="56" rx="6" class="dg"/>
+  <text x="291" y="74" text-anchor="middle" class="danger">OUT OF MEMORY</text>
+  <text x="291" y="96" text-anchor="middle" class="mono">PHP stops halfway</text>
+
+  <path d="M366 80 L382 80" class="dg"/>
+  <polygon points="392,80 380,74 380,86" class="fd"/>
+
+  <rect x="392" y="52" width="180" height="56" rx="6" class="dg"/>
+  <text x="482" y="74" text-anchor="middle" class="danger">CLEANUP RUNS</text>
+  <text x="482" y="96" text-anchor="middle" class="mono">trusts half-built data</text>
+
+  <path d="M572 80 L588 80" class="dg"/>
+  <polygon points="598,80 586,74 586,86" class="fd"/>
+
+  <rect x="598" y="52" width="162" height="56" rx="6" class="dg"/>
+  <text x="679" y="74" text-anchor="middle" class="danger">MEMORY CORRUPTION</text>
+  <text x="679" y="96" text-anchor="middle" class="mono">path to RCE</text>
+
+  <line x1="40" y1="138" x2="760" y2="138" class="sm"/>
+
+  <text x="40" y="170" class="label">CVE-2026-109619 · STATE OUTLIVES ITS REQUEST</text>
+
+  <rect x="40" y="186" width="150" height="56" rx="6" class="s"/>
+  <text x="115" y="208" text-anchor="middle" class="label">REQUEST 1</text>
+  <text x="115" y="230" text-anchor="middle" class="mono">creates state</text>
+
+  <path d="M190 214 L206 214" class="s"/>
+  <polygon points="216,214 204,208 204,220" class="fa"/>
+
+  <rect x="216" y="186" width="150" height="56" rx="6" class="s"/>
+  <text x="291" y="208" text-anchor="middle" class="label">REQUEST 1 ENDS</text>
+  <text x="291" y="230" text-anchor="middle" class="mono">memory reused</text>
+
+  <path d="M366 214 L382 214" class="s"/>
+  <polygon points="392,214 380,208 380,220" class="fd"/>
+
+  <rect x="392" y="186" width="180" height="56" rx="6" class="dg"/>
+  <text x="482" y="208" text-anchor="middle" class="danger">REQUEST 2 · SAME WORKER</text>
+  <text x="482" y="230" text-anchor="middle" class="mono">uses stale pointer</text>
+
+  <path d="M572 214 L588 214" class="dg"/>
+  <polygon points="598,214 586,208 586,220" class="fd"/>
+
+  <rect x="598" y="186" width="162" height="56" rx="6" class="dg"/>
+  <text x="679" y="208" text-anchor="middle" class="danger">USE-AFTER-FREE</text>
+  <text x="679" y="230" text-anchor="middle" class="mono">can leak memory</text>
+
+  <path d="M115 242 V262 H482 V252" class="dg"/>
+  <polygon points="482,242 476,254 488,254" class="fd"/>
+  <text x="298" y="280" text-anchor="middle" class="danger">STATE NEVER THROWN AWAY</text>
+
+  <text x="400" y="320" text-anchor="middle" class="text">Both start in PHP's own bookkeeping, not in anything your application wrote.</text>
+</svg>

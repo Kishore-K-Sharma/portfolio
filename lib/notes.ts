@@ -47,7 +47,9 @@ const NOTES_DIR = path.join(process.cwd(), "content", "notes");
 // Slug comes from URL params on dynamic routes — restrict to filename-safe
 // characters so a crafted slug (e.g. "..%2F..%2FREADME") can't escape NOTES_DIR
 // via path.join, which only collapses ".." segments without bounding the result.
-const SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
+// Length-capped: slugs come from the URL, and an unbounded pattern lets
+// arbitrarily long keys reach the filesystem lookup.
+const SLUG_PATTERN = /^[a-zA-Z0-9_-]{1,120}$/;
 
 function countWords(text: string): number {
   return text.replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean).length;
@@ -89,7 +91,9 @@ function readSource(slug: string): NoteSource | null {
   if (!CACHE_ENABLED) return readSourceUncached(slug);
   if (sourceCache.has(slug)) return sourceCache.get(slug) ?? null;
   const result = readSourceUncached(slug);
-  sourceCache.set(slug, result);
+  // Only cache hits. Misses are keyed by whatever slug the request carried,
+  // so caching them lets anyone grow this Map without bound.
+  if (result) sourceCache.set(slug, result);
   return result;
 }
 
@@ -106,7 +110,7 @@ export function readNoteBody(slug: string): string | null {
 export function loadNoteMeta(slug: string): NoteMeta | null {
   if (CACHE_ENABLED && metaCache.has(slug)) return metaCache.get(slug) ?? null;
   const result = loadNoteMetaUncached(slug);
-  if (CACHE_ENABLED) metaCache.set(slug, result);
+  if (CACHE_ENABLED && result) metaCache.set(slug, result);
   return result;
 }
 
@@ -231,4 +235,20 @@ export function relatedNotes(currentSlug: string): { prev: NoteMeta | null; next
   if (prevIdx === nextIdx) prevIdx = (prevIdx + 1) % others.length;
 
   return { prev: others[prevIdx], next: others[nextIdx] };
+}
+
+/**
+ * Resolve a tag URL segment to a real tag, or null. Accepts both raw and
+ * already-decoded params, and never throws on a malformed `%` escape (which
+ * previously turned /writing/tag/%zz into a 500). Callers must 404 on null and
+ * never render the raw segment: it is attacker-controlled text.
+ */
+export function resolveTagParam(raw: string): { tag: string; count: number } | null {
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    // malformed escape: fall through with the raw value
+  }
+  return listTags().find((t) => tagSlug(t.tag) === decoded || tagSlug(t.tag) === raw) ?? null;
 }

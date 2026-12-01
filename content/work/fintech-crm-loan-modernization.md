@@ -5,12 +5,13 @@ role: "Software Engineer"
 startDate: "2021-10"
 endDate: "2023-05"
 domain: "fintech"
-summary: "Modernized legacy CRM and loan-processing platforms for a fintech client. Cut manual processing effort by roughly 60%, shortened loan-approval cycle time by about 40%, and moved deploys from manual-and-hourly to automated-and-many-per-day."
+updated: "2026-12-01"
+summary: "Modernized legacy CRM and loan-processing platforms for a fintech client. Cut manual processing effort by over 70%, cut loan-approval time by 50%, and shipped releases about 60% faster with automated AWS CI/CD."
 outcomes:
-  - { label: "Manual effort", value: "~60% less" }
-  - { label: "Loan approval time", value: "~40% faster" }
-  - { label: "Deploy cadence", value: "Manual → daily" }
-  - { label: "B2B/B2C apps shipped", value: "4" }
+  - { label: "Manual effort", value: "70%+ less" }
+  - { label: "Loan approval time", value: "50% faster" }
+  - { label: "Release speed", value: "~60% faster" }
+  - { label: "Migration downtime", value: "None" }
 stack:
   - "Node.js"
   - "NestJS"
@@ -37,15 +38,16 @@ We didn't have the luxury of a six-month freeze. The business kept running. So w
 
 NestJS gave us the structure to make this scale. Decorators for validation, modules for capability boundaries, dependency injection that made testing painless. We kept React for the customer-facing apps, Angular for the heavier internal portals (it was already there and worked), and React Native for the field-ops mobile app.
 
-The hard part was data. Legacy ran on tightly-coupled SQL with stored procedures full of business logic. We didn't try to rewrite the database overnight. Instead, we treated the database as a contract: the new services read and wrote the same tables, but only via well-defined queries that we could replace later. After eighteen months, the stored procedures were gone. Nobody noticed because the migration happened a slice at a time.
+The hard part was data. Legacy ran on tightly-coupled SQL with stored procedures full of business logic. We didn't try to rewrite the database overnight. Instead, we treated the database as a contract: the new services read and wrote the same tables, but only via well-defined queries that we could replace later. Business logic moved out of the stored procedures one slice at a time, which is how the migration ran with no business downtime.
 
 ## What I shipped
 
-- **Bank-statement analysis API** — automated a previously manual review step, cutting per-application processing effort by roughly 60%
-- **Loan-approval workflow service** — orchestrated the multi-step approval flow; approval cycles ran about 40% faster
+- **Bank-statement analysis API** — automated a previously manual review step, cutting manual processing effort by over 70%
+- **Loan-approval workflow service** — orchestrated the multi-step approval flow; loan approval time dropped by 50%
 - **Customer-facing B2C app** — React + React Native, with offline-first onboarding for spotty-connectivity field cases
 - **Internal CRM modernization** — Angular front-end with a NestJS API; replaced the legacy stack incrementally
-- **CI/CD on AWS** — CodeBuild + CodePipeline + ECR; deploys went from "manual, scary, hourly" to "automated, gated, many-times-a-day"
+- **CI/CD on AWS** — CodeBuild + CodePipeline + ECR; releases about 60% faster, plus Redis caching, logging and distributed tracing
+- **Zero-downtime migration** — legacy systems moved to the new architecture with no business downtime, keeping financial data secure and compliant
 
 ## What I learned
 

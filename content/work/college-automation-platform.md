@@ -5,18 +5,19 @@ role: "Software Developer"
 startDate: "2019-08"
 endDate: "2020-03"
 domain: "govtech"
-summary: "Built a comprehensive automation platform for college admissions and fee management. Lifted operational efficiency 80%, replacing weeks of manual processing with auditable workflows."
+summary: "Built a college automation system for admissions and fee management in PHP (Symfony), Angular and MySQL, plus an Android app for parents with location tracking and activity monitoring. Took it from requirements gathering through testing and production rollout."
+updated: "2026-12-01"
 outcomes:
-  - { label: "Operational efficiency", value: "+80%" }
-  - { label: "Admin workflows automated", value: "12+" }
+  - { label: "Scope", value: "Admissions + fees" }
   - { label: "Apps shipped", value: "Web + Android" }
+  - { label: "Delivery", value: "Requirements → production" }
 stack:
   - "PHP"
+  - "Symfony"
   - "Angular"
-  - "React.js"
-  - "Node.js"
+  - "JavaScript (ES6)"
   - "MySQL"
-  - "HTML/CSS"
+  - "REST APIs"
 ---
 
 ## The mandate
@@ -27,20 +28,19 @@ This was my first end-to-end engagement on a real production system. The constra
 
 ## The architecture decision
 
-We picked the stack pragmatically: PHP and MySQL for the operational backend (the team that would maintain it post-handover already knew them), Angular for the admin dashboard (Angular's data-binding made fast iteration on internal tools cheap), and a small React surface for the public-facing application form.
+We picked the stack pragmatically: PHP (Symfony) and MySQL for the backend (the team that would maintain it post-handover already knew them), and Angular for the screens (Angular's data-binding made fast iteration on internal tools cheap).
 
 The biggest decision was the data model. We resisted the urge to mirror the existing paper forms one-to-one. Instead, we modeled the *workflows*: an application has states, transitions, audit trails, attachments, fee events. Once the model was clean, the UI was almost mechanical to build. Where the team had previously needed to track an application across three ledgers and a folder of forms, they now had a single timeline view per applicant.
 
-For the parental-monitoring Android app — a separate but related product — we built the backend on Node.js. Geo-tracking and activity monitoring required a real-time channel; the Node side handled WebSocket connections cleanly while the PHP side stayed focused on transactional admin work.
+The parental-monitoring Android app was a separate but related product: location tracking and activity monitoring for parents, backed by REST APIs.
 
 ## What I shipped
 
 - **Admissions workflow engine** — application intake, eligibility checks, document verification, seat assignment, fee posting; all transitioning through an explicit state model with full audit trail
 - **Fee management** — receipt generation, discount/scholarship handling, instalment tracking, end-of-day reconciliation reports
 - **Admin dashboard** — Angular SPA for the ops team; real-time view across all active applications
-- **Public application portal** — React-based, mobile-friendly form with auto-save and resume-later
-- **Parental monitoring Android app** — geo-tracking + activity monitoring with a Node.js backend
-- **End-to-end delivery** — including testing, production rollout, and onboarding the maintenance team
+- **Parental monitoring Android app** — location tracking and activity monitoring
+- **End-to-end delivery** — requirements gathering with stakeholders, testing, and production rollout
 
 ## What I learned
 
@@ -52,4 +52,4 @@ For the parental-monitoring Android app — a separate but related product — w
 
 ## What's next
 
-This engagement is now five years behind me, but the patterns I built here — explicit state machines, audit trails as a first-class feature, internal tools as real products — became foundational. They're in every platform I've built since.
+This engagement is now six years behind me, but the patterns I built here — explicit state machines, audit trails as a first-class feature, internal tools as real products — became foundational. They're in every platform I've built since.
