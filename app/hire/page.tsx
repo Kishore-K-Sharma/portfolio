@@ -10,12 +10,13 @@ import { experienceLabel } from "@/config/career";
 const PAGE_URL = `${siteConfig.baseUrl}/hire`;
 
 export const metadata: Metadata = {
-  title: "Hire me",
+  // Says what is being hired. "Hire me" matched no query a recruiter types.
+  title: "Hire a Senior Full Stack Engineer: Java, Node.js, React",
   // Written for commercial intent rather than the navigational intent the rest
   // of the site targets: the reader here is scoping a project, not looking up
   // a name they already know.
   description:
-    "Available for contract and remote full-time work. Java, Spring Boot, Node.js, React and AWS — legacy migrations, backend architecture, performance work and end-to-end delivery for teams in Europe, the US and the Middle East.",
+    "Senior full stack engineer for Java, Spring Boot, Node.js, Angular, React and React Native. Open to remote full-time and contract work.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Hire Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
@@ -48,7 +49,7 @@ export default async function HirePage() {
     name: "Full stack engineering — contract and remote",
     serviceType: "Software engineering consulting",
     description:
-      "Contract and remote full-time software engineering: legacy migration and version upgrades, backend and microservice architecture, performance and reliability work, end-to-end feature delivery, and AI integration for existing products.",
+      "Contract and remote full-time software engineering: legacy migration and version upgrades, backend and microservice architecture, performance and reliability work, end-to-end feature delivery, web and mobile app development, and AI integration for existing products.",
     provider: { "@id": `${siteConfig.baseUrl}/#person` },
     url: PAGE_URL,
     areaServed: {

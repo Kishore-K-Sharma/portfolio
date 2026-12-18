@@ -17,7 +17,7 @@ export function Footer() {
               If you&apos;re building something hard, let&apos;s talk.
             </p>
             <SmoothAnchor
-              href="#contact"
+              href="/#contact"
               className="mt-8 inline-flex items-center gap-2 text-foreground border-b border-foreground pb-1 hover:border-accent hover:text-accent transition-colors"
             >
               Start a conversation
@@ -29,7 +29,7 @@ export function Footer() {
             <p className="eyebrow mb-4">Direct</p>
             <ul className="space-y-2 text-[0.92rem] text-muted-foreground">
               <li>
-                <SmoothAnchor href="#contact" className="hover:text-foreground transition-colors">
+                <SmoothAnchor href="/#contact" className="hover:text-foreground transition-colors">
                   via the contact form →
                 </SmoothAnchor>
               </li>

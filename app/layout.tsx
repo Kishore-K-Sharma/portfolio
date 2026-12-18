@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   // Leads with role, years and stack — the terms a recruiter or an AI
   // assistant matches on — then availability. ~155 chars so it isn't cut.
-  description: `Kishore K Sharma — Module Lead · Senior Full Stack Engineer, ${experienceLabel()} years in Java, Spring Boot microservices & Angular. Open to senior and lead roles, remote or contract.`,
+  description: `Kishore K Sharma — Module Lead · Senior Full Stack Engineer, ${experienceLabel()} years in Java, Node.js, Angular, React & React Native. Open to remote or contract roles.`,
   // No `keywords` meta: Google has ignored it since 2009 and Bing treats it as
   // a spam signal rather than a ranking input. The previous list was also
   // mostly name variants, which only serve searches by people who already know
@@ -195,7 +195,6 @@ export default async function RootLayout({
         seeks: {
           "@type": "Demand",
           name: "Contract software engineering engagements and remote full-time roles",
-          availableDeliveryMethod: "http://purl.org/goodrelations/v1#DeliveryModeDirectDownload",
           eligibleRegion: { "@type": "GeoShape", name: "Worldwide — delivered remotely" },
         },
         knowsLanguage: portfolioData.languages.map((l) => l.language),
@@ -268,7 +267,6 @@ export default async function RootLayout({
           "PostgreSQL",
           "Redis",
           "Docker",
-          "Kubernetes",
           "CI/CD",
           "JUnit 5",
           "Test Automation",
@@ -300,6 +298,7 @@ export default async function RootLayout({
           experienceRequirements: `${experienceLabel()} years of professional experience`,
           responsibilities: [
             "Build Java and Spring Boot microservices and the Angular screens that use them, end to end",
+            "Build Node.js and NestJS APIs with React and Angular web apps, and React Native mobile apps",
             "Make service-to-service calls reliable: idempotency, safe retries, observability",
             "Fix security and compliance findings across services (OWASP, PCI, CVEs)",
             "Enforce quality with automated tests and coverage gates in CI/CD",
@@ -315,6 +314,7 @@ export default async function RootLayout({
         "@id": `${baseUrl}/#profilepage`,
         url: baseUrl,
         name: "Kishore K Sharma — Module Lead · Senior Full Stack Engineer",
+        dateModified: portfolioData.lastUpdated,
         mainEntity: { "@id": `${baseUrl}/#person` },
         isPartOf: { "@id": `${baseUrl}/#website` },
       },

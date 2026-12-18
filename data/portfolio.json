@@ -1,11 +1,13 @@
 {
+  "lastUpdated": "2026-12-18",
   "personal": {
     "name": "Kishore K Sharma",
     "title": "Module Lead · Senior Full Stack Engineer",
     "tagline": "I ship end-to-end. Schema to surface. No handoffs.",
-    "authorHeadline": "Module Lead | Senior Full Stack Engineer | Java · Spring Boot · Distributed Systems · AWS | Building Scalable Cloud-Native Platforms",
-    "professionalSummary": "Full stack engineer with 7+ years of experience building Java and Spring Boot microservices with Angular frontends. Currently a Module Lead at Telus Digital on a sales lead and order platform for a US broadband provider. Previously at TCS, led a team of up to 10 developers building services for a Pan-India 4G rollout that connected 35+ enterprise systems. Have also built products in fintech, e-governance and edtech, and work hands-on with AWS, Docker, CI/CD and monitoring. Use Claude Code, Kiro and Gemini CLI daily for spec-driven development, testing and debugging, and review AI-generated code with the same rigor as a teammate's.",
-    "openTo": "Senior / lead full stack and backend roles (Java, Spring Boot, Angular), remote full-time or contract",
+    "authorHeadline": "Module Lead | Senior Full Stack Engineer | Java · Spring Boot · Node.js · Angular · React · React Native · AWS | Web, Backend & Mobile",
+    "professionalSummary": "Senior full stack engineer with 7+ years of experience building and leading cloud-native microservices with Java, Spring Boot, Node.js, NestJS, Angular and React. Currently a Module Lead at Telus Digital, working across a 17-service sales lead and order platform. Previously at TCS, led up to 10 developers building services for a Pan-India 4G rollout that connected 35+ enterprise systems. Has worked across telecom, fintech, govtech and edtech, with a focus on scalability, performance and automation. Has also shipped mobile apps: React Native in fintech and edtech, and an Android app. Skilled in AWS, CI/CD pipelines and observability. Uses Claude Code, Kiro, Codex, GitHub Copilot and Gemini CLI daily for spec-driven development, testing and debugging.",
+    "openTo": "Senior / lead full stack, backend and mobile roles (Java or Node.js, Angular or React, React Native), remote full-time or contract",
+    "noticePeriod": "Can join within 30 days",
     "location": "Noida, UP",
     "email": "kishoresharma914@gmail.com",
     "linkedin": "https://www.linkedin.com/in/kishore-k-sharma",
@@ -20,12 +22,22 @@
       "devto": "https://dev.to/kishoreksharma",
       "hashnode": "https://blogs.kishorek.dev",
       "instagram": "https://www.instagram.com/sharma.kishorek/"
-    }
+    },
+    "coreStack": [
+      "Java",
+      "Spring Boot",
+      "Node.js",
+      "Angular",
+      "React",
+      "React Native",
+      "AWS",
+      "Microservices"
+    ]
   },
   "summary": "Seven years shipping end-to-end. I take features from data model to deployed UI — designing the schema, writing the services, building the screens, running the deploys. Backend-deep by training, full-stack by delivery. Built across telecom, fintech, govtech and edtech — every system shipped with measurable lift.",
   "manifesto": [
     "I ship end-to-end. Schema to surface, service to screen — no handoff costs, no blocked tickets, no waiting on the other team.",
-    "Backend is my depth — Java/Spring Boot, Node/NestJS, microservices, AWS — but I write the React and Angular too. The same engineer ships the API and the form that calls it.",
+    "Backend is my depth — Java/Spring Boot, Node/NestJS, microservices, AWS — but I write the React and Angular too, and React Native when the product is a mobile app. The same engineer ships the API and the form that calls it.",
     "I have worked across four verticals — telecom, fintech, govtech, edtech — because the discipline travels: model the domain, draw clean boundaries, instrument what matters, ship measurable lift.",
     "Every system I have owned shipped with a number attached. If it does not move a metric, I do not ship it."
   ],
@@ -74,12 +86,60 @@
     {
       "value": "Cross-stack",
       "suffix": "",
-      "label": "Java/Node backend · React/Angular frontend"
+      "label": "Java/Node backend · React/Angular web · React Native mobile"
+    }
+  ],
+  "stacks": [
+    {
+      "name": "Java + Angular",
+      "detail": "Spring Boot microservices with Angular and TypeScript front ends.",
+      "usedAt": [
+        {
+          "company": "Telus Digital",
+          "slug": "sales-lead-order-platform"
+        },
+        {
+          "company": "TCS",
+          "slug": "enterprise-microservices-platform"
+        }
+      ]
+    },
+    {
+      "name": "Node.js + Angular or React",
+      "detail": "Node.js and NestJS APIs behind web apps in Angular and React.",
+      "usedAt": [
+        {
+          "company": "Credenc",
+          "slug": "fintech-crm-loan-modernization"
+        },
+        {
+          "company": "Skaplink",
+          "slug": "realtime-tutoring-platform"
+        }
+      ]
+    },
+    {
+      "name": "Mobile apps",
+      "detail": "React Native apps for lending and live classes, and an Android app for parents.",
+      "usedAt": [
+        {
+          "company": "Credenc",
+          "slug": "fintech-crm-loan-modernization"
+        },
+        {
+          "company": "Skaplink",
+          "slug": "realtime-tutoring-platform"
+        },
+        {
+          "company": "S.S. Technologies",
+          "slug": "college-automation-platform"
+        }
+      ]
     }
   ],
   "skills": {
     "backend": [
-      "Java (17, 21)",
+      "Java (8, 17, 21)",
       "Spring Boot",
       "Spring Security",
       "Spring Data JPA/Hibernate",
@@ -91,6 +151,7 @@
       "REST APIs",
       "SOAP",
       "GraphQL",
+      "Swagger/OpenAPI",
       "Node.js",
       "NestJS",
       "Express.js",
@@ -114,7 +175,8 @@
       "Redis"
     ],
     "cloudDevOps": [
-      "AWS (S3, EC2, App runner, Code Build, Code Pipeline, IAM, ECR, Lambda, Secrets Manager, RDS, Cloud Watch)",
+      "AWS (S3, EC2, App Runner, CodeBuild, CodePipeline, IAM, ECR, Lambda, Secrets Manager, RDS, CloudWatch)",
+      "GCP",
       "Docker",
       "Jenkins",
       "SonarQube",
@@ -122,7 +184,7 @@
       "Grafana",
       "Shell Scripting",
       "CI/CD",
-      "Kubernetes",
+      "GitHub Actions",
       "GitLab CI/CD",
       "Splunk",
       "ELK"
@@ -140,7 +202,7 @@
       "LLD/HLD"
     ],
     "frontend": [
-      "JavaScript (ES6)",
+      "JavaScript (ES6+)",
       "TypeScript",
       "Angular (10 to 20)",
       "React.js",
@@ -160,6 +222,7 @@
     "aiDeveloperProductivity": [
       "Claude Code",
       "Kiro",
+      "Codex",
       "Gemini CLI",
       "Amazon Q Developer",
       "GitHub Copilot",
@@ -193,37 +256,46 @@
       "startDate": "April 2026",
       "endDate": "Present",
       "description": [
-        "Build Java 21 and Spring Boot services for the B2B Submit Lead Request API, which turns partner and retail leads into orders and routes them to one of three order-automation systems.",
-        "Work across the lead-to-installation journey: CV3 customer and credit verification, product eligibility, installation types and install scheduling, plus the Angular 20 screens agents use.",
-        "Owned the Pre-Install order feature end to end: API fields, Oracle table, Angular screens and fallout rules.",
-        "Stopped partner fallout leads from being wrongly auto-cancelled after 7 days, which had skewed lead-status reporting even when orders reached billing.",
-        "Made downstream calls safe to retry with idempotency headers on 6 endpoints, and fixed intermittent connection failures with WebClient tuning and up to 3 retries.",
-        "Masked internal database details in API error responses across 8 services, closed a PCI audit finding with server-side checks, and patched critical Log4j and Tomcat CVEs in all 17 services.",
-        "Wrote 654 tests for AffiliateService from scratch (97% coverage), grew task-service tests from 12 to 309, and added a 90% JaCoCo build gate.",
-        "Plan stories with Kiro specs and use Claude Code and Gemini CLI for multi-file changes, tests and root-cause analysis, with all output reviewed before merge.",
-        "Coordinate API contracts and releases with automation, QA and DevOps teams, review merge requests, resolve production issues with Splunk, and mentor teammates on the lead domain and AI tools."
+        "Build Java 21 and Spring Boot microservices for a 17-service B2B sales lead and order platform, with APIs that turn partner and retail leads into orders and route them to three order-automation systems.",
+        "Built the Pre-Install order feature across 5 stories: API, Oracle table, Angular UI and the completion rules for partially automated orders.",
+        "Fixed incorrect auto-cancellation of partner leads, correcting skewed lead-status reporting.",
+        "Added idempotency headers to 6 downstream endpoints and limited retries to server errors, so a retry no longer returns a stale cached failure.",
+        "Resolved intermittent connection failures through root-cause analysis, WebClient tuning and up to 3 retries.",
+        "Built shared exception handling that stops database details leaking through APIs, and rolled it out to 8 services.",
+        "Closed a PCI audit finding with server-side checks, and patched critical Log4j and Tomcat CVEs in all 17 services.",
+        "Wrote 654 unit tests for one service from scratch (97% coverage), grew another service's suite from 12 to 309, and added a 90% coverage gate to the build.",
+        "Coordinate API contracts and releases with automation, QA and DevOps teams, and resolve production issues through Splunk log analysis.",
+        "Use Claude Code, Kiro and Gemini CLI for story planning, multi-file changes and root-cause analysis."
       ],
       "technologies": [
         "Java 21",
-        "Spring Boot",
-        "Spring Security",
+        "Spring Boot 4",
+        "Spring Data JPA/Hibernate",
+        "Spring WebFlux",
+        "Spring Cloud Config",
+        "Node.js",
+        "Apache Kafka",
+        "REST APIs",
+        "SOAP",
+        "GraphQL",
+        "Swagger/OpenAPI",
         "Oracle",
         "Angular 20",
         "TypeScript",
-        "REST APIs",
         "JUnit 5",
         "Mockito",
+        "JaCoCo",
+        "GCP",
         "GitLab CI/CD",
         "Splunk",
         "Claude Code",
-        "Kiro",
-        "Gemini CLI"
+        "Kiro"
       ],
       "projects": [
         {
-          "title": "Sales Lead & Order Platform",
-          "duration": "Apr 2026 - Present",
-          "description": "Sales lead and order platform for a US broadband provider: 17 microservices, an Angular app and Oracle. Partner and retail leads come in through the B2B Submit Lead Request API, pass customer and credit verification and product eligibility, and are routed as orders to one of three order-automation systems through to installation scheduling."
+          "title": "Sales Lead & Order Management Platform",
+          "duration": "May 2026 - Present",
+          "description": "17 microservices and an Angular app that take leads from retail, affiliate and partner channels, create customer accounts and orders, and route them through automated fulfillment. Contributed to all 17 services, 2 shared libraries and the frontend, covering order routing, install scheduling and fallout handling."
         }
       ]
     },
@@ -256,7 +328,6 @@
         "Redis",
         "AWS",
         "Docker",
-        "Kubernetes",
         "Grafana",
         "ELK",
         "SonarQube"
@@ -394,8 +465,8 @@
     {
       "degree": "Master of Computer Applications (MCA), Online",
       "institution": "Manipal University Jaipur",
-      "startDate": "Aug 2021",
-      "endDate": "Jul 2023",
+      "startDate": "May 2021",
+      "endDate": "Sep 2023",
       "description": "Focused on advanced software engineering, distributed systems, cloud computing, and full-stack application development. Completed multiple academic projects involving Java, Spring Boot, microservices architecture, database design, and DevOps automation, strengthening hands-on experience in building scalable, production-grade systems.",
       "skills": [
         "Java Basic",
@@ -409,7 +480,7 @@
       "degree": "B.Sc. Computer Science",
       "institution": "Lalit Chandra Bharali College (Gauhati University)",
       "startDate": "Aug 2016",
-      "endDate": "Jul 2019",
+      "endDate": "Jun 2019",
       "description": "Built a strong foundation in programming, data structures, algorithms, database systems, and web application development. Worked on practical projects involving backend APIs, frontend frameworks, and system design concepts that supported early full-stack engineering experience.",
       "skills": [
         "Algorithms",
@@ -619,7 +690,29 @@
       "link": "https://www.coursera.org/account/accomplishments/certificate/QRQUQN9KG9BE"
     }
   ],
+  "otherCertifications": [
+    "Generative AI Foundation Curriculum",
+    "Claude For Beginners",
+    "Java 17 Masterclass",
+    "Application Development using Microservices & Serverless",
+    "Containers with Docker, Kubernetes & OpenShift",
+    "Network Security & Ethical Hacking Basics"
+  ],
   "testimonials": [
+    {
+      "name": "Rishabh Gulati",
+      "title": "Senior Product Business Analyst | Digital Transformation Lead | Logistics & Supply Chain | Telecom | Materials Management Systems",
+      "relationship": "Rishabh worked with Kishore K Sharma on the same team",
+      "date": "December 14, 2026",
+      "content": "I had the pleasure of working closely with Kishore during our time together, where he excelled as a Java Backend Developer. What truly sets Kishore apart is his rare combination of deep technical mastery and sharp business acumen. He has a rock-solid grasp of core coding concepts and consistently writes clean, scalable, and maintainable code. More importantly, he never just blindly builds to a spec—he takes the time to understand business requirements down to the root level. Because of this, he frequently spotted edge cases early and proactively suggested smart architectural and product improvements that saved our team time and made the end result much stronger. He is a reliable, collaborative teammate who elevates the engineering standards around him. Any engineering team would be lucky to have Kishore Sharma on board, and I wholeheartedly recommend him."
+    },
+    {
+      "name": "Piyali Saha",
+      "title": "Angular & AI-ML Technical Lead | Angular Certified · Azure AZ-204 · React Certified",
+      "relationship": "Piyali was senior to Kishore K Sharma but didn't manage him directly",
+      "date": "May 19, 2026",
+      "content": "I had the opportunity to work with Kishore on a project, and he demonstrated strong technical expertise in Java and backend development. He is very capable of handling challenging tasks and providing effective solutions within timelines. Kishore also shows good ownership and collaborates well with the team. He is reliable, supportive, and focused on delivering quality work. I would recommend him as a skilled backend developer and a dependable team member."
+    },
     {
       "name": "Sudeep Dutta",
       "title": "Senior Product Engineer @ iPaySmart | React Hooks, APIs",
@@ -682,13 +775,6 @@
       "relationship": "Jiaul worked with Kishore K Sharma on the same team",
       "date": "October 10, 2021",
       "content": "I have learnt many things under you. I like your way of teaching and how to think about logics. I'm very lucky having mentor like you. You are a hard working boy..."
-    },
-    {
-      "name": "Piyali Saha",
-      "title": "Angular & AI-ML Technical Lead | Angular Certified · Azure AZ-204 · React Certified",
-      "relationship": "Piyali was senior to Kishore K Sharma but didn't manage him directly",
-      "date": "May 19, 2026",
-      "content": "I had the opportunity to work with Kishore on a project, and he demonstrated strong technical expertise in Java and backend development. He is very capable of handling challenging tasks and providing effective solutions within timelines. Kishore also shows good ownership and collaborates well with the team. He is reliable, supportive, and focused on delivering quality work. I would recommend him as a skilled backend developer and a dependable team member."
     }
   ],
   "articles": [

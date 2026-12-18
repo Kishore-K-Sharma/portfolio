@@ -54,7 +54,7 @@ export function LinkedInCard({
         <div className="relative w-14 h-14 rounded-full overflow-hidden bg-subtle/40 border border-subtle/60 flex-shrink-0">
           <Image
             src={photoSrc}
-            alt=""
+            alt={name}
             fill
             sizes="56px"
             className="object-cover"

@@ -34,6 +34,8 @@ function buildUrlList() {
 
   const urls = [
     `${BASE_URL}/`,
+    `${BASE_URL}/resume`,
+    `${BASE_URL}/hire`,
     `${BASE_URL}/about`,
     `${BASE_URL}/work`,
     `${BASE_URL}/writing`,

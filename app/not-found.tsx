@@ -17,7 +17,7 @@ const SUGGESTIONS = [
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen pt-32 pb-24 flex items-center">
+    <div className="min-h-screen pt-32 pb-24 flex items-center">
       <div className="container-narrow">
         <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted-foreground mb-4">
           /404 · resource not found
@@ -62,6 +62,6 @@ export default function NotFound() {
           </ul>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

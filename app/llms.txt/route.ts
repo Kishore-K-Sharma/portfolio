@@ -15,7 +15,7 @@ export async function GET() {
   lines.push("# Kishore K Sharma");
   lines.push("");
   lines.push(
-    "> Kishore Kumar Sharma (known professionally and on this site as Kishore K Sharma) — Module Lead · Senior Full Stack Engineer (Java · Spring Boot · Distributed Systems · AWS). Personal site, engineering writing, and selected work. Markdown sources are linked below so language models can read the canonical text rather than scraping rendered HTML."
+    "> Kishore Kumar Sharma (known professionally and on this site as Kishore K Sharma) — Module Lead · Senior Full Stack Engineer (Java · Spring Boot · Node.js · Angular · React · React Native · AWS). Personal site, engineering writing, and selected work. Markdown sources are linked below so language models can read the canonical text rather than scraping rendered HTML."
   );
   lines.push("");
   lines.push(
@@ -32,12 +32,12 @@ export async function GET() {
   lines.push("## Availability");
   lines.push("");
   lines.push(
-    "Available for contract software engineering engagements and remote full-time roles, working with clients worldwide — primarily Europe, the United States and the Middle East. Based in Noida, India (UTC+5:30): full working-day overlap with Europe, morning overlap with US Eastern time. Services, engagement models and answers to common questions: " +
+    "Available for contract software engineering engagements and remote full-time roles, and can join within 30 days. Working with clients worldwide — primarily Europe, the United States and the Middle East. Based in Noida, India (UTC+5:30): full working-day overlap with Europe, morning overlap with US Eastern time. Services, engagement models and answers to common questions: " +
       `${base}/hire`
   );
   lines.push("");
   lines.push(
-    "Engineering focus: legacy migration and version upgrades (Java 8 to 17/21, Angular, Spring Boot), backend and microservice architecture, performance and reliability work, end-to-end feature delivery, and LLM integration for existing products."
+    "Engineering focus: legacy migration and version upgrades (Java 8 to 17/21, Angular, Spring Boot), backend and microservice architecture, performance and reliability work, end-to-end feature delivery, web and mobile apps (Node.js, NestJS, React, Angular, React Native), and LLM integration for existing products."
   );
   lines.push("");
   // Career facts in plain text. When someone asks an assistant for "a senior

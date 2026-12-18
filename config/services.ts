@@ -91,6 +91,24 @@ export const SERVICES: ServiceOffer[] = [
     ],
   },
   {
+    slug: "web-mobile-apps",
+    title: "Web & mobile app development",
+    summary:
+      "React or Angular on the web, React Native on mobile, and the Node.js or Java API behind both.",
+    deliverables: [
+      "Web app in React or Angular, matched to what your team already runs",
+      "React Native app sharing one API and one set of business rules with the web",
+      "Payments, login and real-time features wired in end to end",
+      "Release pipeline your team can run without me",
+    ],
+    intent: [
+      "React Native developer",
+      "Node.js React developer",
+      "Node.js Angular developer",
+      "NestJS developer",
+    ],
+  },
+  {
     slug: "ai-integration",
     title: "AI integration for existing products",
     summary:
@@ -158,19 +176,19 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What stack do you work in?",
-    a: "Java and Spring Boot for enterprise backends, Node.js and NestJS where the team is TypeScript-first, React and Angular on the front end, PostgreSQL and Redis for data, and AWS for infrastructure. Seven years across telecom, fintech, govtech and edtech.",
+    a: "Java and Spring Boot for enterprise backends, Node.js and NestJS where the team is TypeScript-first, React and Angular on the web, React Native for mobile apps, PostgreSQL and Redis for data, and AWS for infrastructure. Seven years across telecom, fintech, govtech and edtech.",
   },
   {
     q: "Are you available for full-time roles as well?",
-    a: "Yes. I take on contract work and remote full-time roles. If you are hiring rather than contracting, the same contact route works.",
+    a: "Yes. I am open to senior and lead full stack, backend and mobile roles: Java or Node.js, with Angular, React or React Native. Remote full-time or contract both work, and I can join within 30 days. My resume is at kishorek.dev/resume, with a PDF to download, and the same contact route works.",
   },
 ];
 
 /**
  * Testimonials surfaced on /hire, by name, in display order.
  *
- * Curated for a buyer rather than a peer: these are the people who managed him
- * or were senior to him, which is the endorsement a stranger evaluating a
+ * Curated for a buyer rather than a peer: recent backend work first, then
+ * people who managed him or were senior to him, which is the endorsement a stranger evaluating a
  * contractor actually weighs. The full set still rotates on the home page.
  *
  * Deliberately NOT marked up as schema.org Review / AggregateRating. Google
@@ -180,8 +198,8 @@ export const FAQS: Faq[] = [
  * that increasingly do the shortlisting.
  */
 export const FEATURED_TESTIMONIALS = [
+  "Rishabh Gulati",
+  "Piyali Saha",
   "Gautam Sharma",
   "Abhinav Dhingra",
-  "Mohit Sharma",
-  "Piyali Saha",
 ] as const;

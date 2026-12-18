@@ -58,7 +58,7 @@ export default function HomeOG() {
                 requires an explicit display on any div with more than one
                 child, and splitting this line silently broke the OG build. */}
             <div style={{ fontSize: 18, color: "#9B9CA3" }}>
-              {`${experienceLabel()} yrs · Java · Spring Boot · Node · React · AWS`}
+              {`${experienceLabel()} yrs · Java · Node · Angular · React · React Native · AWS`}
             </div>
           </div>
           <div style={{ display: "flex", gap: 8 }}>

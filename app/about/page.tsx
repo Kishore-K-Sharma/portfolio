@@ -12,7 +12,7 @@ const { personal, summary, manifesto, experience, education, awards, certificati
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About Kishore Kumar Sharma (Kishore K Sharma) — ${personal.title} based in ${personal.location}. ${experienceLabel()} years across telecom, fintech, govtech and edtech. Backend-deep by training, full-stack by delivery.`,
+  description: `About Kishore Kumar Sharma (Kishore K Sharma), a senior full stack engineer in Noida, India. ${experienceLabel()} years across telecom, fintech, govtech and edtech.`,
   alternates: { canonical: `${siteConfig.baseUrl}/about` },
   keywords: [
     "Kishore K Sharma",
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "Senior Full Stack Engineer",
     "Engineer profile",
     "Java Spring Boot Node.js engineer",
+    "React Native engineer",
     "Software engineer Noida",
   ],
   openGraph: {
@@ -52,6 +53,7 @@ export default async function AboutPage() {
     "@id": url,
     url,
     inLanguage: "en",
+    dateModified: portfolioData.lastUpdated,
     mainEntity: { "@id": `${siteConfig.baseUrl}/#person` },
     breadcrumb: {
       "@type": "BreadcrumbList",
@@ -63,7 +65,7 @@ export default async function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen pt-32 pb-24">
+    <div className="min-h-screen pt-32 pb-24">
       <script
         type="application/ld+json"
         nonce={nonce}
@@ -79,16 +81,10 @@ export default async function AboutPage() {
           <h1 className="font-display text-display-sm md:text-display text-foreground tracking-[-0.03em] leading-[1.02] text-balance">
             {personal.name}
           </h1>
-          {/*
-            Name-variant disambiguation for crawlers and assistive tech. Hidden
-            visually via `sr-only` (NOT display:none, which Google can flag as
-            cloaking) — screen readers and indexers still read this; sighted
-            readers don't. Variants also live in Person JSON-LD alternateName
-            and the page metadata description, so this is one more textual
-            signal on top of the structured-data primary.
-          */}
-          <p className="sr-only">
-            Kishore K Sharma is also known as Kishore Kumar Sharma and Kishore Sharma. Personal site: kishorek.dev. Hashnode blog: blogs.kishorek.dev.
+          {/* Visible, not sr-only: the resume and several profiles use the full
+              name, and assistants that fetch a page read its text, not JSON-LD. */}
+          <p className="mt-3 text-[0.9rem] text-muted-foreground">
+            Also known as Kishore Kumar Sharma and Kishore Sharma.
           </p>
           <p className="mt-4 font-mono text-[0.85rem] text-muted-foreground">
             {personal.title} · {personal.location} · {experienceLabel()} years
@@ -280,7 +276,7 @@ export default async function AboutPage() {
           </div>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }
 

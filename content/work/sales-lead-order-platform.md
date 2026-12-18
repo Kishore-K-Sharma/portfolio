@@ -4,7 +4,7 @@ company: "Telus Digital"
 role: "Module Lead"
 startDate: "2026-04"
 endDate: "Present"
-updated: "2026-12-01"
+updated: "2026-12-18"
 domain: "telecom"
 summary: "Java 21 and Spring Boot services on a 17-microservice sales lead and order platform for a US broadband provider. Owned a feature end to end, made downstream calls safe to retry, closed security and PCI findings across the platform, and took one service from zero tests to 654 at 97% coverage."
 outcomes:
@@ -36,7 +36,7 @@ stack:
 
 A broadband sale is not finished when the customer says yes. The lead has to become an account and an order, pass customer and credit verification, be checked against what can actually be sold at that address, get routed to the right order-automation system, and end with an install on the calendar. When any of those steps fails, a sales agent has to pick the order up and finish it by hand.
 
-The platform does all of that for a US broadband provider: **17 microservices, 2 shared libraries, an Angular app agents work in, and Oracle underneath**. Leads arrive from partner and retail channels through the B2B Submit Lead Request API and are routed to one of three order-automation systems.
+The platform does all of that for a US broadband provider: **17 microservices, 2 shared libraries, an Angular app agents work in, and Oracle underneath**. Leads arrive from partner and retail channels through a B2B lead API and are routed to one of three order-automation systems.
 
 I joined as Module Lead and worked across the whole lead-to-installation journey — backend services first, plus the Angular screens agents use.
 
@@ -44,7 +44,7 @@ I joined as Module Lead and worked across the whole lead-to-installation journey
 
 ### Feature ownership
 
-- **Pre-Install orders, end to end.** New optional fields on the Submit Lead Request API, a new Oracle table and scheduling module, the Angular screens that show it, and the fallout rules for orders that split into two work orders. Agents can't complete a partly automated lead until its schedules are confirmed.
+- **Pre-Install orders, end to end.** New optional fields on the lead API, a new Oracle table and scheduling module, the Angular screens that show it, and the fallout rules for orders that split into two work orders. Agents can't complete a partly automated lead until its schedules are confirmed.
 - **Lead-to-installation work** across customer and credit verification, product eligibility, installation types and install scheduling.
 - **Fallout leads that were wrongly auto-cancelled.** Some partner fallout leads are worked outside the platform with no status callback, so they sat as Active and were auto-cancelled after 7 days, even when the order had reached billing. That skewed lead-status reporting. I moved them to the right final state with no new configuration.
 
@@ -58,7 +58,7 @@ I joined as Module Lead and worked across the whole lead-to-installation journey
 ### Security and compliance
 
 - **No more database details in error responses.** A shared exception handler in the common libraries, rolled out to 8 services: full details go to server logs, clients get a generic message.
-- **A PCI audit finding closed.** Agents could re-enable disabled buttons by editing the page. Server-side checks now block those actions even if the UI is tampered with.
+- **A PCI audit finding closed.** Rules that the UI enforced are now also checked on the server, so they hold whatever the browser sends.
 - **Critical Log4j and Tomcat CVEs patched in all 17 services**, working around a Spring Boot and Spring Cloud version conflict.
 
 ### Tests and quality gates

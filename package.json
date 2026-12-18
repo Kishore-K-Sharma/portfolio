@@ -10,8 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "indexnow": "node scripts/indexnow.mjs",
-    "resume:pdf": "node scripts/build-resume-pdf.mjs"
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",

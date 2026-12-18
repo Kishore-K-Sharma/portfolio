@@ -8,18 +8,18 @@ import { experienceLabel } from "@/config/career";
 import { listWork } from "@/lib/work";
 
 const PAGE_URL = `${siteConfig.baseUrl}/resume`;
-// Public copy of the resume PDF (built from the resume HTML source, with the
-// client program name removed). Replace the file in /public to update it.
+// Kishore's own CV, unchanged except that the phone number and one internal
+// program name are removed. Never regenerate it from portfolio.json.
 const RESUME_PDF = "/Kishore_K_Sharma_Resume.pdf";
-const { personal, experience, education, certifications, awards, languages, skills } =
+const { personal, experience, education, certifications, otherCertifications, awards, languages, skills } =
   portfolioData;
 
 // The resume page exists for one kind of search: someone who already has a
 // role to fill (a recruiter, a hiring manager, or an AI assistant acting for
 // one) looking for an engineer with a specific stack. So the title and
 // description lead with the stack and seniority, not the brand tagline.
-const TITLE = "Resume — Java, Spring Boot & Angular Full Stack Engineer";
-const DESCRIPTION = `Resume of Kishore K Sharma: ${personal.title} with ${experienceLabel()} years building Java 21 / Spring Boot microservices and Angular apps across telecom, fintech, govtech and edtech. Open to senior and lead roles, remote or contract.`;
+const TITLE = "Resume — Full Stack Engineer: Java, Node.js, Angular, React";
+const DESCRIPTION = `Resume of Kishore K Sharma, Senior Full Stack Engineer: ${experienceLabel()} years in Java, Node.js, Angular, React and React Native. Can join within 30 days. PDF download.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -70,6 +70,7 @@ export default async function ResumePage() {
     description: DESCRIPTION,
     inLanguage: "en",
     isPartOf: { "@id": `${siteConfig.baseUrl}/#website` },
+    dateModified: portfolioData.lastUpdated,
     mainEntity: { "@id": `${siteConfig.baseUrl}/#person` },
     associatedMedia: {
       "@type": "MediaObject",
@@ -87,7 +88,7 @@ export default async function ResumePage() {
   };
 
   return (
-    <main className="min-h-screen pt-32 pb-24">
+    <div className="min-h-screen pt-32 pb-24">
       <script
         type="application/ld+json"
         nonce={nonce}
@@ -105,6 +106,10 @@ export default async function ResumePage() {
           </h1>
           <p className="mt-4 text-body-lg text-foreground">
             {personal.title} · {experienceLabel()} years
+          </p>
+          <p className="mt-2 text-[0.9rem] text-muted-foreground">
+            Full name: Kishore Kumar Sharma · Updated{" "}
+            <time dateTime={portfolioData.lastUpdated}>{portfolioData.lastUpdated}</time>
           </p>
           <p className="mt-2 font-mono text-[0.85rem] text-muted-foreground">
             {personal.location} ·{" "}
@@ -130,7 +135,7 @@ export default async function ResumePage() {
               GitHub
             </a>
           </p>
-          <p className="mt-3 font-mono text-[0.78rem] text-accent">Open to: {personal.openTo}</p>
+          <p className="mt-3 font-mono text-[0.78rem] text-accent">Open to: {personal.openTo} · {personal.noticePeriod}</p>
           <a
             href={RESUME_PDF}
             download
@@ -242,6 +247,9 @@ export default async function ResumePage() {
                 <span className="text-muted-foreground/70"> · {c.issuer}, {c.year}</span>
               </li>
             ))}
+            {otherCertifications.map((title) => (
+              <li key={title}>{title}</li>
+            ))}
           </ul>
         </section>
 
@@ -291,6 +299,6 @@ export default async function ResumePage() {
           </a>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }

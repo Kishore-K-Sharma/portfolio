@@ -1,3 +1,4 @@
+import Link from "next/link";
 import portfolioData from "@/data/portfolio.json";
 import { Section } from "@/components/editorial/Section";
 import { Reveal } from "@/components/editorial/Reveal";
@@ -18,7 +19,7 @@ const STACK_GROUPS: Array<{
 ];
 
 export function Capability() {
-  const { skills } = portfolioData;
+  const { skills, stacks } = portfolioData;
 
   return (
     <Section id="capability" index="02" eyebrow="Capability · operating envelope">
@@ -30,6 +31,28 @@ export function Capability() {
           A capability map, not a skill checklist. Grouped by what they do, not by where they sit on a resume.
         </p>
       </Reveal>
+
+      {/* Stack combinations, each tied to the work that used it. A recruiter
+          hiring for Node or mobile should not have to infer it from a list. */}
+      <ul className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {stacks.map((s, i) => (
+          <Reveal key={s.name} as="li" delay={i * 0.05} className="border-t border-foreground/30 pt-5">
+            <h3 className="font-display text-heading-sm text-foreground">{s.name}</h3>
+            <p className="mt-2 text-[0.92rem] text-muted-foreground text-pretty">{s.detail}</p>
+            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.78rem]">
+              {s.usedAt.map((u) => (
+                <Link
+                  key={u.slug}
+                  href={`/work/${u.slug}`}
+                  className="text-accent underline-offset-4 hover:underline"
+                >
+                  {u.company}
+                </Link>
+              ))}
+            </p>
+          </Reveal>
+        ))}
+      </ul>
 
       <div className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-subtle/40 border border-subtle/40 rounded-xl overflow-hidden">
         {STACK_GROUPS.map((group, idx) => {

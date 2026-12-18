@@ -1,7 +1,7 @@
 import portfolioData from "@/data/portfolio.json";
 import { experienceLabel } from "@/config/career";
 
-const { personal, experience, education, skills, certifications, awards, languages } =
+const { personal, experience, education, skills, certifications, otherCertifications, awards, languages } =
   portfolioData;
 
 const SKILL_LABELS: Record<string, string> = {
@@ -15,6 +15,13 @@ const SKILL_LABELS: Record<string, string> = {
   softwareEngineering: "Engineering Practice",
   softSkills: "Leadership",
 };
+
+/** Stack combinations with the employers where each was used. */
+function stackLines(): string[] {
+  return portfolioData.stacks.map(
+    (s) => `- **${s.name}:** ${s.detail} Used at ${s.usedAt.map((u) => u.company).join(", ")}.`
+  );
+}
 
 /**
  * The resume as Markdown — one source for every plain-text surface
@@ -31,12 +38,15 @@ export function resumeMarkdown(baseUrl: string): string {
   out.push(
     `Email: ${personal.email} · LinkedIn: ${personal.linkedin} · GitHub: ${personal.social.github} · Website: ${baseUrl}`
   );
-  out.push(`Open to: ${personal.openTo}.`);
+  out.push(`Full name: Kishore Kumar Sharma. Last updated: ${portfolioData.lastUpdated}.`);
+  out.push(`Open to: ${personal.openTo}. ${personal.noticePeriod}.`);
   out.push(`PDF: ${baseUrl}/Kishore_K_Sharma_Resume.pdf`);
   out.push("");
   out.push("## Summary");
   out.push("");
   out.push(personal.professionalSummary);
+  out.push("");
+  out.push(...stackLines());
   out.push("");
   out.push("## Technical Skills");
   out.push("");
@@ -65,6 +75,7 @@ export function resumeMarkdown(baseUrl: string): string {
   for (const c of certifications) {
     out.push(`- ${c.title} — ${c.issuer}, ${c.year} (${c.link})`);
   }
+  for (const title of otherCertifications) out.push(`- ${title}`);
   out.push("");
   out.push("## Awards");
   out.push("");
@@ -84,19 +95,14 @@ export function careerSummaryMarkdown(): string {
   out.push("");
   out.push(personal.professionalSummary);
   out.push("");
+  out.push(...stackLines());
+  out.push("");
   for (const job of experience) {
     out.push(`- **${job.role}, ${job.company}** (${job.startDate} – ${job.endDate}): ${job.description[0]}`);
   }
   out.push("");
   out.push(
-    `Core stack: ${[
-      ...skills.backend.slice(0, 8),
-      ...skills.frontend.slice(2, 4),
-      ...skills.databases.slice(0, 3),
-      "AWS",
-      "Docker",
-      "Kubernetes",
-    ].join(", ")}.`
+    `Core stack: ${[...personal.coreStack, "TypeScript", "NestJS", ...skills.databases.slice(0, 4), "Docker"].join(", ")}.`
   );
   out.push("");
   return out.join("\n");

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 import portfolioData from "@/data/portfolio.json";
 import { SmoothAnchor } from "@/components/SmoothAnchor";
@@ -72,6 +73,9 @@ export function Hero() {
         >
           {personal.name}
           <span className="text-muted-foreground"> · {personal.title}</span>
+          <span className="mt-1.5 block text-muted-foreground">
+            {personal.coreStack.join(" · ")}
+          </span>
         </motion.p>
 
         <h1 className="font-display text-display-xl text-foreground leading-[0.9] tracking-[-0.045em] text-balance">
@@ -117,7 +121,7 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <SmoothAnchor
                 href="#work"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-foreground text-background text-[0.85rem] hover:opacity-90 transition-opacity"
@@ -130,6 +134,12 @@ export function Hero() {
               >
                 Contact
               </SmoothAnchor>
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-subtle text-foreground text-[0.85rem] hover:border-foreground/40 transition-colors"
+              >
+                Resume
+              </Link>
             </div>
           </div>
         </motion.div>

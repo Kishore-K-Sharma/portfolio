@@ -10,6 +10,8 @@ const AI_BOTS = [
   'OAI-SearchBot',     // OpenAI ChatGPT browsing/search
   'ChatGPT-User',      // OpenAI on-demand user fetch
   'ClaudeBot',         // Anthropic crawler
+  'Claude-SearchBot',  // Anthropic search index
+  'Claude-User',       // Anthropic on-demand user fetch
   'Claude-Web',        // Anthropic browsing
   'anthropic-ai',      // legacy anthropic UA
   'PerplexityBot',     // Perplexity index
