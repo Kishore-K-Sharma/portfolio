@@ -3,7 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { listTags, notesByTag, resolveTagParam, tagSlug } from "@/lib/notes";
+import { isIndexableTag, listTags, notesByTag, resolveTagParam, tagSlug } from "@/lib/notes";
 import { safeJsonLd } from "@/lib/json-ld";
 import { siteConfig } from "@/config/site";
 import { NotesBrowser, type NoteSummary } from "@/components/notes/NotesBrowser";
@@ -27,6 +27,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const tag = match.tag;
   const url = `${siteConfig.baseUrl}/writing/tag/${tagSlug(tag)}`;
   const description = `Notes on ${tag} — long-form writing on architecture, distributed systems, and shipping discipline by Kishore K Sharma.`;
+  const index = isIndexableTag(notesByTag(tag).length);
   return {
     title: `#${tag}`,
     description,
@@ -34,10 +35,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     authors: [{ name: "Kishore K Sharma", url: siteConfig.baseUrl }],
     alternates: { canonical: url },
     robots: {
-      index: true,
+      index,
       follow: true,
       googleBot: {
-        index: true,
+        index,
         follow: true,
         "max-snippet": -1,
         "max-image-preview": "large",

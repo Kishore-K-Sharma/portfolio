@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import portfolioData from "@/data/portfolio.json";
-import { listNotes, listTags, notesByTag, tagSlug } from "@/lib/notes";
+import { isIndexableTag, listNotes, listTags, notesByTag, tagSlug } from "@/lib/notes";
 import { listWork } from "@/lib/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const notes = listNotes();
   const work = listWork();
-  const tags = listTags();
+  const tags = listTags().filter(({ count }) => isIndexableTag(count));
 
   // Real edit dates only. Google uses lastmod when it is consistently accurate
   // and ignores it when every URL claims to have changed on every fetch, so

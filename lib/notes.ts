@@ -198,6 +198,17 @@ export function listTags(): { tag: string; count: number }[] {
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
+/**
+ * A tag page with one or two articles repeats what those articles already say,
+ * so search engines crawl it and decline to index it. Such pages stay usable
+ * for readers but are marked noindex and left out of the sitemap.
+ */
+const MIN_NOTES_FOR_INDEXED_TAG = 3;
+
+export function isIndexableTag(count: number): boolean {
+  return count >= MIN_NOTES_FOR_INDEXED_TAG;
+}
+
 export function notesByTag(tag: string): NoteMeta[] {
   const t = tag.toLowerCase();
   return listNotes().filter((n) => (n.tags ?? []).some((x) => x.toLowerCase() === t));

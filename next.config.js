@@ -76,6 +76,12 @@ const nextConfig = {
     // resolution, so leaving them under /notes/ caused 404s for image refs.
     // Any old /notes/foo.svg URL still resolves: redirect → /writing/foo.svg.
     return [
+      // Renamed pages. Listed before the /notes wildcard so an old /notes URL
+      // reaches its final address in one hop.
+      { source: '/notes/realtime-tutoring-30k-concurrent/:path*', destination: '/writing/realtime-tutoring-at-scale/:path*', permanent: true },
+      { source: '/writing/realtime-tutoring-30k-concurrent/:path*', destination: '/writing/realtime-tutoring-at-scale/:path*', permanent: true },
+      { source: '/work/national-enterprise-connectivity-platform/:path*', destination: '/work/enterprise-microservices-platform/:path*', permanent: true },
+      { source: '/cv.pdf', destination: '/Kishore_K_Sharma_Resume.pdf', permanent: true },
       { source: '/notes', destination: '/writing', permanent: true },
       { source: '/notes/:path*', destination: '/writing/:path*', permanent: true },
     ];

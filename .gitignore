@@ -72,3 +72,6 @@ data/*
 # MemPalace per-project files (issue #185)
 mempalace.yaml
 entities.json
+
+# Private job-search workspace (resumes, applications). Never commit.
+/career/

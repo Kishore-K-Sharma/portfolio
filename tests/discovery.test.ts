@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
+import { isIndexableTag, listTags } from "@/lib/notes";
 import portfolioData from "@/data/portfolio.json";
 import { resumeMarkdown } from "@/lib/resume-text";
 
@@ -21,6 +22,16 @@ describe("sitemap", () => {
   it("dates the resume from the data it renders", () => {
     const resume = entries.find((e) => e.url.endsWith("/resume"))!;
     expect(resume.lastModified).toEqual(new Date(portfolioData.lastUpdated));
+  });
+});
+
+describe("tag pages", () => {
+  it("lists only tags with enough articles to stand on their own", () => {
+    const listed = sitemap().filter((e) => e.url.includes("/writing/tag/"));
+    const expected = listTags().filter((t) => isIndexableTag(t.count));
+    expect(listed).toHaveLength(expected.length);
+    expect(listed.length).toBeGreaterThan(0);
+    expect(listed.length).toBeLessThan(listTags().length);
   });
 });
 
