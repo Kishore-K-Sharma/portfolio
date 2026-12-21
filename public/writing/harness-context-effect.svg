@@ -1,0 +1,39 @@
+<svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-harness-context-effect">
+  <title id="t-harness-context-effect">Context management lifts success from 6.4 to 55.6 percent at 32K and from 59.8 to 65.8 percent at 128K</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="310" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">NEMOTRON-3 550B, SWE-BENCH VERIFIED, SUCCESS RATE</text>
+  <rect x="500" y="54" width="14" height="14" rx="2" class="mut"/>
+  <text x="520" y="66" class="text" text-anchor="start">no context mgmt</text>
+  <rect x="640" y="54" width="14" height="14" rx="2" class="fac"/>
+  <text x="660" y="66" class="text" text-anchor="start">with it</text>
+  <text x="40" y="127" class="text" text-anchor="start">32K window</text>
+  <rect x="150" y="95" width="44.800000000000004" height="24" rx="2" class="mut"/>
+  <text x="202.8" y="112" class="mono" text-anchor="start">6.4%</text>
+  <rect x="150" y="125" width="389.2" height="24" rx="2" class="fac"/>
+  <text x="547.2" y="142" class="acc" text-anchor="start">55.6%</text>
+  <text x="40" y="222" class="text" text-anchor="start">128K window</text>
+  <rect x="150" y="190" width="418.59999999999997" height="24" rx="2" class="mut"/>
+  <text x="576.5999999999999" y="207" class="mono" text-anchor="start">59.8%</text>
+  <rect x="150" y="220" width="460.59999999999997" height="24" rx="2" class="fac"/>
+  <text x="618.5999999999999" y="237" class="acc" text-anchor="start">65.8%</text>
+  <text x="40" y="290" class="label" text-anchor="start">Source: Fan et al., arXiv 2609.20804, Table 3</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg viewBox="0 0 800 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-code-mode-token-study">
+  <title id="t-code-mode-token-study">Code mode used 70 to 90 percent fewer tokens per task than plain MCP across three models</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="345" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">AVERAGE TOKENS PER TASK</text>
+  <rect x="500" y="25" width="14" height="14" rx="2" class="mut"/>
+  <text x="520" y="37" class="text" text-anchor="start">plain MCP</text>
+  <rect x="620" y="25" width="14" height="14" rx="2" class="fac"/>
+  <text x="640" y="37" class="text" text-anchor="start">code mode</text>
+  <text x="40" y="100" class="text" text-anchor="start">Qwen3.8-27B</text>
+  <rect x="190" y="70" width="171.1473300450354" height="22" rx="2" class="mut"/>
+  <text x="369.1473300450354" y="86" class="mono" text-anchor="start">26,602</text>
+  <rect x="190" y="97" width="28.063478447351493" height="22" rx="2" class="fac"/>
+  <text x="226.06347844735149" y="113" class="acc" text-anchor="start">4,362</text>
+  <text x="40" y="180" class="text" text-anchor="start">Gemma-4-26B</text>
+  <rect x="190" y="150" width="107.94981771391807" height="22" rx="2" class="mut"/>
+  <text x="305.94981771391804" y="166" class="mono" text-anchor="start">16,779</text>
+  <rect x="190" y="177" width="32.88869826292087" height="22" rx="2" class="fac"/>
+  <text x="230.88869826292085" y="193" class="acc" text-anchor="start">5,112</text>
+  <text x="40" y="260" class="text" text-anchor="start">Nemotron-3-Nano</text>
+  <rect x="190" y="230" width="480.0" height="22" rx="2" class="mut"/>
+  <text x="678.0" y="246" class="mono" text-anchor="start">74,608</text>
+  <rect x="190" y="257" width="48.593180355993994" height="22" rx="2" class="fac"/>
+  <text x="246.59318035599398" y="273" class="acc" text-anchor="start">7,553</text>
+  <text x="40" y="325" class="label" text-anchor="start">Source: Rai, arXiv 2611.19123, sealed test split</text>
+</svg>

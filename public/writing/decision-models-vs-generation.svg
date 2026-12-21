@@ -1,0 +1,52 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-decision-models-vs-generation">
+  <title id="t-decision-models-vs-generation">A text model writes tokens that must be parsed; a decision model returns a probability for each option in one pass</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="340" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">TEXT MODEL: ONE TOKEN AT A TIME</text>
+  <rect x="40" y="60" width="120" height="50" rx="4" class="s"/><text x="100.0" y="89.0" class="mono" text-anchor="middle">ticket</text>
+  <path d="M160 85H188" class="s" marker-end="url(#hs)"/>
+  <rect x="190" y="65" width="75" height="40" rx="4" class="s"/><text x="227.5" y="89.0" class="mono" text-anchor="middle">This</text>
+  <path d="M265 85H293" class="s" marker-end="url(#hs)"/>
+  <rect x="295" y="65" width="75" height="40" rx="4" class="s"/><text x="332.5" y="89.0" class="mono" text-anchor="middle">looks</text>
+  <path d="M370 85H398" class="s" marker-end="url(#hs)"/>
+  <rect x="400" y="65" width="75" height="40" rx="4" class="s"/><text x="437.5" y="89.0" class="mono" text-anchor="middle">like</text>
+  <path d="M475 85H503" class="s" marker-end="url(#hs)"/>
+  <rect x="505" y="65" width="75" height="40" rx="4" class="s"/><text x="542.5" y="89.0" class="mono" text-anchor="middle">billing</text>
+  <path d="M580 85H608" class="s" marker-end="url(#hs)"/>
+  <rect x="610" y="60" width="150" height="50" rx="4" class="dg"/><text x="685.0" y="89.0" class="danger" text-anchor="middle">your parser</text>
+  <text x="40" y="170" class="label" text-anchor="start">DECISION MODEL: ONE PASS</text>
+  <rect x="40" y="225" width="120" height="50" rx="4" class="s"/><text x="100.0" y="254.0" class="mono" text-anchor="middle">ticket</text>
+  <path d="M160 250H208" class="a" marker-end="url(#ha)"/>
+  <rect x="210" y="215" width="170" height="70" rx="4" class="a"/><text x="295.0" y="254.0" class="acc" text-anchor="middle">score options</text>
+  <path d="M380 250H428" class="a" marker-end="url(#ha)"/>
+  <text x="440" y="213" class="mono" text-anchor="start">billing</text>
+  <rect x="530" y="200" width="172.79999999999998" height="18" rx="2" class="fac"/>
+  <text x="712.8" y="213" class="acc" text-anchor="start">0.96</text>
+  <text x="440" y="243" class="mono" text-anchor="start">technical</text>
+  <rect x="530" y="230" width="3.6" height="18" rx="2" class="fac"/>
+  <text x="543.6" y="243" class="acc" text-anchor="start">0.02</text>
+  <text x="440" y="273" class="mono" text-anchor="start">sales</text>
+  <rect x="530" y="260" width="1.8" height="18" rx="2" class="fac"/>
+  <text x="541.8" y="273" class="acc" text-anchor="start">0.01</text>
+  <text x="440" y="303" class="mono" text-anchor="start">other</text>
+  <rect x="530" y="290" width="1.8" height="18" rx="2" class="fac"/>
+  <text x="541.8" y="303" class="acc" text-anchor="start">0.01</text>
+</svg>

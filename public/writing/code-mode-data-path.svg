@@ -1,0 +1,46 @@
+<svg viewBox="0 0 800 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-code-mode-data-path">
+  <title id="t-code-mode-data-path">Direct calls send a document through the model twice; code mode moves it inside a sandbox and returns one line</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="445" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">DIRECT TOOL CALLS</text>
+  <rect x="40" y="65" width="140" height="60" rx="4" class="s"/><text x="110.0" y="99.0" class="mono" text-anchor="middle">Drive</text>
+  <path d="M180 95H308" class="dg" marker-end="url(#hd)"/>
+  <text x="245" y="85" class="danger" text-anchor="middle">full doc</text>
+  <rect x="310" y="65" width="180" height="60" rx="4" class="dg"/><text x="400.0" y="99.0" class="danger" text-anchor="middle">model context</text>
+  <path d="M490 95H618" class="dg" marker-end="url(#hd)"/>
+  <text x="555" y="85" class="danger" text-anchor="middle">full doc</text>
+  <rect x="620" y="65" width="140" height="60" rx="4" class="s"/><text x="690.0" y="99.0" class="mono" text-anchor="middle">CRM</text>
+  <text x="400" y="152" class="text" text-anchor="middle">the document passes through the model twice: read, then rewritten</text>
+  <text x="40" y="205" class="label" text-anchor="start">CODE MODE</text>
+  <rect x="310" y="220" width="180" height="50" rx="4" class="a"/><text x="400.0" y="249.0" class="acc" text-anchor="middle">model context</text>
+  <path d="M350 270V328" class="a" marker-end="url(#ha)"/>
+  <text x="340" y="304" class="acc" text-anchor="end">script</text>
+  <path d="M450 328V272" class="a" marker-end="url(#ha)"/>
+  <text x="460" y="304" class="acc" text-anchor="start">one-line result</text>
+  <rect x="310" y="330" width="180" height="60" rx="4" class="a"/><text x="400.0" y="364.0" class="acc" text-anchor="middle">sandbox</text>
+  <rect x="40" y="330" width="140" height="60" rx="4" class="s"/><text x="110.0" y="364.0" class="mono" text-anchor="middle">Drive</text>
+  <rect x="620" y="330" width="140" height="60" rx="4" class="s"/><text x="690.0" y="364.0" class="mono" text-anchor="middle">CRM</text>
+  <path d="M180 360H308" class="s" marker-end="url(#hs)"/>
+  <text x="245" y="350" class="mono" text-anchor="middle">full doc</text>
+  <path d="M490 360H618" class="s" marker-end="url(#hs)"/>
+  <text x="555" y="350" class="mono" text-anchor="middle">full doc</text>
+  <text x="400" y="420" class="text" text-anchor="middle">the document never enters the model context</text>
+</svg>

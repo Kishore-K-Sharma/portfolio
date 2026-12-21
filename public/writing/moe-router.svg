@@ -1,0 +1,46 @@
+<svg viewBox="0 0 800 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-moe-router">
+  <title id="t-moe-router">A router scores eight experts and sends the token to only two of them, then combines their outputs</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="390" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">ONE TOKEN, ONE LAYER: TOP 2 OF 8 EXPERTS</text>
+  <rect x="40" y="175" width="90" height="50" rx="4" class="s"/><text x="85.0" y="204.0" class="mono" text-anchor="middle">token</text>
+  <path d="M130 200H178" class="s" marker-end="url(#hs)"/>
+  <rect x="180" y="170" width="100" height="60" rx="4" class="a"/><text x="230.0" y="204.0" class="acc" text-anchor="middle">router</text>
+  <rect x="390" y="60" width="150" height="28" rx="4" class="s"/><text x="465.0" y="78.0" class="label" text-anchor="middle">expert 1</text>
+  <path d="M280 200L388 110" class="a" marker-end="url(#ha)"/>
+  <rect x="390" y="96" width="150" height="28" rx="4" class="tint"/>
+  <rect x="390" y="96" width="150" height="28" rx="4" class="a"/><text x="465.0" y="114.0" class="acc" text-anchor="middle">expert 2</text>
+  <path d="M540 110L638 190" class="a" marker-end="url(#ha)"/>
+  <text x="590" y="114" class="acc" text-anchor="start">× 0.7</text>
+  <rect x="390" y="132" width="150" height="28" rx="4" class="s"/><text x="465.0" y="150.0" class="label" text-anchor="middle">expert 3</text>
+  <rect x="390" y="168" width="150" height="28" rx="4" class="s"/><text x="465.0" y="186.0" class="label" text-anchor="middle">expert 4</text>
+  <rect x="390" y="204" width="150" height="28" rx="4" class="s"/><text x="465.0" y="222.0" class="label" text-anchor="middle">expert 5</text>
+  <rect x="390" y="240" width="150" height="28" rx="4" class="s"/><text x="465.0" y="258.0" class="label" text-anchor="middle">expert 6</text>
+  <path d="M280 200L388 290" class="a" marker-end="url(#ha)"/>
+  <rect x="390" y="276" width="150" height="28" rx="4" class="tint"/>
+  <rect x="390" y="276" width="150" height="28" rx="4" class="a"/><text x="465.0" y="294.0" class="acc" text-anchor="middle">expert 7</text>
+  <path d="M540 290L638 210" class="a" marker-end="url(#ha)"/>
+  <text x="590" y="300" class="acc" text-anchor="start">× 0.3</text>
+  <rect x="390" y="312" width="150" height="28" rx="4" class="s"/><text x="465.0" y="330.0" class="label" text-anchor="middle">expert 8</text>
+  <rect x="640" y="170" width="120" height="60" rx="4" class="a"/><text x="700.0" y="204.0" class="acc" text-anchor="middle">combine</text>
+  <text x="700" y="255" class="label" text-anchor="middle">to next layer</text>
+  <text x="465" y="370" class="label" text-anchor="middle">six experts idle, but still in memory</text>
+</svg>

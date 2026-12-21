@@ -1,0 +1,41 @@
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-computer-use-compounding">
+  <title id="t-computer-use-compounding">At 98 percent per step, a clean run falls to 90, 67, 36 and 13 percent at 5, 20, 50 and 100 steps</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="360" class="fs"/>
+  <text x="40" y="32" class="label" text-anchor="start">CHANCE OF A CLEAN RUN, 98% PER STEP</text>
+  <path d="M90 60V300H740" class="s"/>
+  <polyline points="90.0,70.0 96.4,74.6 102.8,79.1 109.2,83.5 115.6,87.9 122.0,92.1 128.4,96.3 134.8,100.3 141.2,104.3 147.6,108.2 154.0,112.1 160.4,115.8 166.8,119.5 173.2,123.1 179.6,126.7 186.0,130.1 192.4,133.5 198.8,136.9 205.2,140.1 211.6,143.3 218.0,146.5 224.4,149.5 230.8,152.5 237.2,155.5 243.6,158.4 250.0,161.2 256.4,164.0 262.8,166.7 269.2,169.4 275.6,172.0 282.0,174.5 288.4,177.0 294.8,179.5 301.2,181.9 307.6,184.3 314.0,186.6 320.4,188.9 326.8,191.1 333.2,193.3 339.6,195.4 346.0,197.5 352.4,199.5 358.8,201.5 365.2,203.5 371.6,205.4 378.0,207.3 384.4,209.2 390.8,211.0 397.2,212.8 403.6,214.5 410.0,216.2 416.4,217.9 422.8,219.6 429.2,221.2 435.6,222.7 442.0,224.3 448.4,225.8 454.8,227.3 461.2,228.7 467.6,230.2 474.0,231.6 480.4,232.9 486.8,234.3 493.2,235.6 499.6,236.9 506.0,238.1 512.4,239.4 518.8,240.6 525.2,241.8 531.6,242.9 538.0,244.1 544.4,245.2 550.8,246.3 557.2,247.4 563.6,248.4 570.0,249.5 576.4,250.5 582.8,251.5 589.2,252.4 595.6,253.4 602.0,254.3 608.4,255.2 614.8,256.1 621.2,257.0 627.6,257.9 634.0,258.7 640.4,259.5 646.8,260.3 653.2,261.1 659.6,261.9 666.0,262.7 672.4,263.4 678.8,264.1 685.2,264.9 691.6,265.6 698.0,266.3 704.4,266.9 710.8,267.6 717.2,268.2 723.6,268.9 730.0,269.5" class="a" style="stroke-width:2.5"/>
+  <text x="80" y="75" class="label" text-anchor="end">100%</text>
+  <text x="80" y="304" class="label" text-anchor="end">0%</text>
+  <circle cx="122.0" cy="92.09821673600001" r="5" class="ha"/>
+  <text x="134.0" y="82.09821673600001" class="acc" text-anchor="start">90%</text>
+  <text x="122.0" y="322" class="label" text-anchor="middle">5</text>
+  <circle cx="218.0" cy="146.45016649632834" r="5" class="ha"/>
+  <text x="230.0" y="136.45016649632834" class="acc" text-anchor="start">67%</text>
+  <text x="218.0" y="322" class="label" text-anchor="middle">20</text>
+  <circle cx="410.0" cy="216.24097357996317" r="5" class="ha"/>
+  <text x="422.0" y="206.24097357996317" class="acc" text-anchor="start">36%</text>
+  <text x="410.0" y="322" class="label" text-anchor="middle">50</text>
+  <circle cx="730.0" cy="269.4975021442068" r="5" class="ha"/>
+  <text x="730.0" y="259.4975021442068" class="acc" text-anchor="middle">13%</text>
+  <text x="730.0" y="322" class="label" text-anchor="middle">100</text>
+  <text x="415" y="345" class="label" text-anchor="middle">steps in the task</text>
+</svg>

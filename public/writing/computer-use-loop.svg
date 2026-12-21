@@ -1,0 +1,38 @@
+<svg viewBox="0 0 800 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-computer-use-loop">
+  <title id="t-computer-use-loop">Screenshot to model to your code to screen and back to screenshot, with safety checks in your code</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="375" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">THE COMPUTER-USE LOOP</text>
+  <rect x="60" y="80" width="190" height="64" rx="4" class="s"/><text x="155.0" y="116.0" class="mono" text-anchor="middle">screenshot</text>
+  <path d="M250 112H548" class="s" marker-end="url(#hs)"/>
+  <text x="400" y="100" class="label" text-anchor="middle">image + goal</text>
+  <rect x="550" y="80" width="190" height="64" rx="4" class="s"/><text x="645.0" y="116.0" class="mono" text-anchor="middle">model</text>
+  <path d="M645 144V258" class="s" marker-end="url(#hs)"/>
+  <text x="633" y="205" class="mono" text-anchor="end">click (412, 230)</text>
+  <rect x="550" y="260" width="190" height="64" rx="4" class="tint"/>
+  <rect x="550" y="260" width="190" height="64" rx="4" class="a"/><text x="645.0" y="296.0" class="acc" text-anchor="middle">your code</text>
+  <text x="645" y="350" class="acc" text-anchor="middle">every safety check goes here</text>
+  <path d="M550 292H252" class="a" marker-end="url(#ha)"/>
+  <text x="400" y="280" class="label" text-anchor="middle">perform the action</text>
+  <rect x="60" y="260" width="190" height="64" rx="4" class="s"/><text x="155.0" y="296.0" class="mono" text-anchor="middle">screen changes</text>
+  <path d="M155 260V146" class="s" marker-end="url(#hs)"/>
+  <text x="168" y="205" class="label" text-anchor="start">look again</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-full-duplex-vs-pipeline">
+  <title id="t-full-duplex-vs-pipeline">A pipeline runs stages one after another; a full-duplex model keeps input and output audio open together</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="350" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">PIPELINE: TAKES TURNS</text>
+  <rect x="40" y="60" width="126" height="50" rx="4" class="s"/><text x="103.0" y="89.0" class="mono" text-anchor="middle">caller</text>
+  <path d="M166 85H186" class="s" marker-end="url(#hs)"/>
+  <rect x="188" y="60" width="126" height="50" rx="4" class="dg"/><text x="251.0" y="89.0" class="danger" text-anchor="middle">voice detector</text>
+  <path d="M314 85H334" class="s" marker-end="url(#hs)"/>
+  <rect x="336" y="60" width="126" height="50" rx="4" class="s"/><text x="399.0" y="89.0" class="mono" text-anchor="middle">speech to text</text>
+  <path d="M462 85H482" class="s" marker-end="url(#hs)"/>
+  <rect x="484" y="60" width="126" height="50" rx="4" class="s"/><text x="547.0" y="89.0" class="mono" text-anchor="middle">language model</text>
+  <path d="M610 85H630" class="s" marker-end="url(#hs)"/>
+  <rect x="632" y="60" width="126" height="50" rx="4" class="s"/><text x="695.0" y="89.0" class="mono" text-anchor="middle">text to speech</text>
+  <path d="M695 110V145H103V112" class="s" marker-end="url(#hs)"/>
+  <text x="400" y="163" class="label" text-anchor="middle">reply starts only after the caller has stopped</text>
+  <text x="40" y="215" class="label" text-anchor="start">FULL DUPLEX: BOTH STREAMS OPEN</text>
+  <rect x="40" y="240" width="126" height="90" rx="4" class="s"/><text x="103.0" y="289.0" class="mono" text-anchor="middle">caller</text>
+  <rect x="480" y="240" width="278" height="90" rx="4" class="tint"/>
+  <rect x="480" y="240" width="278" height="90" rx="4" class="a"/><text x="619.0" y="289.0" class="acc" text-anchor="middle">one speech model</text>
+  <path d="M166 265H478" class="a" marker-end="url(#ha)"/>
+  <text x="322" y="256" class="label" text-anchor="middle">caller audio, always on</text>
+  <path d="M480 305H168" class="a" marker-end="url(#ha)"/>
+  <text x="322" y="323" class="label" text-anchor="middle">model audio, speech or silence</text>
+</svg>

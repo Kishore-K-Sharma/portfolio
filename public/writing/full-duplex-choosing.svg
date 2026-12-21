@@ -1,0 +1,46 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-full-duplex-choosing">
+  <title id="t-full-duplex-choosing">Full duplex suits interruptions and tone; a pipeline suits swappable parts, readable text and strict scripts</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="300" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">WHAT YOU NEED</text>
+  <text x="530" y="36" class="label" text-anchor="middle">PIPELINE</text>
+  <text x="690" y="36" class="label" text-anchor="middle">FULL DUPLEX</text>
+  <path d="M40 56H760" class="s" style="opacity:.25"/>
+  <text x="40" y="82" class="text" text-anchor="start">Natural interruptions</text>
+  <text x="530" y="82" class="label" text-anchor="middle">harder</text>
+  <text x="690" y="82" class="acc" text-anchor="middle">better fit</text>
+  <path d="M40 100H760" class="s" style="opacity:.25"/>
+  <text x="40" y="126" class="text" text-anchor="start">Keeps tone of voice</text>
+  <text x="530" y="126" class="label" text-anchor="middle">harder</text>
+  <text x="690" y="126" class="acc" text-anchor="middle">better fit</text>
+  <path d="M40 144H760" class="s" style="opacity:.25"/>
+  <text x="40" y="170" class="text" text-anchor="start">Swap one part at a time</text>
+  <text x="530" y="170" class="acc" text-anchor="middle">better fit</text>
+  <text x="690" y="170" class="label" text-anchor="middle">harder</text>
+  <path d="M40 188H760" class="s" style="opacity:.25"/>
+  <text x="40" y="214" class="text" text-anchor="start">Readable text at every step</text>
+  <text x="530" y="214" class="acc" text-anchor="middle">better fit</text>
+  <text x="690" y="214" class="label" text-anchor="middle">harder</text>
+  <path d="M40 232H760" class="s" style="opacity:.25"/>
+  <text x="40" y="258" class="text" text-anchor="start">Strict scripts and menus</text>
+  <text x="530" y="258" class="acc" text-anchor="middle">better fit</text>
+  <text x="690" y="258" class="label" text-anchor="middle">harder</text>
+</svg>

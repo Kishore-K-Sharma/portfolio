@@ -1,0 +1,49 @@
+<svg viewBox="0 0 800 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-harness-model-dependence">
+  <title id="t-harness-model-dependence">Planning and purpose-built tools help weaker models and not the 550B model</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="376" class="fs"/>
+  <text x="40" y="32" class="label" text-anchor="start">SUCCESS ON SWE-BENCH VERIFIED, 128K WINDOW</text>
+  <rect x="430" y="46" width="14" height="14" rx="2" class="mut"/>
+  <text x="450" y="58" class="text" text-anchor="start">part off</text>
+  <rect x="600" y="46" width="14" height="14" rx="2" class="fac"/>
+  <text x="620" y="58" class="text" text-anchor="start">part on (red: no gain)</text>
+  <text x="40" y="108" class="text" text-anchor="start">Planning, Nemotron 30B</text>
+  <rect x="250" y="80" width="79.78666666666666" height="20" rx="2" class="mut"/>
+  <text x="337.78666666666663" y="95" class="mono" text-anchor="start">13.6%</text>
+  <rect x="250" y="104" width="147.83999999999997" height="20" rx="2" class="fac"/>
+  <text x="405.84" y="119" class="acc" text-anchor="start">25.2%</text>
+  <text x="40" y="174" class="text" text-anchor="start">Planning, Nemotron 550B</text>
+  <rect x="250" y="146" width="397.76" height="20" rx="2" class="mut"/>
+  <text x="655.76" y="161" class="mono" text-anchor="start">67.8%</text>
+  <rect x="250" y="170" width="386.02666666666664" height="20" rx="2" class="hd"/>
+  <text x="644.0266666666666" y="185" class="danger" text-anchor="start">65.8%</text>
+  <text x="40" y="240" class="text" text-anchor="start">Custom tools, Mistral</text>
+  <rect x="250" y="212" width="266.34666666666664" height="20" rx="2" class="mut"/>
+  <text x="524.3466666666666" y="227" class="mono" text-anchor="start">45.4%</text>
+  <rect x="250" y="236" width="402.4533333333333" height="20" rx="2" class="fac"/>
+  <text x="660.4533333333334" y="251" class="acc" text-anchor="start">68.6%</text>
+  <text x="40" y="306" class="text" text-anchor="start">Custom tools, Nemotron 550B</text>
+  <rect x="250" y="278" width="407.1466666666667" height="20" rx="2" class="mut"/>
+  <text x="665.1466666666668" y="293" class="mono" text-anchor="start">69.4%</text>
+  <rect x="250" y="302" width="386.02666666666664" height="20" rx="2" class="hd"/>
+  <text x="644.0266666666666" y="317" class="danger" text-anchor="start">65.8%</text>
+  <text x="40" y="356" class="label" text-anchor="start">Source: Fan et al., arXiv 2609.20804, Table 3</text>
+</svg>

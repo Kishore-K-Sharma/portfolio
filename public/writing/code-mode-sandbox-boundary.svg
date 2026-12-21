@@ -1,0 +1,39 @@
+<svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-code-mode-sandbox-boundary">
+  <title id="t-code-mode-sandbox-boundary">A script in a sandbox reaches APIs only through a broker that holds the token; direct internet access is blocked</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="350" class="fs"/>
+  <rect x="40" y="50" width="250" height="200" rx="8" class="tint"/>
+  <rect x="40" y="50" width="250" height="200" rx="8" class="a"/>
+  <text x="58" y="76" class="label" text-anchor="start">SANDBOX</text>
+  <rect x="75" y="110" width="180" height="70" rx="4" class="a"/><text x="165.0" y="149.0" class="acc" text-anchor="middle">generated script</text>
+  <text x="165" y="215" class="label" text-anchor="middle">no token in here</text>
+  <path d="M255 145H398" class="s" marker-end="url(#hs)"/>
+  <text x="345" y="135" class="label" text-anchor="middle">tool call</text>
+  <rect x="400" y="100" width="180" height="90" rx="4" class="s"/><text x="490.0" y="149.0" class="mono" text-anchor="middle">tool broker</text>
+  <text x="490" y="212" class="text" text-anchor="middle">holds the token</text>
+  <text x="490" y="232" class="text" text-anchor="middle">checks permission</text>
+  <path d="M580 145H638" class="s" marker-end="url(#hs)"/>
+  <rect x="640" y="110" width="120" height="70" rx="4" class="s"/><text x="700.0" y="149.0" class="mono" text-anchor="middle">real API</text>
+  
+  <path d="M200 250V300H386" class="dg" marker-end="url(#hd)"/>
+  <text x="300" y="290" class="danger" text-anchor="middle">blocked</text>
+  <rect x="400" y="275" width="180" height="50" rx="4" class="dg"/><text x="490.0" y="304.0" class="danger" text-anchor="middle">open internet</text>
+</svg>

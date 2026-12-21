@@ -1,0 +1,42 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-decision-models-threshold">
+  <title id="t-decision-models-threshold">A score of 0.93 passes a 0.50 threshold for a low-stakes action but fails a 0.99 threshold for a high-stakes one</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="320" class="fs"/>
+  <text x="40" y="36" class="label" text-anchor="start">SAME SCORE, DIFFERENT CONSEQUENCES</text>
+  <text x="60" y="80" class="text" text-anchor="start">Low stakes: tag a newsletter</text>
+  <text x="740" y="80" class="acc" text-anchor="end">0.93 is above 0.50: run it</text>
+  <path d="M60 120H740" class="s"/>
+  <path d="M400.0 102V138" class="a"/>
+  <text x="400.0" y="156" class="acc" text-anchor="middle">threshold 0.50</text>
+  <circle cx="692.4" cy="120" r="7" class="hs"/>
+  <text x="678.4" y="108" class="mono" text-anchor="end">score 0.93</text>
+  <text x="60" y="140" class="label" text-anchor="start">0</text>
+  <text x="740" y="140" class="label" text-anchor="end">1</text>
+  <text x="60" y="210" class="text" text-anchor="start">High stakes: a mistake costs 100 reviews</text>
+  <text x="740" y="210" class="danger" text-anchor="end">0.93 is below 0.99: ask a human</text>
+  <path d="M60 250H740" class="s"/>
+  <path d="M733.2 232V268" class="dg"/>
+  <text x="733.2" y="286" class="danger" text-anchor="end">threshold 0.99</text>
+  <circle cx="692.4" cy="250" r="7" class="hs"/>
+  <text x="678.4" y="238" class="mono" text-anchor="end">score 0.93</text>
+  <text x="60" y="270" class="label" text-anchor="start">0</text>
+  
+</svg>

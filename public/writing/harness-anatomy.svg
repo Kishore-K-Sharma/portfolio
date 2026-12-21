@@ -1,0 +1,45 @@
+<svg viewBox="0 0 800 405" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-harness-anatomy">
+  <title id="t-harness-anatomy">The harness surrounds the model with instructions, tools, context management, verification and limits</title>
+  <style>
+    .text{fill:#1a1a24;font-family:Inter,system-ui,sans-serif;font-size:13px}
+    .label{fill:#5c5c66;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em}
+    .mono{fill:#1a1a24;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .acc{fill:#6028d9;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .danger{fill:#c14545;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+    .s{stroke:#1a1a24;fill:none;stroke-width:1.25}
+    .a{stroke:#6028d9;fill:none;stroke-width:1.5}
+    .dg{stroke:#c14545;fill:none;stroke-width:1.5}
+    .fac{fill:#6028d9;opacity:.75}.tint{fill:#6028d9;opacity:.1}.mut{fill:#5c5c66;opacity:.45}
+    .hs{fill:#1a1a24}.ha{fill:#6028d9}.hd{fill:#c14545}
+    .fs{fill:#f5f1e6}
+    @media (prefers-color-scheme: dark){
+      .text,.mono{fill:#e8e4d8}.label{fill:#9c9ca6}.acc{fill:#b89be8}.danger{fill:#d97a7a}
+      .s{stroke:#e8e4d8}.a{stroke:#b89be8}.dg{stroke:#d97a7a}.fac,.tint{fill:#b89be8}.mut{fill:#9c9ca6}
+      .hs{fill:#e8e4d8}.ha{fill:#b89be8}.hd{fill:#d97a7a}.fs{fill:#1a1a24}
+    }
+  </style>
+  <defs><marker id="hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hs"/></marker><marker id="ha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ha"/></marker><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hd"/></marker></defs>
+  <rect width="800" height="405" class="fs"/>
+  <rect x="40" y="50" width="590" height="330" rx="8" class="s"/>
+  <rect x="40" y="50" width="590" height="330" rx="8" class="tint"/>
+  <text x="60" y="78" class="label" text-anchor="start">HARNESS</text>
+  <rect x="70" y="100" width="200" height="56" rx="4" class="s"/><text x="170.0" y="132.0" class="mono" text-anchor="middle">instructions</text>
+  <path d="M270 128H338" class="s" marker-end="url(#hs)"/>
+  <rect x="340" y="100" width="220" height="56" rx="4" class="s"/><text x="450.0" y="132.0" class="mono" text-anchor="middle">context management</text>
+  <path d="M450 156V203" class="s" marker-end="url(#hs)"/>
+  <rect x="340" y="205" width="220" height="64" rx="4" class="a"/><text x="450.0" y="241.0" class="acc" text-anchor="middle">MODEL</text>
+  <path d="M340 237H272" class="s" marker-end="url(#hs)"/>
+  <text x="306" y="227" class="label" text-anchor="middle">call</text>
+  <rect x="70" y="205" width="200" height="64" rx="4" class="s"/><text x="170.0" y="241.0" class="mono" text-anchor="middle">tools</text>
+  <path d="M170 205V180H380V158" class="s" marker-end="url(#hs)"/>
+  <text x="190" y="174" class="label" text-anchor="start">results</text>
+  <path d="M450 269V308" class="a" marker-end="url(#ha)"/>
+  <text x="460" y="293" class="label" text-anchor="start">thinks it is done</text>
+  <rect x="340" y="310" width="220" height="50" rx="4" class="a"/><text x="450.0" y="339.0" class="acc" text-anchor="middle">verification</text>
+  <path d="M560 335H678" class="a" marker-end="url(#ha)"/>
+  <text x="655" y="325" class="acc" text-anchor="middle">pass</text>
+  <rect x="680" y="310" width="90" height="50" rx="4" class="a"/><text x="725.0" y="339.0" class="acc" text-anchor="middle">done</text>
+  <path d="M560 322H600V128H562" class="dg" marker-end="url(#hd)"/>
+  <text x="592" y="190" class="danger" text-anchor="end">fail</text>
+  <rect x="70" y="310" width="200" height="50" rx="4" class="s"/><text x="170.0" y="339.0" class="mono" text-anchor="middle">limits: steps, time</text>
+</svg>
