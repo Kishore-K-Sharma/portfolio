@@ -45,31 +45,24 @@ export function CaseStudies() {
   const rest = visible.slice(1);
 
   return (
-    <Section id="work" index="03" eyebrow="Selected work · 2019 → present">
+    <Section id="work" index="01" eyebrow="2019 – present">
       <RevealHeading className="font-display text-display text-foreground text-balance max-w-[22ch] leading-[1.02] tracking-[-0.03em]">
-        Four verticals. One <span className="font-display-soft italic text-accent">discipline</span>.
+        Selected <span className="font-display-soft italic text-accent">work</span>
       </RevealHeading>
-
-      <Reveal delay={0.1}>
-        <p className="mt-6 max-w-[58ch] text-body-lg text-muted-foreground text-pretty">
-          Same patterns, different domains: model the system, draw clean boundaries, instrument
-          what matters, ship measurable lift. Each engagement is one deliberate study.
-        </p>
-      </Reveal>
 
       {/* Domain filter */}
       <Reveal delay={0.18}>
-        <div className="mt-10 md:mt-12 flex flex-wrap items-center gap-2">
-          <span className="eyebrow mr-2">filter</span>
+        <div role="group" aria-label="Filter work by industry" className="mt-6 flex flex-wrap items-center gap-2">
           <button
+            aria-pressed={filter === null}
             onClick={() => setFilter(null)}
-            className={`px-3 py-1.5 rounded-md border font-mono text-[0.75rem] transition-colors ${
+            className={`px-3 min-h-11 rounded-md border font-mono text-[0.8125rem] transition-colors ${
               filter === null
                 ? "border-foreground/60 bg-foreground text-background"
                 : "border-subtle/60 text-muted-foreground hover:text-foreground hover:border-foreground/40"
             }`}
           >
-            all
+            All
           </button>
           {DOMAINS.map((d) => {
             const meta = DOMAIN_META[d];
@@ -77,8 +70,9 @@ export function CaseStudies() {
             return (
               <button
                 key={d}
+                aria-pressed={active}
                 onClick={() => setFilter(active ? null : d)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-md border font-mono text-[0.75rem] transition-colors ${
+                className={`flex items-center gap-2 px-3 min-h-11 rounded-md border font-mono text-[0.8125rem] transition-colors ${
                   active
                     ? "border-foreground/60 bg-foreground text-background"
                     : "border-subtle/60 text-muted-foreground hover:text-foreground hover:border-foreground/40"
@@ -93,8 +87,8 @@ export function CaseStudies() {
               </button>
             );
           })}
-          <span className="ml-auto font-mono text-[0.7rem] text-muted-foreground num">
-            {visible.length} of {tagged.length}
+          <span role="status" className="ml-auto font-mono text-[0.7rem] text-muted-foreground num">
+            {visible.length} of {tagged.length} roles
           </span>
         </div>
       </Reveal>
@@ -108,14 +102,14 @@ export function CaseStudies() {
 
       {/* Lead study */}
       {lead && (
-        <article className="mt-16 md:mt-20">
+        <article key={lead.company} className="mt-10 md:mt-12">
           <header className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 mb-10 md:mb-14">
             <div className="md:col-span-3 flex md:flex-col items-center md:items-start gap-4 md:gap-2">
               <span
-                className="font-mono text-[0.7rem] tracking-widest uppercase"
+                className="font-mono text-xs tracking-widest uppercase"
                 style={{ color: `hsl(${DOMAIN_META[lead.domain].cssVar})` }}
               >
-                {lead === tagged[0] ? "✦ Lead study" : DOMAIN_META[lead.domain].name}
+                {DOMAIN_META[lead.domain].name}
               </span>
               <span className="font-mono text-[0.78rem] text-muted-foreground">
                 {lead.startDate} → {lead.endDate}
@@ -133,11 +127,13 @@ export function CaseStudies() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">
             <div className="md:col-span-7">
-              <Reveal>
-                <RequestTrace />
-              </Reveal>
+              {lead === tagged[0] && (
+                <Reveal className="mb-10">
+                  <RequestTrace />
+                </Reveal>
+              )}
 
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className={lead.projects.length === 1 ? "grid gap-6" : "grid gap-6 sm:grid-cols-2"}>
                 {lead.projects.map((p) => (
                   <Reveal
                     key={p.title}
@@ -156,21 +152,19 @@ export function CaseStudies() {
             <div className="md:col-span-5 md:pl-8 md:border-l md:border-subtle/60">
               <Reveal>
                 <p className="eyebrow mb-4">What I shipped</p>
-                <ul className="space-y-4">
-                  {lead.description.map((line, i) => (
-                    <li
-                      key={i}
-                      className="flex gap-3 text-[0.95rem] text-foreground/85 leading-relaxed text-pretty"
-                    >
-                      <span
-                        className="mt-2 h-px w-3 shrink-0"
-                        style={{ background: `hsl(${DOMAIN_META[lead.domain].cssVar})` }}
-                        aria-hidden
-                      />
-                      <span>{line}</span>
-                    </li>
-                  ))}
+                <ul className="list-disc pl-5 space-y-4 text-[0.95rem] text-foreground/85 leading-relaxed text-pretty marker:text-accent">
+                  {lead.description.slice(0, 3).map((line) => <li key={line}>{line}</li>)}
                 </ul>
+                {lead.description.length > 3 && (
+                  <details className="mt-3">
+                    <summary className="cursor-pointer py-3 text-sm text-accent">
+                      More contributions ({lead.description.length - 3})
+                    </summary>
+                    <ul className="list-disc pl-5 space-y-4 text-[0.95rem] text-foreground/85 leading-relaxed text-pretty marker:text-accent">
+                      {lead.description.slice(3).map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  </details>
+                )}
               </Reveal>
 
               <Reveal delay={0.15}>
@@ -188,7 +182,8 @@ export function CaseStudies() {
                 <Reveal delay={0.2}>
                   <Link
                     href={`/work/${lead.slug}`}
-                    className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-foreground text-background text-[0.85rem] hover:opacity-90 transition-opacity"                  >
+                    className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-foreground text-background text-[0.85rem] hover:opacity-90 transition-opacity"
+                  >
                     Read full case study <span aria-hidden>→</span>
                   </Link>
                 </Reveal>
@@ -214,7 +209,7 @@ export function CaseStudies() {
                 <article className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 py-10 md:py-12 border-b border-subtle/50 hover:bg-surface/30 transition-colors -mx-3 px-3 rounded">
                   <div className="md:col-span-3 flex flex-col gap-1.5">
                     <span
-                      className="font-mono text-[0.7rem] tracking-widest uppercase"
+                      className="font-mono text-xs tracking-widest uppercase"
                       style={{ color: `hsl(${meta.cssVar})` }}
                     >
                       {meta.name}

@@ -14,7 +14,7 @@ export function FloatingActions() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[60]">
+    <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40">
       <AnimatePresence>
         {show && (
           <motion.button
@@ -23,7 +23,7 @@ export function FloatingActions() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => window.scrollTo({ top: 0 })}
             aria-label="Scroll to top"
             className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-subtle bg-background/80 backdrop-blur-md text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors shadow-lg"
           >

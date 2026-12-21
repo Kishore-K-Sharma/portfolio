@@ -22,7 +22,7 @@ export function Capability() {
   const { skills, stacks } = portfolioData;
 
   return (
-    <Section id="capability" index="02" eyebrow="Capability · operating envelope">
+    <Section id="capability" index="03" eyebrow="Capability · operating envelope">
       <RevealHeading className="font-display text-display text-foreground text-balance max-w-[20ch] leading-[1.02] tracking-[-0.03em]">
         The stack I reach for, and <span className="font-display-soft italic text-accent">why</span>.
       </RevealHeading>

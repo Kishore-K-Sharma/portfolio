@@ -34,11 +34,15 @@ export function proxy(request: NextRequest) {
     `base-uri 'self'`,
     `form-action 'self'`,
     `manifest-src 'self'`,
-    `upgrade-insecure-requests`,
+    // WebKit upgrades loopback HTTP too, which breaks local CSS and JS.
+    ...(["localhost", "127.0.0.1", "[::1]"].includes(request.nextUrl.hostname)
+      ? []
+      : ["upgrade-insecure-requests"]),
   ].join("; ");
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", csp);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);

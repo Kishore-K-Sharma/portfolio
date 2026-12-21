@@ -401,8 +401,12 @@ export default async function RootLayout({
           <FloatingActions />
           <CommandPalette />
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

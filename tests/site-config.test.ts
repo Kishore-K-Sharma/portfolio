@@ -46,3 +46,19 @@ describe("baseUrl normalization", () => {
     expect(`${normalize("https://kishorek.dev/")}/writing`).toBe("https://kishorek.dev/writing");
   });
 });
+
+describe("analytics loading", () => {
+  it.each([
+    ["G-XXXXXXXXXX", null],
+    ["G-ABC123XYZ", "G-ABC123XYZ"],
+  ])("handles %s in the loaded configuration", async (input, expected) => {
+    vi.resetModules();
+    vi.stubEnv("GA_MEASUREMENT_ID", input);
+    try {
+      const { siteConfig } = await import("@/config/site");
+      expect(siteConfig.gaMeasurementId).toBe(expected);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});

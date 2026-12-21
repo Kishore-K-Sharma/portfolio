@@ -198,7 +198,7 @@ export default async function NotesIndex() {
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-subtle/60 font-mono text-[0.74rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
                   >
                     #{tag}
-                    <span className="text-muted-foreground/60 num">{count}</span>
+                    <span className="text-muted-foreground num">{count}</span>
                   </Link>
                 </li>
               ))}

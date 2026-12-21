@@ -34,7 +34,6 @@ export function LinkedInCard({
       href={url}
       target="_blank"
       rel="noopener noreferrer me"
-      aria-label={`View ${name} on LinkedIn`}
       className="group block rounded-lg border border-subtle/60 hover:border-foreground/40 transition-colors p-5 max-w-[480px]"
     >
       <div className="flex items-center gap-2 mb-4">
@@ -44,7 +43,7 @@ export function LinkedInCard({
         </span>
         <span
           aria-hidden
-          className="ml-auto font-mono text-[0.78rem] text-muted-foreground/60 group-hover:text-foreground transition-colors"
+          className="ml-auto font-mono text-[0.78rem] text-muted-foreground group-hover:text-foreground transition-colors"
         >
           →
         </span>
@@ -54,7 +53,7 @@ export function LinkedInCard({
         <div className="relative w-14 h-14 rounded-full overflow-hidden bg-subtle/40 border border-subtle/60 flex-shrink-0">
           <Image
             src={photoSrc}
-            alt={name}
+            alt=""
             fill
             sizes="56px"
             className="object-cover"
@@ -68,7 +67,7 @@ export function LinkedInCard({
             {title} · {location}
           </p>
           {vanity && (
-            <p className="mt-2 font-mono text-[0.72rem] text-muted-foreground/70 truncate">
+            <p className="mt-2 font-mono text-[0.72rem] text-muted-foreground truncate">
               /in/{vanity}
             </p>
           )}

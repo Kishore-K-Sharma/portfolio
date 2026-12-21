@@ -33,10 +33,10 @@
     --radius: 0.5rem;
 
     /* Domain siblings */
-    --telecom: 200 55% 55%;
-    --fintech: 36 60% 55%;
-    --govtech: 12 45% 58%;
-    --edtech: 130 25% 50%;
+    --telecom: 200 62% 33%;
+    --fintech: 34 72% 31%;
+    --govtech: 12 52% 38%;
+    --edtech: 130 32% 32%;
   }
 
   .dark {
@@ -91,6 +91,13 @@
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: "ss01", "cv11", "calt";
+  }
+  /* Keep keyboard focus clear of the fixed navigation. */
+  :where(a, button, input, textarea, select, summary, [tabindex]) {
+    scroll-margin-top: 6rem;
+  }
+  :where(main, footer) {
+    overflow-wrap: anywhere;
   }
   ::selection {
     background: hsl(var(--accent) / 0.35);
@@ -190,7 +197,8 @@
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-in {
+.reveal-in,
+.reveal:focus-within {
   opacity: 1;
   transform: none;
 }
@@ -214,7 +222,8 @@
   transform: translateY(105%);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-mask.reveal-in > * {
+.reveal-mask.reveal-in > *,
+.reveal-mask:focus-within > * {
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -234,7 +243,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible,
-[tabindex]:focus-visible {
+[tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 2px solid hsl(var(--accent)) !important;
   outline-offset: 2px;
   border-radius: 2px;

@@ -94,14 +94,17 @@ export function NotesBrowser({
     if (activeCategory) params.set("category", activeCategory);
     const qs = params.toString();
     const url = qs ? `${basePath}?${qs}` : basePath;
-    router.replace(url, { scroll: false });
+    if (window.location.pathname + window.location.search !== url) {
+      router.replace(url, { scroll: false });
+    }
   }, [query, safePage, activeCategory, router, basePath]);
 
   // Scroll to the top of the browser when the user changes pages — but NOT
   // on every keystroke during search (that would be janky).
   const goToPage = useCallback((next: number) => {
     setPage(next);
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    topRef.current?.focus({ preventScroll: true });
+    topRef.current?.scrollIntoView({ block: "start" });
   }, []);
 
   // The real URL for a given page. Pagination used to be <button onClick>,
@@ -140,7 +143,7 @@ export function NotesBrowser({
   })();
 
   return (
-    <div ref={topRef} className="scroll-mt-24">
+    <div ref={topRef} tabIndex={-1} className="scroll-mt-24">
       {categories && categories.length > 0 && (
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <CategoryButton
@@ -175,20 +178,20 @@ export function NotesBrowser({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={searchPlaceholder}
             aria-label="Search notes"
-            className="w-full pl-9 pr-9 py-2.5 rounded-md border border-subtle/60 bg-background text-foreground text-[0.92rem] placeholder:text-muted-foreground/70 focus:outline-none focus:border-foreground/40 transition-colors"
+            className="w-full pl-9 pr-9 py-2.5 rounded-md border border-muted-foreground bg-background text-foreground text-base placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
+              className="absolute right-1 top-1/2 -translate-y-1/2 p-3 rounded text-muted-foreground hover:text-foreground transition-colors"
             >
               <X size={14} />
             </button>
           )}
         </div>
-        <span className="font-mono text-[0.72rem] text-muted-foreground sm:whitespace-nowrap">
+        <span role="status" className="font-mono text-[0.72rem] text-muted-foreground sm:max-w-[40%]">
           {matchLabel}
         </span>
       </div>
@@ -256,12 +259,12 @@ export function NotesBrowser({
       {totalPages > 1 && (
         <nav
           aria-label="Pagination"
-          className="mt-10 pt-6 border-t border-subtle/40 flex items-center justify-between gap-3"
+          className="mt-10 pt-6 border-t border-subtle/40 flex items-center justify-between gap-2"
         >
           {safePage === 1 ? (
             <span
               aria-disabled="true"
-              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground opacity-40 cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 min-h-11 min-w-0 px-2 sm:px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground cursor-not-allowed"
             >
               ← prev
             </span>
@@ -270,13 +273,14 @@ export function NotesBrowser({
               href={hrefForPage(safePage - 1)}
               rel="prev"
               onClick={(e) => handlePageClick(e, safePage - 1)}
-              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 min-w-0 px-2 sm:px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
             >
               ← prev
             </Link>
           )}
 
-          <ol className="flex items-center gap-1">
+          <span className="md:hidden text-center text-xs font-mono text-muted-foreground">{safePage} of {totalPages}</span>
+          <ol className="hidden md:flex flex-1 flex-wrap items-center justify-center gap-1">
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
               <li key={n}>
                 <Link
@@ -298,7 +302,7 @@ export function NotesBrowser({
           {safePage === totalPages ? (
             <span
               aria-disabled="true"
-              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground opacity-40 cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 min-h-11 min-w-0 px-2 sm:px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground cursor-not-allowed"
             >
               next →
             </span>
@@ -307,7 +311,7 @@ export function NotesBrowser({
               href={hrefForPage(safePage + 1)}
               rel="next"
               onClick={(e) => handlePageClick(e, safePage + 1)}
-              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 min-w-0 px-2 sm:px-3 rounded-md border border-subtle/60 font-mono text-[0.78rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
             >
               next →
             </Link>
@@ -333,16 +337,16 @@ function CategoryButton({ active, onClick, label, count, dim }: CategoryButtonPr
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-md border font-mono text-[0.76rem] transition-colors ${
+      className={`inline-flex items-center gap-1.5 min-h-11 px-3 rounded-md border font-mono text-[0.76rem] transition-colors ${
         active
           ? "bg-foreground text-background border-foreground"
           : dim
-            ? "border-subtle/40 text-muted-foreground/60 hover:text-foreground hover:border-foreground/40"
+            ? "border-subtle/40 text-muted-foreground hover:text-foreground hover:border-foreground/40"
             : "border-subtle/60 text-muted-foreground hover:text-foreground hover:border-foreground/40"
       }`}
     >
       <span>{label}</span>
-      <span className={active ? "opacity-80 num" : "text-muted-foreground/60 num"}>
+      <span className={active ? "opacity-80 num" : "text-muted-foreground num"}>
         {count}
       </span>
     </button>

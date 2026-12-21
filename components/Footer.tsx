@@ -103,14 +103,14 @@ export function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-subtle/40 flex flex-col gap-4 text-[0.78rem] text-muted-foreground font-mono">
-          <p className="text-[0.72rem] text-muted-foreground/80 leading-relaxed max-w-[64ch]">
+          <p className="text-[0.72rem] text-muted-foreground leading-relaxed max-w-[64ch]">
             Views are my own and do not represent any current or past employer. All work
             shown was completed under appropriate confidentiality and IP terms.
           </p>
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>© {year} {firstName} · Built with restraint.</span>
-              <span className="text-muted-foreground/60">·</span>
+              <span className="text-muted-foreground">·</span>
               <Link href="/privacy" className="hover:text-foreground transition-colors">
                 Privacy
               </Link>

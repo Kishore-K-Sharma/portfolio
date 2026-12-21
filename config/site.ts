@@ -23,5 +23,5 @@ function normalizeBaseUrl(raw: string): string {
 export const siteConfig = {
   baseUrl: normalizeBaseUrl(process.env.BASE_URL ?? "https://kishorek.dev"),
   /** Validated GA4 measurement ID, or null if unset / malformed. */
-  gaMeasurementId: GA_ID_PATTERN.test(rawGaId) ? rawGaId : null,
+  gaMeasurementId: GA_ID_PATTERN.test(rawGaId) && !/^G-X+$/.test(rawGaId) ? rawGaId : null,
 };

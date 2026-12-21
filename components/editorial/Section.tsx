@@ -20,7 +20,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "relative py-24 md:py-32 lg:py-40 scroll-mt-24",
+        "relative py-16 md:py-24 lg:py-28 scroll-mt-16",
         className
       )}
       {...rest}

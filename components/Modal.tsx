@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { X, Award, ExternalLink } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
@@ -22,6 +22,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function Modal({ isOpen, onClose, certificate }: ModalProps) {
+  const reduce = useReducedMotion();
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -30,6 +31,7 @@ export function Modal({ isOpen, onClose, certificate }: ModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     previouslyFocused.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
@@ -61,7 +63,7 @@ export function Modal({ isOpen, onClose, certificate }: ModalProps) {
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
       previouslyFocused.current?.focus();
     };
   }, [isOpen, onClose]);
@@ -71,7 +73,7 @@ export function Modal({ isOpen, onClose, certificate }: ModalProps) {
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         className="fixed inset-0 z-[150] flex items-center justify-center bg-background/80 backdrop-blur-md p-4 md:p-8"
@@ -82,7 +84,7 @@ export function Modal({ isOpen, onClose, certificate }: ModalProps) {
       >
         <motion.div
           ref={dialogRef}
-          initial={{ scale: 0.97, opacity: 0, y: 12 }}
+          initial={reduce ? false : { scale: 0.97, opacity: 0, y: 12 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.97, opacity: 0, y: 12 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -101,7 +103,7 @@ export function Modal({ isOpen, onClose, certificate }: ModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close certificate dialog"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors shrink-0"
             >
               <X size={16} />
             </button>

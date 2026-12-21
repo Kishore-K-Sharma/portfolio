@@ -53,7 +53,7 @@ export default function NotFound() {
                 >
                   <span className="font-mono text-[0.88rem] text-foreground group-hover:text-accent transition-colors">
                     {s.href}
-                    <span className="text-muted-foreground/70"> · {s.label}</span>
+                    <span className="text-muted-foreground"> · {s.label}</span>
                   </span>
                   <span className="font-mono text-[0.78rem] text-muted-foreground">{s.hint}</span>
                 </Link>

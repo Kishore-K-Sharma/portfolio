@@ -180,8 +180,8 @@ export default async function UsesPage() {
               )}
               <ul className="divide-y divide-subtle/50">
                 {g.items.map((it) => (
-                  <li key={it.name} className="py-3 flex items-baseline justify-between gap-6">
-                    <span className="font-mono text-[0.86rem] text-foreground shrink-0">
+                  <li key={it.name} className="py-3 flex flex-col sm:flex-row items-baseline justify-between gap-1 sm:gap-6">
+                    <span className="font-mono text-[0.86rem] text-foreground min-w-0">
                       {it.href ? (
                         <a
                           href={it.href}
@@ -196,7 +196,7 @@ export default async function UsesPage() {
                       )}
                     </span>
                     {it.note && (
-                      <span className="text-[0.88rem] text-muted-foreground text-right max-w-[40ch] text-pretty">
+                      <span className="text-[0.88rem] text-muted-foreground sm:text-right max-w-[40ch] text-pretty">
                         {it.note}
                       </span>
                     )}

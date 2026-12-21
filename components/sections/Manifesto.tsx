@@ -8,7 +8,7 @@ export function Manifesto() {
   const { manifesto, stats } = portfolioData;
 
   return (
-    <Section id="manifesto" index="01" eyebrow="Manifesto">
+    <Section id="manifesto" index="02" eyebrow="Manifesto">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
         {/* Left: voice */}
         <div className="md:col-span-7">

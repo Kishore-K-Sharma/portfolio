@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,10 +16,11 @@ const NAV = [
   { href: "/resume", label: "Resume" },
   { href: "/about", label: "About" },
   { href: "/uses", label: "Uses" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navigation() {
+  const pathname = usePathname();
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -35,6 +37,12 @@ export function Navigation() {
   useEffect(() => {
     if (!mobileOpen) return;
 
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
@@ -65,7 +73,11 @@ export function Navigation() {
     window.addEventListener("keydown", onKey);
 
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       window.removeEventListener("keydown", onKey);
+      if (document.activeElement === document.body || document.activeElement?.closest("#mobile-nav")) {
+        trigger?.focus({ preventScroll: true });
+      }
       document.body.style.overflow = previousOverflow;
     };
   }, [mobileOpen]);
@@ -87,7 +99,6 @@ export function Navigation() {
         <nav className="container-editorial flex items-center justify-between gap-6">
           <Link
             href="/"
-            aria-label="Kishore K Sharma — home"
             className="group flex items-center gap-2"
           >
             <span className="font-mono text-[0.78rem] tracking-[0.18em] uppercase text-muted-foreground group-hover:text-foreground transition-colors">
@@ -97,14 +108,16 @@ export function Navigation() {
             <span className="font-display text-[0.95rem] tracking-tight text-foreground hidden sm:inline">
               Kishore K Sharma
             </span>
+            <span className="sr-only">Home</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-[0.85rem] text-muted-foreground">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-[0.85rem] text-muted-foreground">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative hover:text-foreground transition-colors"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className="py-2 aria-[current=page]:text-accent hover:text-foreground transition-colors"
               >
                 {item.label}
               </Link>
@@ -115,8 +128,8 @@ export function Navigation() {
             <button
               type="button"
               onClick={openConsole}
-              aria-label="Open console (Cmd+K)"
-              className="group hidden md:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+              aria-keyshortcuts="Meta+K Control+K"
+              className="group hidden xl:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
             >
               <span className="font-mono text-[0.7rem] tracking-wide">console</span>
               <span className="kbd">⌘K</span>
@@ -124,18 +137,19 @@ export function Navigation() {
             <ThemeToggle />
             <SmoothAnchor
               href="/#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-foreground text-background text-[0.82rem] hover:opacity-90 transition-opacity"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 min-h-10 rounded-md bg-foreground text-background text-[0.82rem] hover:opacity-90 transition-opacity"
             >
               Get in touch
               <span aria-hidden>→</span>
             </SmoothAnchor>
             <button
               type="button"
+              ref={triggerRef}
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
             >
               <Menu size={18} />
             </button>
@@ -155,7 +169,7 @@ export function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-[60] md:hidden bg-background"
+            className="fixed inset-0 z-[60] lg:hidden overflow-y-auto overscroll-contain bg-background pb-10"
           >
             <div className="container-editorial flex items-center justify-between py-5">
               <span className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted-foreground">
@@ -166,7 +180,7 @@ export function Navigation() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-subtle text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
               >
                 <X size={18} />
               </button>
@@ -177,17 +191,18 @@ export function Navigation() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.22, delay: 0.05 }}
-              className="container-editorial mt-8 flex flex-col"
+              className="container-editorial mt-3 flex flex-col"
             >
               <ul className="flex flex-col divide-y divide-subtle/60 border-y border-subtle/60">
                 {NAV.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-baseline justify-between py-5 group"
+                      className="flex items-baseline justify-between py-3 group aria-[current=page]:text-accent"
                     >
-                      <span className="font-display text-[1.6rem] tracking-tight text-foreground group-hover:text-accent transition-colors">
+                      <span className="font-display text-[1.6rem] tracking-tight group-hover:text-accent transition-colors">
                         {item.label}
                       </span>
                       <span className="font-mono text-[0.72rem] text-muted-foreground" aria-hidden>
@@ -198,7 +213,7 @@ export function Navigation() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-col gap-3">
+              <div className="mt-3 flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={() => {

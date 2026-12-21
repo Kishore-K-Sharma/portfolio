@@ -88,7 +88,7 @@ export function ProofGrid({ latestNotes = [] }: { latestNotes?: LatestNote[] }) 
         <div className="md:col-span-7">
           <Reveal>
             <div className="flex items-baseline justify-between mb-6">
-              <p className="eyebrow">Writing</p>
+              <h3 className="eyebrow">Writing</h3>
               <Link
                 href="/writing"
                 className="font-mono text-[0.72rem] text-muted-foreground hover:text-accent transition-colors"
@@ -133,6 +133,7 @@ export function ProofGrid({ latestNotes = [] }: { latestNotes?: LatestNote[] }) 
           {visibleCerts.map((c, i) => (
             <Reveal key={c.credentialId} delay={Math.min(i * 0.02, 0.3)} as="li" className="bg-background">
               <button
+                aria-haspopup="dialog"
                 onClick={() => setActiveCert(c)}
                 className="w-full text-left px-6 py-5 hover:bg-surface/60 transition-colors"
               >

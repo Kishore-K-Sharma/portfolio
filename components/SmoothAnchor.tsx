@@ -20,7 +20,7 @@ type Props = LinkProps &
 export function SmoothAnchor({ href, children, onClick, ...rest }: Props) {
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
-    if (e.defaultPrevented) return;
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (typeof href !== "string") return;
     const hashIdx = href.indexOf("#");
     if (hashIdx === -1) return;
@@ -28,7 +28,9 @@ export function SmoothAnchor({ href, children, onClick, ...rest }: Props) {
     const targetEl = document.getElementById(targetId);
     if (!targetEl) return; // target not in this page — let Next handle it
     e.preventDefault();
-    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!targetEl.hasAttribute("tabindex")) targetEl.tabIndex = -1;
+    targetEl.focus({ preventScroll: true });
+    targetEl.scrollIntoView({ block: "start" });
     if (window.location.hash !== `#${targetId}`) {
       history.pushState(null, "", `#${targetId}`);
     }

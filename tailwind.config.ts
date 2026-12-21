@@ -117,7 +117,7 @@ const config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "trace-flow": "trace-flow 2s ease-out forwards",
-        "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
+        "pulse-soft": "pulse-soft 2.4s ease-in-out 2",
         "marquee": "marquee 40s linear infinite",
         "caret-blink": "caret-blink 1.1s steps(1) infinite",
       },

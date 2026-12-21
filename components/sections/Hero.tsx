@@ -1,42 +1,15 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { useRef } from "react";
 import portfolioData from "@/data/portfolio.json";
 import { SmoothAnchor } from "@/components/SmoothAnchor";
 import { experienceLabel } from "@/config/career";
 
-const wordVariants = {
-  hidden: { y: "110%", opacity: 0 },
-  visible: (i: number) => ({
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.9,
-      delay: 0.05 + i * 0.06,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  }),
-};
-
 export function Hero() {
-  const { personal, summary, domains } = portfolioData;
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
-  const headline = ["End", "to", "end.", "No", "handoffs."];
+  const { personal, domains } = portfolioData;
 
   return (
     <section
-      ref={ref}
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-end pt-32 pb-16 md:pb-24 overflow-hidden"
+      className="relative min-h-[min(100svh,64rem)] flex flex-col justify-center pt-28 md:pt-32 pb-14 overflow-hidden"
     >
       <div className="absolute inset-0 bg-grid bg-grid-fade opacity-40 pointer-events-none" aria-hidden />
       <div
@@ -48,67 +21,53 @@ export function Hero() {
         aria-hidden
       />
 
-      <motion.div style={{ y, opacity }} className="container-editorial relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-12 md:mb-16 eyebrow"
-        >
+      <div className="container-editorial relative">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6 md:mb-8 eyebrow">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-edtech animate-pulse-soft" aria-hidden />
-            Available for lead full-stack engineering roles
+            <span className="size-1.5 shrink-0 rounded-full bg-edtech animate-pulse-soft" aria-hidden />
+            Open to full-time and contract work
           </span>
-          <span className="hidden md:inline text-subtle">·</span>
           <span>{personal.location}</span>
-          <span className="hidden md:inline text-subtle">·</span>
-          <span>{experienceLabel()} yrs</span>
-        </motion.div>
+          <span>{experienceLabel()} years</span>
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-5 font-mono text-[0.8rem] md:text-[0.9rem] text-foreground"
-        >
+        <p className="mb-5 font-mono text-[0.8rem] md:text-[0.9rem] text-foreground">
           {personal.name}
-          <span className="text-muted-foreground"> · {personal.title}</span>
+          <span className="block sm:inline text-muted-foreground">
+            <span className="hidden sm:inline"> · </span>{personal.title}
+          </span>
           <span className="mt-1.5 block text-muted-foreground">
             {personal.coreStack.join(" · ")}
           </span>
-        </motion.p>
+        </p>
 
-        <h1 className="font-display text-display-xl text-foreground leading-[0.9] tracking-[-0.045em] text-balance">
-          {headline.map((word, i) => (
-            <span key={i} className="inline-block overflow-hidden align-baseline pr-[0.18em]">
-              <motion.span
-                custom={i}
-                variants={wordVariants}
-                initial="hidden"
-                animate="visible"
-                className="inline-block"
-              >
-                {i === headline.length - 1 ? (
-                  <span className="font-display-soft italic text-accent">{word}</span>
-                ) : (
-                  word
-                )}
-              </motion.span>
-            </span>
-          ))}
+        <h1 className="font-display text-[clamp(2.5rem,13vw,9rem)] md:text-[clamp(5rem,min(11vw,17svh),9rem)] leading-[0.98] tracking-[-0.035em]">
+          End to end.<br />
+          No <span className="font-display-soft italic text-accent">handoffs.</span>
         </h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10"
-        >
-          <p className="md:col-span-6 lg:col-span-5 text-lead text-muted-foreground text-pretty">
-            {summary}
-          </p>
-          <div className="md:col-span-6 md:col-start-8 lg:col-span-4 lg:col-start-9 flex flex-col gap-3">
-            <span className="eyebrow">Operating across</span>
+        <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 lg:gap-20">
+          <div>
+            <p className="max-w-[48ch] text-lead text-muted-foreground text-pretty">
+              I build web and mobile apps, from the database and APIs to the screens people use. I’m currently a Module Lead at {portfolioData.experience[0].company}.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+              <SmoothAnchor
+                href="#work"
+                className="inline-flex items-center gap-2 px-4 min-h-11 rounded-md bg-foreground text-background hover:opacity-90 transition-opacity"
+              >
+                See the work <span aria-hidden>↓</span>
+              </SmoothAnchor>
+              <Link
+                href="/resume"
+                className="inline-flex items-center px-4 min-h-11 rounded-md border border-subtle hover:border-foreground/40 transition-colors"
+              >
+                Resume
+              </Link>
+            </div>
+          </div>
+          <div className="md:justify-self-end md:w-full md:max-w-sm">
+            <p className="eyebrow mb-3">Operating across</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2 font-mono text-[0.85rem]">
               {domains.map((d) => (
                 <li key={d.id} className="flex items-center gap-2 text-foreground">
@@ -121,50 +80,20 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <SmoothAnchor
-                href="#work"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-foreground text-background text-[0.85rem] hover:opacity-90 transition-opacity"
-              >
-                See the work <span aria-hidden>→</span>
-              </SmoothAnchor>
-              <SmoothAnchor
-                href="#contact"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-subtle text-foreground text-[0.85rem] hover:border-foreground/40 transition-colors"
-              >
+            <div className="mt-4 flex flex-wrap gap-x-6 text-sm">
+              <Link href="/hire" className="inline-flex items-center min-h-11 hover:text-accent underline underline-offset-4 decoration-subtle">
+                Hire me
+              </Link>
+              <Link href="/writing" className="inline-flex items-center min-h-11 hover:text-accent underline underline-offset-4 decoration-subtle">
+                Technical writing
+              </Link>
+              <SmoothAnchor href="#contact" className="inline-flex items-center min-h-11 hover:text-accent underline underline-offset-4 decoration-subtle">
                 Contact
               </SmoothAnchor>
-              <Link
-                href="/resume"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-subtle text-foreground text-[0.85rem] hover:border-foreground/40 transition-colors"
-              >
-                Resume
-              </Link>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="container-editorial relative mt-16 md:mt-24 flex items-end justify-between"
-      >
-        <div className="flex items-center gap-3 font-mono text-[0.72rem] text-muted-foreground">
-          <span className="kbd">⌘K</span>
-          <span>open console — try <span className="text-foreground">whoami</span></span>
         </div>
-        <div className="flex items-end gap-3 font-mono text-[0.72rem] text-muted-foreground">
-          <span>scroll</span>
-          <motion.span
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="block w-px h-8 bg-foreground/40"
-            aria-hidden
-          />
-        </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -33,6 +33,7 @@ export function RequestTrace() {
   const ref = useRef<SVGSVGElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const reduce = useReducedMotion();
+  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
 
   // A packet's journey: cx sweeps through every node x in sequence, so one dot
@@ -49,7 +50,7 @@ export function RequestTrace() {
     <div className="relative w-full overflow-hidden rounded-xl border border-subtle/60 bg-surface/40 p-6 md:p-10">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-edtech animate-pulse-soft" aria-hidden />
+          <span className="h-1.5 w-1.5 rounded-full bg-edtech" aria-hidden />
           <span className="font-mono text-[0.75rem] tracking-wider text-muted-foreground">
             GET /v1/orders/checkout · {hovered !== null ? NODES[hovered].label.toLowerCase() : "trace"}
           </span>
@@ -64,7 +65,7 @@ export function RequestTrace() {
         viewBox="0 0 760 200"
         className="w-full h-auto"
         role="img"
-        aria-label="Animated request trace: five services connected by timed hops, with a live request packet flowing through the pipeline"
+        aria-label="Checkout request from Gateway through Auth, Order Service and Inventory to the Datastore"
       >
         {/* Connector lines */}
         {HOPS.map((hop, i) => {
@@ -102,7 +103,7 @@ export function RequestTrace() {
         })}
 
         {/* Live packet(s) — the signature motion. Suppressed under reduced motion. */}
-        {inView && !reduce && (
+        {inView && !reduce && !paused && (
           <>
             <motion.circle
               r={5}
@@ -175,7 +176,30 @@ export function RequestTrace() {
         })}
       </svg>
 
-      <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-subtle/60">
+      <div className="mt-3 flex flex-wrap justify-between gap-x-3 text-sm">
+        <details>
+          <summary className="cursor-pointer py-3">Trace details</summary>
+          <ol className="space-y-2 text-muted-foreground">
+            {NODES.map((node, i) => (
+              <li key={node.label}>
+                {node.label} · {node.meta}
+                {HOPS[i] && <span> → {HOPS[i].ms}</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
+        {inView && !reduce && (
+          <button
+            type="button"
+            className="self-start py-3 text-muted-foreground hover:text-foreground"
+            onClick={() => setPaused((value) => !value)}
+          >
+            {paused ? "Restart animation" : "Stop animation"}
+          </button>
+        )}
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-subtle/60">
         {FACTS.map((m) => (
           <div key={m.k}>
             <div className="font-mono text-[0.7rem] text-muted-foreground">{m.k}</div>

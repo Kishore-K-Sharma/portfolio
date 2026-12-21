@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 const SECTIONS = [
   { id: "hero", num: "00", label: "intro" },
-  { id: "manifesto", num: "01", label: "manifesto" },
-  { id: "capability", num: "02", label: "capability" },
-  { id: "work", num: "03", label: "work" },
+  { id: "work", num: "01", label: "work" },
+  { id: "manifesto", num: "02", label: "manifesto" },
+  { id: "capability", num: "03", label: "capability" },
   { id: "proof", num: "04", label: "proof" },
   { id: "education", num: "05", label: "foundations" },
   { id: "contact", num: "06", label: "contact" },
@@ -44,7 +44,7 @@ export function SectionRail() {
   return (
     <nav
       aria-label="Section navigation"
-      className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-30 flex-col gap-3"
+      className="hidden min-[1600px]:flex fixed left-6 top-1/2 -translate-y-1/2 z-30 flex-col gap-1"
     >
       {SECTIONS.map((s) => {
         const isActive = active === s.id;
@@ -53,7 +53,7 @@ export function SectionRail() {
             key={s.id}
             href={`#${s.id}`}
             aria-current={isActive ? "true" : undefined}
-            className="group flex items-center gap-3"
+            className="group flex min-h-6 items-center gap-3"
           >
             <span
               className={`block h-px transition-all duration-300 ${
@@ -63,7 +63,7 @@ export function SectionRail() {
             />
             <span
               className={`font-mono text-[0.62rem] tabular-nums transition-colors duration-300 ${
-                isActive ? "text-foreground" : "text-muted-foreground/50 group-hover:text-muted-foreground"
+                isActive ? "text-foreground" : "text-muted-foreground group-hover:text-muted-foreground"
               }`}
             >
               {s.num}
@@ -72,7 +72,7 @@ export function SectionRail() {
               className={`font-mono text-[0.62rem] uppercase tracking-[0.12em] transition-all duration-300 ${
                 isActive
                   ? "opacity-100 translate-x-0 text-muted-foreground"
-                  : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-muted-foreground/70"
+                  : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 text-muted-foreground"
               }`}
             >
               {s.label}

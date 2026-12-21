@@ -209,7 +209,7 @@ export default async function AboutPage() {
             <ul className="space-y-2 text-[0.92rem] text-foreground/85">
               {awards.map((a, i) => (
                 <li key={i} className="flex items-baseline gap-3">
-                  <span className="font-mono text-[0.7rem] text-muted-foreground/70">·</span>
+                  <span className="font-mono text-[0.7rem] text-muted-foreground">·</span>
                   <span className="text-pretty">{a.title}</span>
                 </li>
               ))}
@@ -229,10 +229,10 @@ export default async function AboutPage() {
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-[0.88rem] text-foreground/80">
               {certifications.slice(0, 12).map((c, i) => (
                 <li key={i} className="flex items-baseline gap-2">
-                  <span className="font-mono text-[0.7rem] text-muted-foreground/70">·</span>
+                  <span className="font-mono text-[0.7rem] text-muted-foreground">·</span>
                   <span className="text-pretty">
                     {c.title}
-                    <span className="text-muted-foreground/70"> · {c.issuer}</span>
+                    <span className="text-muted-foreground"> · {c.issuer}</span>
                   </span>
                 </li>
               ))}

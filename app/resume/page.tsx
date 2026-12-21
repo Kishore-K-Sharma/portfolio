@@ -244,7 +244,7 @@ export default async function ResumePage() {
                 >
                   {c.title}
                 </a>
-                <span className="text-muted-foreground/70"> · {c.issuer}, {c.year}</span>
+                <span className="text-muted-foreground"> · {c.issuer}, {c.year}</span>
               </li>
             ))}
             {otherCertifications.map((title) => (

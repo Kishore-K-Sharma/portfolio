@@ -55,7 +55,9 @@ function SubmitButton() {
 
 export function Contact() {
   const { personal } = portfolioData;
-  const [state, formAction] = useActionState(submitContactForm, initialState);
+  const [state, formAction, pending] = useActionState(submitContactForm, initialState);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -64,11 +66,14 @@ export function Contact() {
   useEffect(() => {
     if (state.success && formRef.current) {
       formRef.current.reset();
+      setName("");
+      setEmail("");
       setMessage("");
-      // Reset the Turnstile widget so the next submission gets a fresh token.
-      window.turnstile?.reset();
+    } else if (state.errors) {
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     }
-  }, [state.success]);
+    if (state !== initialState) window.turnstile?.reset();
+  }, [state]);
 
   return (
     <Section id="contact" index="06" eyebrow="Contact · let's build something hard">
@@ -145,13 +150,16 @@ export function Contact() {
         {/* Right: form */}
         <div className="md:col-span-7 md:pl-10 md:border-l md:border-subtle/60">
           <Reveal>
-            <p className="eyebrow mb-6">Or write — I read every one</p>
+            <p className="eyebrow mb-6">Send a message · All fields required</p>
           </Reveal>
 
-          <form ref={formRef} action={formAction} className="space-y-6" noValidate>
+          <form ref={formRef} action={formAction} className="space-y-6" aria-busy={pending}>
             <Field
               label="What should I call you?"
               name="name"
+              value={name}
+              onChange={setName}
+              readOnly={pending}
               type="text"
               required
               placeholder="First name is fine"
@@ -160,6 +168,9 @@ export function Contact() {
             <Field
               label="Where do I reply?"
               name="email"
+              value={email}
+              onChange={setEmail}
+              readOnly={pending}
               type="email"
               required
               placeholder="you@company.com"
@@ -167,7 +178,7 @@ export function Contact() {
             />
             <div>
               <label htmlFor="message" className="flex items-baseline justify-between mb-2">
-                <span className="font-mono text-[0.78rem] text-muted-foreground">What are you working on?</span>
+                <span className="font-mono text-[0.78rem] text-muted-foreground">Message (at least 10 characters)</span>
                 <span className="font-mono text-[0.7rem] text-muted-foreground num">
                   {message.length} / 5000
                 </span>
@@ -177,12 +188,14 @@ export function Contact() {
                 name="message"
                 rows={5}
                 required
+                readOnly={pending}
+                minLength={10}
                 maxLength={5000}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 aria-invalid={state.errors?.message?.[0] ? true : undefined}
                 aria-describedby={state.errors?.message?.[0] ? "message-error" : undefined}
-                className="w-full bg-transparent border-b border-subtle focus:border-foreground transition-colors py-2 text-base outline-none resize-none placeholder:text-muted-foreground/50"
+                className="w-full bg-transparent border-b border-muted-foreground focus:border-foreground transition-colors py-2 text-base outline-none resize-y placeholder:text-muted-foreground"
                 placeholder="Project, timeline, what's making it hard. Or just a hello."
               />
               {state.errors?.message?.[0] && (
@@ -200,11 +213,12 @@ export function Contact() {
               />
             )}
 
-            <div className="flex items-center justify-between gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <SubmitButton />
               <AnimatePresence mode="wait">
                 {state.message && (
                   <motion.p
+                    role={state.success ? "status" : "alert"}
                     key={state.message}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -229,13 +243,19 @@ export function Contact() {
 function Field({
   label,
   name,
+  value,
+  onChange,
+  readOnly,
   type,
   required,
   placeholder,
   error,
 }: {
   label: string;
-  name: string;
+  name: "name" | "email";
+  value: string;
+  onChange: (value: string) => void;
+  readOnly: boolean;
   type: string;
   required?: boolean;
   placeholder?: string;
@@ -250,11 +270,16 @@ function Field({
         id={name}
         name={name}
         type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        readOnly={readOnly}
+        maxLength={name === "name" ? 100 : 254}
+        autoComplete={name}
         required={required}
         placeholder={placeholder}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="w-full bg-transparent border-b border-subtle focus:border-foreground transition-colors py-2 text-base outline-none placeholder:text-muted-foreground/50"
+        className="w-full bg-transparent border-b border-muted-foreground focus:border-foreground transition-colors py-2 text-base outline-none placeholder:text-muted-foreground"
       />
       {error && (
         <p id={`${name}-error`} role="alert" className="mt-2 font-mono text-[0.75rem] text-destructive">

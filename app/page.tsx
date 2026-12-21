@@ -23,10 +23,10 @@ export default function Home() {
     <>
       <SectionRail />
       <Hero />
+      <CaseStudies />
       <Manifesto />
       <TestimonialBand />
       <Capability />
-      <CaseStudies />
       <ProofGrid latestNotes={latestNotes} />
       <Education />
       <Contact />

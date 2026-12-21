@@ -122,7 +122,7 @@ export default async function WorkIndex() {
                     </li>
                   ))}
                   {w.stack.length > 6 && (
-                    <li className="px-2 py-0.5 text-muted-foreground/70">+{w.stack.length - 6}</li>
+                    <li className="px-2 py-0.5 text-muted-foreground">+{w.stack.length - 6}</li>
                   )}
                 </ul>
               </Link>

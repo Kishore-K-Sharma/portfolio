@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import portfolioData from "@/data/portfolio.json";
@@ -19,6 +19,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const [output, setOutput] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
   const router = useRouter();
@@ -33,10 +34,11 @@ export function CommandPalette() {
   const go = useCallback(
     (id: string) => {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) el.scrollIntoView({ block: "start" });
+      else router.push(`/#${id}`);
       close();
     },
-    [close]
+    [close, router]
   );
 
   // Client-side navigation: keeps the app shell, theme and scroll handling
@@ -83,19 +85,15 @@ export function CommandPalette() {
   // Keep the cursor in bounds when the filter shrinks the list. Derived during
   // render rather than corrected in an effect: an effect would paint one frame
   // with an out-of-range highlight before snapping back.
-  const safeCursor = cursor < filtered.length ? cursor : 0;
+  const safeCursor = cursor >= 0 && cursor < filtered.length ? cursor : 0;
 
   // Global hotkeys + custom open event
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((v) => !v);
-        return;
-      }
-      if (e.key === "`" && !open) {
-        e.preventDefault();
-        setOpen(true);
+        if (open) close();
+        else if (!document.querySelector('[aria-modal="true"]')) setOpen(true);
       }
     };
     const onOpen = () => setOpen(true);
@@ -105,119 +103,126 @@ export function CommandPalette() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("console:open", onOpen);
     };
-  }, [open]);
+  }, [open, close]);
 
-  // Focus input when opened
   useEffect(() => {
-    if (open) {
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
+    inputRef.current?.focus();
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
 
-  if (typeof window === "undefined") return null;
+  useEffect(() => {
+    if (open) dialogRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [open, safeCursor, query]);
 
   return (
-    <AnimatePresence>
+    <dialog
+      ref={dialogRef}
+      aria-label="Command palette"
+      onCancel={close}
+      onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+      className="fixed inset-0 m-0 h-dvh w-full max-w-none max-h-none bg-transparent text-foreground open:flex items-start justify-center pt-[8dvh] px-4 backdrop:bg-background/70 backdrop:backdrop-blur-md"
+    >
       {open && (
         <motion.div
-          key="palette"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[200] flex items-start justify-center pt-[12vh] px-4 bg-background/70 backdrop-blur-md"
-          onClick={close}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
+          initial={{ y: -10, opacity: 0, scale: 0.98 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          exit={{ y: -10, opacity: 0, scale: 0.98 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className="w-full max-w-xl rounded-xl border border-subtle bg-surface shadow-2xl overflow-hidden"
         >
-          <motion.div
-            initial={{ y: -10, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: -10, opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-xl border border-subtle bg-surface shadow-2xl overflow-hidden"
-          >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-subtle/70">
-              <span className="font-mono text-[0.72rem] tracking-wider text-accent">~/kks</span>
-              <span className="font-mono text-[0.85rem] text-muted-foreground">$</span>
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") close();
-                  if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    setCursor((c) => Math.min(c + 1, filtered.length - 1));
-                  }
-                  if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    setCursor((c) => Math.max(c - 1, 0));
-                  }
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    filtered[safeCursor]?.run();
-                  }
-                }}
-                placeholder="Type a command — try whoami, theme toggle, trace request"
-                className="flex-1 bg-transparent outline-none font-mono text-[0.9rem] placeholder:text-muted-foreground/60"
-              />
-              <span className="kbd">esc</span>
-            </div>
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-subtle/70">
+            <span className="font-mono text-[0.72rem] tracking-wider text-accent">~/kks</span>
+            <span className="font-mono text-[0.85rem] text-muted-foreground">$</span>
+            <input
+              ref={inputRef}
+              aria-label="Search commands"
+              aria-describedby="selected-command"
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setCursor(0); }}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing || !filtered.length) return;
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setCursor((c) => Math.min(c + 1, filtered.length - 1));
+                }
+                if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setCursor((c) => Math.max(c - 1, 0));
+                }
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  filtered[safeCursor]?.run();
+                }
+              }}
+              placeholder="Type a command — try whoami, theme toggle, trace request"
+              className="min-w-0 flex-1 bg-transparent outline-none font-mono text-[0.9rem] placeholder:text-muted-foreground"
+            />
+            <button type="button" onClick={close} aria-label="Esc — close command palette" className="min-h-10 min-w-10 text-sm">Esc</button>
+            <span id="selected-command" role="status" className="sr-only">
+              {filtered[safeCursor]?.label ?? "No matching commands"}
+            </span>
+          </div>
 
-            {output && (
-              <div className="px-4 py-2.5 border-b border-subtle/70 font-mono text-[0.8rem] text-foreground flex items-start gap-2">
-                <span className="text-edtech" aria-hidden>›</span>
-                <span aria-live="polite">{output}</span>
-              </div>
+          {output && (
+            <div className="px-4 py-2.5 border-b border-subtle/70 font-mono text-[0.8rem] text-foreground flex items-start gap-2">
+              <span className="text-edtech" aria-hidden>›</span>
+              <span aria-live="polite">{output}</span>
+            </div>
+          )}
+
+          <ul className="max-h-[50vh] overflow-y-auto py-2">
+            {filtered.length === 0 && (
+              <li className="px-4 py-3 font-mono text-[0.85rem] text-muted-foreground">
+                command not found: <span className="text-foreground">{query}</span>
+              </li>
             )}
-
-            <ul className="max-h-[50vh] overflow-y-auto py-2">
-              {filtered.length === 0 && (
-                <li className="px-4 py-3 font-mono text-[0.85rem] text-muted-foreground">
-                  command not found: <span className="text-foreground">{query}</span>
-                </li>
-              )}
-              {filtered.map((cmd, i) => (
-                <li key={cmd.id}>
-                  <button
-                    onMouseEnter={() => setCursor(i)}
-                    onClick={() => cmd.run()}
-                    className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-4 font-mono text-[0.85rem] transition-colors ${
-                      i === safeCursor ? "bg-accent/10 text-foreground" : "text-muted-foreground"
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className={`text-[0.65rem] uppercase tracking-widest ${groupTone(cmd.group)}`}>
-                        {cmd.group}
-                      </span>
-                      <span>{cmd.label}</span>
+            {filtered.map((cmd, i) => (
+              <li key={cmd.id}>
+                <button
+                  aria-current={i === safeCursor ? "true" : undefined}
+                  onMouseEnter={() => setCursor(i)}
+                  onClick={() => cmd.run()}
+                  className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-4 font-mono text-[0.85rem] transition-colors ${
+                    i === safeCursor ? "bg-accent/10 text-foreground" : "text-muted-foreground"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className={`text-[0.65rem] uppercase tracking-widest ${groupTone(cmd.group)}`}>
+                      {cmd.group}
                     </span>
-                    {cmd.hint && (
-                      <span className="text-[0.78rem] text-muted-foreground/80 truncate">{cmd.hint}</span>
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    <span>{cmd.label}</span>
+                  </span>
+                  {cmd.hint && (
+                    <span className="text-[0.78rem] text-muted-foreground truncate hidden sm:block">{cmd.hint}</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
 
-            <div className="flex items-center justify-between px-4 py-2 border-t border-subtle/70 text-[0.7rem] font-mono text-muted-foreground">
-              <span className="flex items-center gap-2">
-                <span className="kbd">↑</span><span className="kbd">↓</span> navigate
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="kbd">↵</span> run
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="kbd">⌘K</span> toggle
-              </span>
-            </div>
-          </motion.div>
+          <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-subtle/70 text-[0.7rem] font-mono text-muted-foreground">
+            <span className="flex items-center gap-2">
+              <span className="kbd">↑</span><span className="kbd">↓</span> navigate
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="kbd">↵</span> run
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="kbd">⌘K</span> toggle
+            </span>
+          </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </dialog>
   );
 }
 

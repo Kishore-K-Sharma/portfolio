@@ -220,7 +220,7 @@ export default async function HirePage() {
               <li key={e.name} className="py-5">
                 <p className="font-mono text-[0.86rem] text-foreground mb-1.5">{e.name}</p>
                 <p className="text-[0.9rem] text-muted-foreground text-pretty">{e.shape}</p>
-                <p className="text-[0.86rem] text-muted-foreground/80 mt-1 text-pretty">
+                <p className="text-[0.86rem] text-muted-foreground mt-1 text-pretty">
                   Fits: {e.fit}
                 </p>
               </li>
